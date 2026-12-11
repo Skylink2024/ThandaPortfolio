@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './tokens.css';
+@import './home-sky.css';
 
 @theme inline {
   --color-navy: var(--navy);
@@ -24,6 +25,13 @@
   --color-warning: var(--warning);
   --color-danger: var(--danger);
   --color-whatsapp: var(--whatsapp);
+  --color-sky-deep: #0b5fd6;
+  --color-sky-mid: #7fbfff;
+  --color-sky-pale: #d9ecff;
+  --color-ink-2: #3a5878;
+  --color-ink-3: #6b84a0;
+  --color-azure: #0a6cff;
+  --color-mist: #f3f8ff;
 
   /* Admin compatibility aliases (old portfolio class names → Brike palette) */
   --color-ink: var(--navy-900);
@@ -74,7 +82,12 @@ html {
 
 @layer base {
   body {
-    background-color: var(--bg);
+    background-color: #8ec8ea;
+    background-image:
+      radial-gradient(80rem 36rem at 15% -12%, rgba(255, 255, 255, 0.72), transparent 58%),
+      radial-gradient(50rem 28rem at 100% 0%, rgba(255, 255, 255, 0.4), transparent 50%),
+      linear-gradient(180deg, #e7f4fb 0%, #b7daf2 42%, #7ebfe6 100%);
+    background-attachment: fixed;
     color: var(--gray-700);
     font-family: var(--font-sans-family), system-ui, sans-serif;
     font-size: var(--text-body);

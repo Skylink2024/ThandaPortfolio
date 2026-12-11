@@ -91,7 +91,7 @@ export function MobileMenu({
           role="dialog"
           aria-modal="true"
           aria-labelledby={titleId}
-          className="fixed inset-0 z-50 flex flex-col bg-navy p-6 text-white"
+          className="lg lg-light fixed inset-3 z-50 flex flex-col rounded-[28px] p-6 text-[#10283c] md:inset-6"
           initial={reduced ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={reduced ? undefined : { opacity: 0 }}
@@ -99,13 +99,13 @@ export function MobileMenu({
         >
           <div className="mb-8 flex items-center justify-between">
             <p id={titleId} className="font-heading text-lg font-extrabold">
-              <Logo tone="dark" />
+              <Logo tone="light" />
               <span className="sr-only">Menu</span>
             </p>
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex size-11 items-center justify-center rounded-[var(--radius-md)] border border-white/20"
+              className="inline-flex size-11 items-center justify-center rounded-full border border-[#10283c]/15"
               aria-label="Close menu"
             >
               <X className="size-5" aria-hidden="true" />
@@ -143,7 +143,7 @@ export function MobileMenu({
               href={waHref}
               variant="outline"
               fullWidth
-              className="rounded-none border-white/35 text-white hover:border-white hover:bg-transparent hover:text-white"
+              className="rounded-none border-[#10283c]/25 text-[#10283c] hover:border-[#10283c] hover:bg-transparent hover:text-[#10283c]"
               onClick={onClose}
             >
               WhatsApp
@@ -156,7 +156,7 @@ export function MobileMenu({
                     <Tooltip key={social.label} content="Coming soon">
                       <span
                         aria-disabled="true"
-                        className="inline-flex size-11 items-center justify-center rounded-full border border-white/20 text-white/50"
+                        className="inline-flex size-11 items-center justify-center rounded-full border border-[#10283c]/15 text-[#10283c]/50"
                       >
                         <SocialIcon name={social.label} />
                         <span className="sr-only">{social.label} coming soon</span>
@@ -172,7 +172,7 @@ export function MobileMenu({
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.label}
-                    className="inline-flex size-11 items-center justify-center rounded-[var(--radius-sm)] border border-white/20 text-white transition-colors hover:border-white/50"
+                    className="inline-flex size-11 items-center justify-center rounded-[var(--radius-sm)] border border-[#10283c]/15 text-[#10283c] transition-colors hover:border-[#10283c]/40"
                   >
                     <SocialIcon name={social.label} />
                   </a>

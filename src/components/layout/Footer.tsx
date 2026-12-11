@@ -24,22 +24,22 @@ export function Footer({ className }: FooterProps) {
   );
 
   return (
-    <footer className={cn('border-t border-white/10 bg-navy-900 text-white', className)}>
+    <footer className={cn('border-t border-[#10283c]/12 text-[#10283c]', className)}>
       <div className="mx-auto grid w-full max-w-[1440px] gap-12 px-5 py-16 md:px-10 md:py-20 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <Link href="/" aria-label="Brike Web home">
-            <Logo tone="dark" className="text-[1.35rem]" />
+            <Logo tone="light" className="text-[1.35rem]" />
           </Link>
-          <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/55">{site.tagline}</p>
+          <p className="mt-5 max-w-xs text-sm leading-relaxed text-[#10283c]/70">{site.tagline}</p>
         </div>
 
         <div className="grid gap-10 sm:grid-cols-3 lg:col-span-8">
           <div>
-            <p className="text-micro text-white/40">Navigate</p>
+            <p className="text-micro text-[#10283c]/50">Navigate</p>
             <ul className="mt-4 space-y-2.5">
               {site.nav.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="text-sm text-white/75 transition-colors hover:text-white">
+                  <Link href={item.href} className="text-sm text-[#10283c]/80 transition-colors hover:text-[#10283c]">
                     {item.label}
                   </Link>
                 </li>
@@ -48,12 +48,12 @@ export function Footer({ className }: FooterProps) {
           </div>
 
           <div>
-            <p className="text-micro text-white/40">
-              <Link href="/#services" className="transition-colors hover:text-white">
+            <p className="text-micro text-[#10283c]/50">
+                <Link href="/#services" className="transition-colors hover:text-[#10283c]">
                 Services
               </Link>
             </p>
-            <ul className="mt-4 space-y-2.5 text-sm text-white/75">
+            <ul className="mt-4 space-y-2.5 text-sm text-[#10283c]/80">
               {services.map((service) => (
                 <li key={service}>{service}</li>
               ))}
@@ -61,17 +61,17 @@ export function Footer({ className }: FooterProps) {
           </div>
 
           <div>
-            <p className="text-micro text-white/40">Contact</p>
-            <ul className="mt-4 space-y-2.5 text-sm text-white/75">
+            <p className="text-micro text-[#10283c]/50">Contact</p>
+            <ul className="mt-4 space-y-2.5 text-sm text-[#10283c]/80">
               <li>{site.location}</li>
               <li>{site.hours}</li>
               <li>
-                <a href={`mailto:${site.email}`} className="link-draw transition-colors hover:text-white">
+                <a href={`mailto:${site.email}`} className="link-draw transition-colors hover:text-[#10283c]">
                   {site.email}
                 </a>
               </li>
               <li>
-                <a href={waHref} className="link-draw transition-colors hover:text-white" target="_blank" rel="noopener noreferrer">
+                <a href={waHref} className="link-draw transition-colors hover:text-[#10283c]" target="_blank" rel="noopener noreferrer">
                   WhatsApp {site.whatsappDisplay}
                 </a>
               </li>
@@ -80,8 +80,8 @@ export function Footer({ className }: FooterProps) {
         </div>
       </div>
 
-      <div className="border-t border-white/10">
-        <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-4 px-5 py-5 text-sm text-white/45 md:flex-row md:items-center md:justify-between md:px-10">
+      <div className="border-t border-white/20">
+        <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-4 px-5 py-5 text-sm text-[#10283c]/60 md:flex-row md:items-center md:justify-between md:px-10">
           <p>
             © <CopyrightYear /> Brike Web
           </p>
@@ -93,7 +93,7 @@ export function Footer({ className }: FooterProps) {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 transition-colors hover:text-white"
+                    className="inline-flex items-center gap-2 transition-colors hover:text-[#10283c]"
                   >
                     <SocialIcon name={social.label} className="size-3.5" />
                     {social.label}
@@ -103,13 +103,13 @@ export function Footer({ className }: FooterProps) {
             )}
           </ul>
           <p className="flex flex-wrap gap-x-4 gap-y-2">
-            <Link href="/pricing" className="transition-colors hover:text-white">
+            <Link href="/pricing" className="transition-colors hover:text-[#10283c]">
               Pricing
             </Link>
-            <Link href="/build" className="transition-colors hover:text-white">
+            <Link href="/build" className="transition-colors hover:text-[#10283c]">
               Design a site
             </Link>
-            <Link href="/faq" className="transition-colors hover:text-white">
+            <Link href="/faq" className="transition-colors hover:text-[#10283c]">
               FAQ
             </Link>
           </p>
