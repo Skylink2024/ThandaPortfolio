@@ -3,16 +3,11 @@
 import { useMemo } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { AnimatePresence } from 'framer-motion';
-import { Button } from '@/components/ui/Button';
-import { DeviceFrame } from '@/components/ui/DeviceFrame';
 import { Reveal } from '@/components/ui/Reveal';
 import { Section } from '@/components/ui/Section';
 import { ProjectCard, WorkCard } from '@/components/work/ProjectCard';
 import { ProjectFilter } from '@/components/work/ProjectFilter';
-import { exampleDesigns } from '@/components/home/exampleDesigns';
-import { MiniSite } from '@/components/home/MiniSite';
-import { industries } from '@data/builder';
-import { getVisibleProjects, type Industry } from '@data/projects';
+import { namedProjects, type Industry } from '@data/projects';
 import type { PublicCmsProject } from '@/lib/public-content';
 
 export function WorkPageClient({ cmsProjects = [] }: { cmsProjects?: PublicCmsProject[] }) {
@@ -20,7 +15,7 @@ export function WorkPageClient({ cmsProjects = [] }: { cmsProjects?: PublicCmsPr
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const activeParam = searchParams.get('industry');
-  const staticProjects = getVisibleProjects();
+  const staticProjects = namedProjects();
   const hasCms = cmsProjects.length > 0;
 
   const available = useMemo(
@@ -44,8 +39,6 @@ export function WorkPageClient({ cmsProjects = [] }: { cmsProjects?: PublicCmsPr
     router.replace(q ? `${pathname}?${q}` : pathname, { scroll: false });
   }
 
-  const showExamples = !hasCms && staticProjects.length === 0;
-
   return (
     <Section tone="default">
       {hasCms ? (
@@ -64,44 +57,10 @@ export function WorkPageClient({ cmsProjects = [] }: { cmsProjects?: PublicCmsPr
             </Reveal>
           ))}
         </ul>
-      ) : showExamples ? (
-        <>
-          <p className="mb-12 max-w-2xl text-gray-700">
-            Client case studies are on the way. Meanwhile, here are example designs of what your
-            website could look like.
-          </p>
-          <ul className="grid gap-x-8 gap-y-14 md:grid-cols-2">
-            {exampleDesigns.map((design, i) => (
-              <Reveal as="li" key={design.id} delay={(i % 2) * 0.08}>
-                <a href={`/build?industry=${design.industry}`} className="group block">
-                  <div className="bg-surface border-border flex aspect-[16/11] items-center justify-center overflow-hidden rounded-[var(--radius-lg)] border p-6 md:p-10">
-                    <DeviceFrame
-                      device="desktop"
-                      className="w-full shadow-[var(--shadow-md)] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                    >
-                      <MiniSite design={design} />
-                    </DeviceFrame>
-                  </div>
-                  <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
-                    <div className="min-w-0">
-                      <h2 className="text-h3 text-gray-900">{design.name}</h2>
-                      <p className="mt-1 text-gray-700">
-                        {industries.find((x) => x.id === design.industry)?.label} · fictional
-                        business
-                      </p>
-                    </div>
-                    <span className="text-small text-gray-700">Example design</span>
-                  </div>
-                </a>
-              </Reveal>
-            ))}
-          </ul>
-          <div className="mt-16">
-            <Button href="/build" size="lg">
-              Design yours
-            </Button>
-          </div>
-        </>
+      ) : staticProjects.length === 0 ? (
+        <p className="max-w-xl text-gray-700">
+          Selected work will be published here. Nothing is shown until it is a real project.
+        </p>
       ) : (
         <>
           <div className="mb-12">

@@ -60,8 +60,8 @@ export function MobileStickyCta({ className }: MobileStickyCtaProps) {
       )}
     >
       <div className="flex gap-2">
-        <Button href="/build" fullWidth size="sm">
-          Design my website
+        <Button href="/contact" fullWidth size="sm" className="rounded-none">
+          Start a project
         </Button>
         <Button href={waHref} variant="whatsapp" fullWidth size="sm">
           WhatsApp

@@ -47,7 +47,11 @@ export function WorkCard({
             priority={priority}
             unoptimized={remote}
           />
-        ) : null}
+        ) : (
+          <div className="absolute inset-0 flex items-end bg-[#0c0e12] p-5">
+            <span className="text-micro text-white/55">Photograph to be added</span>
+          </div>
+        )}
         {badge ? (
           <span className="text-micro bg-bg/90 absolute top-3 left-3 rounded-full border border-dashed border-gray-300 px-2.5 py-1 text-gray-700">
             {badge}
@@ -101,9 +105,9 @@ export function ProjectCard({
         title={project.name}
         meta={industryLabel(project.industry)}
         description={project.summary}
-        image={project.cover}
+        image={project.cover.endsWith('.svg') ? null : project.cover}
         priority={priority}
-        badge={project.placeholder ? 'Placeholder' : undefined}
+        badge={project.placeholder ? 'In progress' : undefined}
       />
     </motion.div>
   );

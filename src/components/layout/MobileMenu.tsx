@@ -136,13 +136,14 @@ export function MobileMenu({
           </nav>
 
           <div className="mt-auto flex flex-col gap-3 pt-10">
-            <Button href="/build" fullWidth onClick={onClose}>
-              Design my site
+            <Button href="/contact" fullWidth className="rounded-none" onClick={onClose}>
+              Start a Project
             </Button>
             <Button
               href={waHref}
-              variant="whatsapp"
+              variant="outline"
               fullWidth
+              className="rounded-none border-white/35 text-white hover:border-white hover:bg-transparent hover:text-white"
               onClick={onClose}
             >
               WhatsApp

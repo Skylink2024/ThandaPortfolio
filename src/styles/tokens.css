@@ -112,6 +112,15 @@
     0 18px 50px -28px rgba(0, 0, 0, 0.8);
 }
 
+/* Navigation glass: one real blur, a hairline edge, no tinted gradient. */
+.glass-nav {
+  background: rgba(255, 255, 255, 0.07);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  backdrop-filter: blur(28px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
 /* Frosted glass for use on navy / image backgrounds */
 .glass-dark {
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
