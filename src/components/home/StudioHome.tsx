@@ -8,8 +8,16 @@ import { Reveal } from '@/components/ui/Reveal';
 import { LiquidGlass } from '@/components/ui/LiquidGlass';
 import { SkyFrame } from '@/components/home/sky/frame';
 import { Glass } from '@/components/home/sky/glass';
-import { NAV } from '@/lib/home-sky';
+import { HOURS, HOME, NAV } from '@/lib/home-sky';
+import { site } from '@data/site';
 import { ease } from '@/lib/motion';
+
+const STUDIO: Record<string, string> = {
+  '/services': 'A website, a way for customers to reach you, and social media that matches.',
+  '/packages': 'Essential, Business and Social. Every project is quoted for your business.',
+  '/about': `${site.owner}, Cape Town. ${site.tagline}`,
+  '/contact': 'Tell us about your business. We usually reply the same day.',
+};
 
 const examples = [
   { src: '/examples/restaurant.jpg', name: 'Harbour Table', kind: 'Restaurant' },
@@ -187,19 +195,40 @@ export function StudioHome() {
         <ExampleStage />
       </section>
 
-      <section aria-label="The studio" className="px-5 py-16 md:px-8 md:py-24">
-        <ul className="mx-auto grid max-w-[1240px] gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {NAV.map((item) => (
-            <li key={item.href}>
-              <Glass as="a" href={item.href} className="flex items-center justify-between rounded-[28px] px-6 py-7">
-                <span className="text-[22px] font-semibold tracking-[-0.03em] text-ink">{item.label}</span>
-                <span aria-hidden="true" className="text-ink-3">
-                  →
-                </span>
-              </Glass>
-            </li>
-          ))}
-        </ul>
+      <section aria-label="The studio" className="px-5 py-20 md:px-8 md:py-28">
+        <div className="mx-auto max-w-[1240px]">
+          <p className="eyebrow">The studio</p>
+          <h2 className="mt-3 max-w-[16ch] text-[clamp(36px,4.6vw,60px)] leading-[1.02] font-semibold tracking-[-0.045em]">
+            Websites for small businesses in Cape Town.
+          </h2>
+          <p className="mt-5 max-w-[48ch] text-[18px] leading-relaxed text-white/75">{site.description}</p>
+          <ul className="mt-12 grid gap-4 sm:grid-cols-2">
+            {NAV.map((item) => (
+              <li key={item.href}>
+                <Glass as="a" href={item.href} className="flex h-full flex-col rounded-[28px] px-7 py-7">
+                  <span className="flex items-center justify-between">
+                    <span className="text-[26px] font-semibold tracking-[-0.035em] text-ink">{item.label}</span>
+                    <span aria-hidden="true" className="text-ink-3">
+                      →
+                    </span>
+                  </span>
+                  <span className="mt-3 max-w-[36ch] text-[15.5px] leading-relaxed text-ink-2">{STUDIO[item.href]}</span>
+                </Glass>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8 text-[15px] text-white/60">
+            {HOME.whatsappDisplay}
+            <span className="mx-2 text-white/30">·</span>
+            {HOME.email}
+            <span className="mx-2 text-white/30">·</span>
+            {HOME.location}
+            <span className="mx-2 text-white/30">·</span>
+            Mon–Fri {HOURS[0]?.time}
+            <span className="mx-2 text-white/30">·</span>
+            Sat {HOURS[1]?.time}
+          </p>
+        </div>
       </section>
     </SkyFrame>
   );

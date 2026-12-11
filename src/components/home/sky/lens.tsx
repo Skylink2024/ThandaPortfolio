@@ -29,60 +29,29 @@ export function RefractFlag() {
   return null;
 }
 
-const MAP = 128;
-
-/** A circular rim bend, stretched onto round controls. */
-function circleMap() {
+/** A rounded pane at the control's own size, so a wide link still bends like glass. */
+function shapeMap(width: number, height: number, radius: number) {
+  const fit = Math.min(1, 180 / Math.max(width, height, 1));
+  const w = Math.max(8, Math.round(width * fit));
+  const h = Math.max(8, Math.round(height * fit));
+  const rad = Math.min(Math.max(radius * fit, 0), w / 2, h / 2);
   const canvas = document.createElement('canvas');
-  canvas.width = MAP;
-  canvas.height = MAP;
+  canvas.width = w;
+  canvas.height = h;
   const context = canvas.getContext('2d');
   if (!context) return '';
-  const image = context.createImageData(MAP, MAP);
-  const radius = MAP / 2;
-  for (let y = 0; y < MAP; y += 1) {
-    for (let x = 0; x < MAP; x += 1) {
-      const dx = (x + 0.5 - radius) / radius;
-      const dy = (y + 0.5 - radius) / radius;
-      const dist = Math.hypot(dx, dy);
-      let ox = 0;
-      let oy = 0;
-      if (dist < 1) {
-        const edge = Math.max(0, (dist - 0.55) / 0.45) ** 2.2;
-        const pull = 0.22 + 0.82 * edge;
-        ox = -dx * pull;
-        oy = -dy * pull;
-      }
-      const index = (y * MAP + x) * 4;
-      image.data[index] = Math.round(128 + ox * 127);
-      image.data[index + 1] = Math.round(128 + oy * 127);
-      image.data[index + 2] = 128;
-      image.data[index + 3] = 255;
-    }
-  }
-  context.putImageData(image, 0, 0);
-  return canvas.toDataURL('image/png');
-}
-
-/** A rounded slab, stretched onto buttons, chips and cards. */
-function slabMap() {
-  const canvas = document.createElement('canvas');
-  canvas.width = MAP;
-  canvas.height = MAP;
-  const context = canvas.getContext('2d');
-  if (!context) return '';
-  const image = context.createImageData(MAP, MAP);
-  const half = MAP / 2;
-  const rad = 28;
+  const image = context.createImageData(w, h);
+  const hw = w / 2;
+  const hh = h / 2;
   const sd = (px: number, py: number) => {
-    const qx = Math.abs(px) - half + rad;
-    const qy = Math.abs(py) - half + rad;
+    const qx = Math.abs(px) - hw + rad;
+    const qy = Math.abs(py) - hh + rad;
     return Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - rad;
   };
-  for (let y = 0; y < MAP; y += 1) {
-    for (let x = 0; x < MAP; x += 1) {
-      const px = x + 0.5 - half;
-      const py = y + 0.5 - half;
+  for (let y = 0; y < h; y += 1) {
+    for (let x = 0; x < w; x += 1) {
+      const px = x + 0.5 - hw;
+      const py = y + 0.5 - hh;
       const dist = sd(px, py);
       let ox = 0;
       let oy = 0;
@@ -90,13 +59,13 @@ function slabMap() {
         const nx = sd(px + 1, py) - sd(px - 1, py);
         const ny = sd(px, py + 1) - sd(px, py - 1);
         const len = Math.hypot(nx, ny) || 1;
-        const inside = Math.min(1, Math.max(0, -dist) / half);
-        const rim = (1 - inside) ** 1.35;
-        const pull = rim * 0.92 + inside * 0.16;
+        const inside = Math.min(1, Math.max(0, -dist) / Math.min(hw, hh));
+        const rim = (1 - inside) ** 1.2;
+        const pull = rim * 0.9 + inside * 0.12;
         ox = (nx / len) * pull;
         oy = (ny / len) * pull;
       }
-      const index = (y * MAP + x) * 4;
+      const index = (y * w + x) * 4;
       image.data[index] = Math.round(128 + Math.max(-1, Math.min(1, ox)) * 127);
       image.data[index + 1] = Math.round(128 + Math.max(-1, Math.min(1, oy)) * 127);
       image.data[index + 2] = 128;
@@ -133,7 +102,10 @@ function pickTarget(start: Element | null): HTMLElement | null {
     if (node instanceof HTMLElement) {
       if (node.matches('a, button')) {
         const control = node.getBoundingClientRect();
-        if (control.width <= 480 && control.height <= 96) return node;
+        const panel = node.classList.contains('glass');
+        const maxWidth = panel ? 760 : 480;
+        const maxHeight = panel ? 200 : 96;
+        if (control.width <= maxWidth && control.height <= maxHeight) return node;
         return null;
       }
       const box = node.getBoundingClientRect();
@@ -177,7 +149,7 @@ export function LiquidCursor() {
     const displace = displaceRef.current;
     if (!node || !filter || !image || !displace) return;
 
-    const maps = { circle: circleMap(), slab: slabMap() };
+    const cache = new Map<string, string>();
     const state = {
       x: 0,
       y: 0,
@@ -199,7 +171,7 @@ export function LiquidCursor() {
     let frame = 0;
     let running = false;
     let current: HTMLElement | null = null;
-    let shape = '';
+    let mapKey = '';
 
     const paint = () => {
       const width = Math.max(state.w, 0);
@@ -209,17 +181,19 @@ export function LiquidCursor() {
       node.style.height = `${height}px`;
       node.style.borderRadius = `${state.r}px`;
       if (width < 2 || height < 2) return;
-      const next = state.r >= Math.min(width, height) / 2 - 1 ? 'circle' : 'slab';
-      if (next !== shape) {
-        shape = next;
-        image.setAttribute('href', maps[next]);
+      const key = `${Math.round(width)}x${Math.round(height)}x${Math.round(state.r)}`;
+      if (key !== mapKey) {
+        mapKey = key;
+        const cached = cache.get(key) ?? shapeMap(width, height, state.r);
+        cache.set(key, cached);
+        image.setAttribute('href', cached);
       }
       filter.setAttribute('width', width.toFixed(1));
       filter.setAttribute('height', height.toFixed(1));
       image.setAttribute('width', width.toFixed(1));
       image.setAttribute('height', height.toFixed(1));
       const shortest = Math.min(width, height);
-      displace.setAttribute('scale', String(Math.round(Math.min(36, Math.max(16, shortest * 0.42)))));
+      displace.setAttribute('scale', String(Math.round(Math.min(26, Math.max(14, shortest * 0.22)))));
     };
 
     const tick = () => {
