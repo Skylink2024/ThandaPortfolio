@@ -2,7 +2,9 @@
 
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
-import { useEffect, useState, type MouseEvent } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
 import { Logo } from '@/components/layout/Logo';
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
 import { HOURS, HOME, NAV, wa } from '@/lib/home-sky';
@@ -12,7 +14,8 @@ import { useSky } from './providers';
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function SkyHeader() {
-  const { scrollTo, setLocked } = useSky();
+  const { setLocked } = useSky();
+  const pathname = usePathname();
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
@@ -30,12 +33,6 @@ export function SkyHeader() {
     return () => window.removeEventListener('keydown', onKey);
   }, [open, setLocked]);
 
-  const go = (href: string) => (event: MouseEvent) => {
-    event.preventDefault();
-    setOpen(false);
-    scrollTo(href);
-  };
-
   return (
     <>
       <header className="fixed inset-x-0 top-3 z-50 flex justify-center px-3 md:top-5">
@@ -45,10 +42,10 @@ export function SkyHeader() {
           transition={{ duration: 1, ease: EASE, delay: 0.2 }}
           className="w-full max-w-[1040px]"
         >
-          <Glass className={`flex h-[62px] items-center justify-between rounded-full pr-2 pl-5 ${scrolled ? 'glass-strong' : ''}`}>
-            <a href="#top" onClick={go('#top')} aria-label="Brike Web, back to top" className="rounded-full">
+          <Glass className={`flex h-[62px] items-center justify-between gap-3 rounded-full pr-2 pl-5 ${scrolled ? 'glass-strong' : ''}`}>
+            <Link href="/" aria-label="Brike Web, home" className="rounded-full">
               <Logo className="text-ink" />
-            </a>
+            </Link>
             <nav aria-label="Main" className="hidden lg:block" onMouseLeave={() => setHovered(null)}>
               <ul className="flex items-center gap-1">
                 {NAV.map((item) => (
@@ -60,15 +57,15 @@ export function SkyHeader() {
                         transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                       />
                     ) : null}
-                    <a
+                    <Link
                       href={item.href}
-                      onClick={go(item.href)}
+                      aria-current={pathname === item.href ? 'page' : undefined}
                       onMouseEnter={() => setHovered(item.href)}
                       onFocus={() => setHovered(item.href)}
-                      className="relative block rounded-full px-4 py-2 text-[14.5px] font-medium text-ink/80 hover:text-ink"
+                      className="relative block rounded-full px-3.5 py-2 text-[14.5px] font-medium text-ink/80 hover:text-ink aria-[current=page]:text-ink"
                     >
                       {item.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -129,16 +126,17 @@ export function SkyHeader() {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.08 + index * 0.04, ease: EASE }}
                     >
-                      <a
+                      <Link
                         href={item.href}
-                        onClick={go(item.href)}
+                        aria-current={pathname === item.href ? 'page' : undefined}
+                        onClick={() => setOpen(false)}
                         className="flex items-center justify-between rounded-2xl px-4 py-3.5 text-[22px] font-semibold tracking-[-0.03em] text-ink active:bg-white/50"
                       >
                         {item.label}
                         <span aria-hidden="true" className="text-ink-3">
                           →
                         </span>
-                      </a>
+                      </Link>
                     </motion.li>
                   ))}
                 </ul>

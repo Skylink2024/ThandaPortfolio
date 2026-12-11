@@ -49,7 +49,7 @@ export function Footer({ className }: FooterProps) {
 
           <div>
             <p className="text-micro text-[#10283c]/50">
-                <Link href="/#services" className="transition-colors hover:text-[#10283c]">
+                <Link href="/services" className="transition-colors hover:text-[#10283c]">
                 Services
               </Link>
             </p>

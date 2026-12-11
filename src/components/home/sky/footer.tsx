@@ -1,5 +1,6 @@
+import Link from 'next/link';
 import { Logo } from '@/components/layout/Logo';
-import { HOME } from '@/lib/home-sky';
+import { HOME, NAV } from '@/lib/home-sky';
 
 export function SkyFooter() {
   const year = new Date().getFullYear();
@@ -8,6 +9,13 @@ export function SkyFooter() {
       <div className="mx-auto flex max-w-[1240px] flex-col gap-6 border-t border-white/15 pt-8 sm:flex-row sm:items-center sm:justify-between">
         <Logo className="text-white" />
         <ul className="flex flex-wrap gap-x-5 gap-y-2 text-[14px] text-white/70">
+          {NAV.map((item) => (
+            <li key={item.href}>
+              <Link href={item.href} className="hover:text-white">
+                {item.label}
+              </Link>
+            </li>
+          ))}
           {HOME.socials.map((social) => (
             <li key={social.label}>
               <a href={social.href} target="_blank" rel="noopener noreferrer" className="hover:text-white">

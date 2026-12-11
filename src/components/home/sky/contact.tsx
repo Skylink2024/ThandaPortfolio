@@ -1,12 +1,13 @@
 import { Clock, Mail, MapPin } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
+import { cn } from '@/lib/cn';
 import { HOURS, HOME, wa } from '@/lib/home-sky';
 import { Glass } from './glass';
 import { Reveal } from './reveal';
 
-export function ContactBand() {
+export function ContactBand({ className }: { className?: string }) {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="relative scroll-mt-28 px-5 py-28 md:px-8 md:py-40">
+    <section id="contact" aria-labelledby="contact-title" className={cn('relative scroll-mt-28 px-5 py-28 md:px-8 md:py-40', className)}>
       <div className="mx-auto grid max-w-[1240px] items-center gap-10 lg:grid-cols-12">
         <div className="lg:col-span-6">
           <Reveal>

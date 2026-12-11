@@ -29,9 +29,10 @@ export const HOURS = [
 ] as const;
 
 export const NAV = [
-  { label: 'Services', href: '#services' },
-  { label: 'Packages', href: '#packages' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Services', href: '/services' },
+  { label: 'Packages', href: '/packages' },
+  { label: 'About', href: '/about' },
+  { label: 'Contact', href: '/contact' },
 ] as const;
 
 export type ServiceIcon = 'site' | 'menu' | 'map' | 'chat' | 'booking' | 'social';

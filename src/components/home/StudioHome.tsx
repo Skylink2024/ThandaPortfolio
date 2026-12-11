@@ -7,6 +7,8 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Reveal } from '@/components/ui/Reveal';
 import { LiquidGlass } from '@/components/ui/LiquidGlass';
 import { SkyFrame } from '@/components/home/sky/frame';
+import { Glass } from '@/components/home/sky/glass';
+import { NAV } from '@/lib/home-sky';
 import { ease } from '@/lib/motion';
 
 const examples = [
@@ -183,6 +185,21 @@ export function StudioHome() {
           </Reveal>
         </div>
         <ExampleStage />
+      </section>
+
+      <section aria-label="The studio" className="px-5 py-16 md:px-8 md:py-24">
+        <ul className="mx-auto grid max-w-[1240px] gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {NAV.map((item) => (
+            <li key={item.href}>
+              <Glass as="a" href={item.href} className="flex items-center justify-between rounded-[28px] px-6 py-7">
+                <span className="text-[22px] font-semibold tracking-[-0.03em] text-ink">{item.label}</span>
+                <span aria-hidden="true" className="text-ink-3">
+                  →
+                </span>
+              </Glass>
+            </li>
+          ))}
+        </ul>
       </section>
     </SkyFrame>
   );

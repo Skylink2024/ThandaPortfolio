@@ -1,4 +1,5 @@
 import { ArrowUpRight, Camera, MessageCircle, MonitorSmartphone } from 'lucide-react';
+import { cn } from '@/lib/cn';
 import { SERVICES, wa, type ServiceIcon } from '@/lib/home-sky';
 import { Glass } from './glass';
 import { Reveal, SectionHead } from './reveal';
@@ -11,11 +12,11 @@ const ICONS: Record<Extract<ServiceIcon, 'site' | 'chat' | 'social'>, typeof Cam
 
 const SHOWN = ['websites', 'whatsapp', 'social'] as const;
 
-export function SkyServices() {
+export function SkyServices({ className }: { className?: string }) {
   const services = SHOWN.map((id) => SERVICES.find((service) => service.id === id)).filter((service) => service != null);
 
   return (
-    <section id="services" aria-labelledby="services-title" className="relative scroll-mt-28 px-5 py-28 md:px-8 md:py-40">
+    <section id="services" aria-labelledby="services-title" className={cn('relative scroll-mt-28 px-5 py-28 md:px-8 md:py-40', className)}>
       <div className="mx-auto max-w-[1240px]">
         <SectionHead
           id="services-title"

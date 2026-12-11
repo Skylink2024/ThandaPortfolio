@@ -1,12 +1,13 @@
 import { Check } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
+import { cn } from '@/lib/cn';
 import { FEATURES, PACKAGES, wa } from '@/lib/home-sky';
 import { Glass } from './glass';
 import { Reveal, SectionHead } from './reveal';
 
-export function Packages() {
+export function Packages({ className }: { className?: string }) {
   return (
-    <section id="packages" aria-labelledby="packages-title" className="relative scroll-mt-28 px-5 py-28 md:px-8 md:py-40">
+    <section id="packages" aria-labelledby="packages-title" className={cn('relative scroll-mt-28 px-5 py-28 md:px-8 md:py-40', className)}>
       <div className="mx-auto max-w-[1240px]">
         <SectionHead
           id="packages-title"

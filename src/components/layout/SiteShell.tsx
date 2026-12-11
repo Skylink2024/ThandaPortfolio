@@ -11,7 +11,7 @@ import { ScrollProgress } from '@/components/layout/ScrollProgress';
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const home = pathname === '/';
+  const home = ['/', '/services', '/packages', '/about', '/contact'].includes(pathname);
 
   return (
     <>
