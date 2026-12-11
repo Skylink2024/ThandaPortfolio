@@ -110,7 +110,7 @@ export function SkyHeader() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-sky-deep/10 px-3 pt-[84px] backdrop-blur-[6px] lg:hidden"
+            className="fixed inset-0 z-40 bg-black/55 px-3 pt-[84px] backdrop-blur-[6px] lg:hidden"
             onClick={() => setOpen(false)}
           >
             <motion.div

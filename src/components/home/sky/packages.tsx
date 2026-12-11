@@ -6,7 +6,7 @@ import { Reveal, SectionHead } from './reveal';
 
 export function Packages() {
   return (
-    <section id="packages" aria-labelledby="packages-title" className="relative scroll-mt-24 px-5 py-24 md:px-8 md:py-32">
+    <section id="packages" aria-labelledby="packages-title" className="relative scroll-mt-28 px-5 py-28 md:px-8 md:py-40">
       <div className="mx-auto max-w-[1240px]">
         <SectionHead
           id="packages-title"
@@ -15,10 +15,10 @@ export function Packages() {
           intro="Every project is quoted for your business, based on what you need. Message us for a quote."
           center
         />
-        <div className="mt-14 grid items-stretch gap-5 lg:mt-20 lg:grid-cols-3">
+        <div className="mt-16 grid items-stretch gap-6 lg:mt-24 lg:grid-cols-3">
           {PACKAGES.map((pack, column) => (
-            <Reveal key={pack.id} delay={column * 0.08} className={pack.featured ? 'lg:-mt-6 lg:mb-6' : ''}>
-              <Glass tilt={4} className={`flex h-full flex-col rounded-[36px] p-8 ${pack.featured ? 'glass-strong ring-1 ring-white/70' : ''}`}>
+            <Reveal key={pack.id} delay={column * 0.08}>
+              <Glass className={`flex h-full flex-col rounded-[28px] p-8 ${pack.featured ? 'glass-strong' : ''}`}>
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="text-[28px] font-semibold tracking-[-0.04em] text-ink">{pack.name}</h3>
                   {pack.featured ? (

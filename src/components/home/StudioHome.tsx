@@ -92,8 +92,8 @@ function ExampleStage() {
                 onClick={() => go(exampleIndex)}
                 className={
                   active
-                    ? 'rounded-full bg-[#10283c] px-3 py-1.5 text-sm text-white'
-                    : 'rounded-full px-3 py-1.5 text-sm text-[#10283c]/60 hover:text-[#10283c]'
+                    ? 'rounded-full bg-white px-3 py-1.5 text-sm text-[#12141a]'
+                    : 'rounded-full px-3 py-1.5 text-sm text-white/60 hover:text-white'
                 }
               >
                 {example.name}
@@ -172,11 +172,11 @@ export function StudioHome() {
       <section id="work" className="scroll-mt-28 pt-16 pb-12">
         <div className="mx-auto w-full max-w-[1440px] px-5 pb-16 md:px-10 md:pb-24">
           <Reveal>
-            <p className="text-micro text-[#10283c]/50">Example sites</p>
-            <h2 className="mt-5 max-w-[14em] text-[clamp(2.2rem,4vw,3.4rem)] leading-[1.02] font-medium tracking-[-0.045em]">
+            <p className="text-micro text-white/50">Example sites</p>
+            <h2 className="mt-5 max-w-[14em] text-[clamp(2.2rem,4vw,3.4rem)] leading-[1.02] font-medium tracking-[-0.045em] text-white">
               Different businesses. The same care.
             </h2>
-            <p className="mt-5 max-w-lg text-[#10283c]/75">
+            <p className="mt-5 max-w-lg text-white/70">
               These are example designs, not client projects. They show the kind of site a
               restaurant, a shop, a salon or a tour company can have.
             </p>

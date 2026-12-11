@@ -6,7 +6,7 @@ import { Reveal } from './reveal';
 
 export function ContactBand() {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="relative scroll-mt-24 px-5 py-24 md:px-8 md:py-32">
+    <section id="contact" aria-labelledby="contact-title" className="relative scroll-mt-28 px-5 py-28 md:px-8 md:py-40">
       <div className="mx-auto grid max-w-[1240px] items-center gap-10 lg:grid-cols-12">
         <div className="lg:col-span-6">
           <Reveal>
@@ -23,7 +23,7 @@ export function ContactBand() {
               href={wa()}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-glass mt-8 min-h-[58px] bg-ink px-7 text-[17px] text-white shadow-[inset_0_1px_0_rgba(255,255,255,.25),0_16px_36px_-14px_rgba(10,37,64,.8)]"
+              className="btn-glass mt-8 min-h-[58px] bg-white px-7 text-[17px] text-[#12141a]"
             >
               <WhatsAppIcon className="size-5" />
               Chat on WhatsApp
