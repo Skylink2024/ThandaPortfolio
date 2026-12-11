@@ -1,4 +1,3 @@
-import { preload } from 'react-dom';
 import { Suspense } from 'react';
 import { Hero } from '@/components/home/Hero';
 import { WorkShowcase } from '@/components/home/WorkShowcase';
@@ -15,8 +14,6 @@ import {
 } from '@/lib/public-content';
 
 export default function HomePage() {
-  preload('/hero-gradient.jpg', { as: 'image', fetchPriority: 'high' });
-
   return (
     <>
       <Hero />

@@ -4,9 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Menu } from 'lucide-react';
+import { ArrowUpRight, Menu } from 'lucide-react';
 import type { SiteConfig } from '@data/site';
-import { Button } from '@/components/ui/Button';
 import { ThemeToggle } from '@/components/layout/ThemeToggle';
 import { Logo } from '@/components/layout/Logo';
 import { MobileMenu } from '@/components/layout/MobileMenu';
@@ -22,6 +21,7 @@ export function Navbar({ items, className }: NavbarProps) {
   const pathname = usePathname();
   const reduced = useReducedMotion();
   const [compact, setCompact] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const lastY = useRef(0);
@@ -33,6 +33,8 @@ export function Navbar({ items, className }: NavbarProps) {
     function onScroll() {
       const y = window.scrollY;
       setCompact(y > 24);
+      const hero = document.getElementById('hero');
+      setPastHero(hero ? hero.getBoundingClientRect().bottom < 80 : y > 80);
 
       if (y <= 400) {
         setHidden(false);
@@ -48,9 +50,9 @@ export function Navbar({ items, className }: NavbarProps) {
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [pathname]);
 
-  const overHero = pathname === '/' && !compact && !menuOpen;
+  const overHero = pathname === '/' && !pastHero && !menuOpen;
 
   return (
     <>
@@ -59,7 +61,7 @@ export function Navbar({ items, className }: NavbarProps) {
           'sticky top-0 z-40 transition-[transform,background-color,border-color,box-shadow] duration-300 ease-out',
           overHero
             ? 'border-b border-transparent bg-transparent'
-            : 'glass border-x-0 border-t-0 shadow-[var(--shadow-sm)]',
+            : 'border-b border-border bg-bg',
           hidden && !menuOpen && '-translate-y-full',
           className,
         )}
@@ -134,10 +136,17 @@ export function Navbar({ items, className }: NavbarProps) {
           </nav>
 
           <div className="flex items-center gap-2">
-            <ThemeToggle className={overHero ? 'border-white/25 text-white' : undefined} />
-            <Button href="/build" size="sm" className="hidden md:inline-flex">
-              Design my site
-            </Button>
+            <ThemeToggle className={overHero ? 'border-white/20 text-white' : undefined} />
+            <Link
+              href="/build"
+              className={cn(
+                'text-small hidden items-center gap-1 md:inline-flex',
+                overHero ? 'text-white' : 'text-gray-900',
+              )}
+            >
+              Start a project
+              <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </Link>
             <button
               ref={menuButtonRef}
               type="button"

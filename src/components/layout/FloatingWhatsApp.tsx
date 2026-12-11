@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { useReducedMotion } from 'framer-motion';
 import { site } from '@data/site';
 import { whatsappLink } from '@/lib/whatsapp';
 import { Tooltip } from '@/components/ui/Tooltip';
@@ -30,7 +29,6 @@ export function FloatingWhatsApp({
   message = "Hi Thanda, I found Brike Web and I'd like a website.",
 }: FloatingWhatsAppProps) {
   const pathname = usePathname();
-  const reduced = useReducedMotion();
   const stickyVisible = useStickyCtaVisible();
   const [isMobile, setIsMobile] = useState(false);
   const href = whatsappLink(site.whatsappNumber, message);
@@ -44,6 +42,7 @@ export function FloatingWhatsApp({
   }, []);
 
   if (pathname.startsWith('/build')) return null;
+  if (pathname === '/' && !stickyVisible) return null;
   if (isMobile && stickyVisible) return null;
 
   return (
@@ -54,8 +53,7 @@ export function FloatingWhatsApp({
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"
         className={cn(
-          'relative inline-flex size-14 items-center justify-center rounded-full bg-orange text-navy shadow-[var(--shadow-md)]',
-          !reduced && 'brike-wa-pulse',
+          'relative inline-flex size-12 items-center justify-center rounded-full bg-navy text-white',
         )}
       >
         <WhatsAppIcon className="size-7" />

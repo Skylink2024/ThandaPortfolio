@@ -40,7 +40,7 @@ export function MeetThanda({
         <Reveal>
           <div
             ref={ref}
-            className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-[var(--radius-lg)] border border-border bg-surface-2 shadow-[var(--shadow-md)]"
+            className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden bg-surface-2"
           >
             <motion.div
               className="absolute inset-x-0 top-[-6%] bottom-[-6%]"

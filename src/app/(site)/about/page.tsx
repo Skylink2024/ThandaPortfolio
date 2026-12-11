@@ -48,7 +48,7 @@ export default async function AboutPage() {
       <section className="bg-bg pt-28 pb-[var(--section-pad-y)] md:pt-40">
         <div className="container-brike grid gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-5">
-            <div className="border-border bg-surface-2 relative overflow-hidden rounded-[var(--radius-lg)] border">
+            <div className="bg-surface-2 relative overflow-hidden">
               <Image
                 src={photoSrc}
                 alt={name}

@@ -99,7 +99,7 @@ export function MobileMenu({
         >
           <div className="mb-8 flex items-center justify-between">
             <p id={titleId} className="font-heading text-lg font-extrabold">
-              <Logo tone="dark" className="h-8" />
+              <Logo tone="dark" />
               <span className="sr-only">Menu</span>
             </p>
             <button
@@ -127,7 +127,7 @@ export function MobileMenu({
                 <Link
                   href={item.href}
                   onClick={onClose}
-                  className="block py-1 font-heading text-[28px] font-bold leading-tight"
+                  className="block py-1 font-heading text-[2rem] leading-none font-medium tracking-[-0.04em]"
                 >
                   {item.label}
                 </Link>

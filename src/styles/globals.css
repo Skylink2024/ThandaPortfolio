@@ -36,21 +36,21 @@
   --color-bronze: var(--navy-700);
   --color-on-gold: #ffffff;
 
-  --font-heading: var(--font-inter);
-  --font-sans: var(--font-inter);
-  --font-serif: var(--font-noto-serif);
-  --font-mono: var(--font-jetbrains);
+  --font-heading: var(--font-sans-family), system-ui, sans-serif;
+  --font-sans: var(--font-sans-family), system-ui, sans-serif;
+  --font-serif: var(--font-serif-family), Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 20px;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 0px;
+  --radius-xl: 12px;
   --radius-full: 9999px;
 
-  --shadow-sm: 0 1px 2px rgba(11, 18, 32, 0.05);
-  --shadow-md: 0 6px 20px -8px rgba(11, 18, 32, 0.12);
-  --shadow-lg: 0 24px 48px -20px rgba(11, 18, 32, 0.22);
-  --shadow-glow: 0 6px 20px -8px rgba(11, 18, 32, 0.14);
+  --shadow-sm: 0 1px 0 rgba(17, 17, 17, 0.04);
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-glow: none;
 }
 
 html {
@@ -76,9 +76,10 @@ html {
   body {
     background-color: var(--bg);
     color: var(--gray-700);
-    font-family: var(--font-inter), system-ui, sans-serif;
+    font-family: var(--font-sans-family), system-ui, sans-serif;
     font-size: var(--text-body);
     line-height: var(--leading-body);
+    font-weight: 400;
     overflow-x: clip;
     transition:
       background-color 0.4s ease,
@@ -91,8 +92,9 @@ html {
   h4,
   h5,
   h6 {
-    font-family: var(--font-inter), system-ui, sans-serif;
-    font-weight: 700;
+    font-family: var(--font-sans-family), system-ui, sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.035em;
     color: var(--gray-900);
   }
 }
@@ -128,8 +130,8 @@ html {
 .text-display {
   font-size: var(--text-display);
   line-height: var(--leading-display);
-  font-weight: 800;
-  letter-spacing: -0.04em;
+  font-weight: 500;
+  letter-spacing: -0.05em;
   text-wrap: balance;
   overflow-wrap: break-word;
 }
@@ -137,30 +139,30 @@ html {
 .text-h1 {
   font-size: var(--text-h1);
   line-height: var(--leading-h1);
-  font-weight: 800;
-  letter-spacing: -0.04em;
+  font-weight: 500;
+  letter-spacing: -0.045em;
 }
 
 .text-h2 {
   font-size: var(--text-h2);
   line-height: var(--leading-h2);
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-weight: 500;
+  letter-spacing: -0.04em;
 }
 
 .text-h3 {
   font-size: var(--text-h3);
   line-height: var(--leading-h3);
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 500;
+  letter-spacing: -0.03em;
 }
 
-/* Occasional serif italic, matching the word "Web" in the logo. */
+/* One serif italic, used for a single word — never a decoration pass. */
 .accent-word {
-  font-family: var(--font-serif), "Noto Serif Display", Georgia, serif;
+  font-family: var(--font-serif-family), Georgia, serif;
   font-style: italic;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-weight: 400;
+  letter-spacing: -0.03em;
   color: var(--orange-ink);
 }
 
@@ -183,8 +185,8 @@ html {
 .text-micro {
   font-size: var(--text-micro);
   line-height: var(--leading-micro);
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-weight: 500;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 

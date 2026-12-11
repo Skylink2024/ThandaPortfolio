@@ -1,28 +1,19 @@
 'use client';
 
-import { useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
-import { MagneticButton } from '@/components/ui/MagneticButton';
-import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
+import { Button } from '@/components/ui/Button';
 import { getPackage } from '@/lib/pricing';
 import { formatZAR } from '@/lib/format';
 import { whatsappLink } from '@/lib/whatsapp';
 import { site } from '@data/site';
-import { HeroMockupCycler } from './HeroMockupCycler';
 
 const facts = [
   { label: 'Deposit', value: 'R0' },
-  { label: 'Websites from', value: formatZAR(getPackage('starter').price) },
+  { label: 'From', value: formatZAR(getPackage('starter').price) },
   { label: 'Delivery', value: '3–10 days' },
 ];
 
 export function Hero() {
-  const reduced = useReducedMotion();
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const contentY = useTransform(scrollYProgress, [0, 1], ['0%', '-6%']);
-
   const waHref = whatsappLink(
     site.whatsappNumber,
     "Hi Thanda, I found Brike Web and I'd like a website.",
@@ -30,88 +21,56 @@ export function Hero() {
 
   return (
     <section
-      ref={ref}
       id="hero"
-      className="bg-navy-900 relative isolate -mt-[72px] overflow-hidden pt-28 pb-16 text-white md:pt-44 md:pb-28"
+      className="bg-navy-900 relative -mt-[72px] flex min-h-[100svh] flex-col justify-end text-white"
     >
-      <div aria-hidden="true" className="absolute inset-0 -z-10">
-        <img
-          src="/hero-gradient.jpg"
-          alt=""
-          width={960}
-          height={540}
-          fetchPriority="high"
-          decoding="async"
-          className="absolute inset-0 h-full w-full object-cover object-center"
-        />
-      </div>
-      <div aria-hidden="true" className="hero-scrim absolute inset-0 -z-10" />
+      <div className="container-brike flex flex-1 flex-col justify-end pt-32 pb-10 md:pt-36 md:pb-14">
+        <p className="text-micro text-white/50">Cape Town</p>
 
-      <motion.div
-        style={reduced ? undefined : { y: contentY }}
-        className="container-brike grid items-center gap-14 lg:grid-cols-12 lg:gap-10"
-      >
-        <div className="min-w-0 lg:col-span-6">
-          <h1 className="text-display text-white [text-shadow:0_2px_24px_rgba(10,26,54,0.55)]">
-            <span className="block tracking-[-0.05em]">Your website first.</span>
-            <span className="mt-2 block text-[0.46em] leading-[1.15] font-medium tracking-[-0.03em] text-white/80 sm:mt-3 sm:text-[0.42em]">
-              You pay when you <span className="accent-word on-dark">love</span> it.
-            </span>
-          </h1>
+        <h1 className="mt-6 max-w-[11ch] text-[clamp(3.15rem,8.6vw,7.4rem)] leading-[0.9] font-medium tracking-[-0.055em] text-white">
+          Your website first.
+        </h1>
+        <p className="mt-4 max-w-[12em] text-[clamp(1.7rem,3.2vw,2.65rem)] leading-[1.08] font-medium tracking-[-0.04em] text-balance text-white/75">
+          You pay when you <span className="accent-word on-dark">love</span> it.
+        </p>
 
-          <p className="text-lead mt-6 max-w-xl text-white">
-            Modern websites for Cape Town small businesses, designed and built by me in days, not
-            months. No deposit, no risk.
+        <div className="mt-12 grid gap-8 border-t border-white/15 pt-8 md:mt-16 md:grid-cols-12 md:items-end">
+          <p className="text-lead max-w-md text-white/70 md:col-span-6">
+            Modern websites for Cape Town small businesses. Designed and built in days. No deposit,
+            no risk.
           </p>
-
-          <div className="mt-8 flex w-full flex-col gap-3 sm:mt-9 sm:flex-row sm:items-center">
-            <MagneticButton
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center md:col-span-6 md:justify-end">
+            <Button
               href="/build"
               size="lg"
-              strength={0.15}
-              fullWidth
-              className="w-full sm:w-auto"
               icon={<ArrowRight className="size-4" />}
               iconPosition="right"
+              className="w-full sm:w-auto"
             >
               Design my website
-            </MagneticButton>
+            </Button>
             <a
               href={waHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-[var(--radius-md)] bg-orange px-6 text-base font-semibold text-navy transition hover:brightness-95 sm:h-14 sm:w-auto"
+              className="text-small inline-flex h-12 items-center justify-center px-2 text-white/80 underline decoration-white/30 underline-offset-4 transition-colors hover:text-white sm:h-14"
             >
-              <WhatsAppIcon className="size-5" />
               WhatsApp me
             </a>
           </div>
-
-          <dl className="mt-10 grid max-w-xl grid-cols-1 gap-2 min-[480px]:grid-cols-3 min-[480px]:gap-3">
-            {facts.map((f) => (
-              <div
-                key={f.label}
-                className="glass-dark flex items-center justify-between gap-4 rounded-[var(--radius-lg)] px-4 py-3 min-[480px]:block min-[480px]:py-4"
-              >
-                <dt className="text-xs font-semibold tracking-wide text-white/80">{f.label}</dt>
-                <dd
-                  className={
-                    f.label === 'Websites from'
-                      ? 'font-heading text-lg font-bold tracking-tight text-orange min-[480px]:mt-1.5 sm:text-2xl'
-                      : 'font-heading text-lg font-semibold tracking-tight text-white min-[480px]:mt-1.5 sm:text-2xl'
-                  }
-                >
-                  {f.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
         </div>
 
-        <div className="min-w-0 lg:col-span-6">
-          <HeroMockupCycler />
-        </div>
-      </motion.div>
+        <dl className="mt-12 grid grid-cols-3 gap-4 border-t border-white/15 pt-6 md:mt-14">
+          {facts.map((fact) => (
+            <div key={fact.label}>
+              <dt className="text-micro text-white/45">{fact.label}</dt>
+              <dd className="mt-2 text-lg font-medium tracking-[-0.03em] text-white md:text-2xl">
+                {fact.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </section>
   );
 }

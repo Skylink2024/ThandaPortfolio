@@ -1,72 +1,69 @@
-/* Brike Web design tokens — light (default) + dark via [data-theme="dark"] */
+/* Brike Web design tokens — warm paper + ink, orange only as a signal. */
 
 :root {
-  /* Colours — light. The page is white, navy, and orange. Blue is Webbie and small icons only. */
-  --navy: #0a1a36;
-  --navy-900: #0a1a36;
-  --navy-700: #1a3158;
-  --blue: #2f6fe0;
-  --blue-600: #245bc0;
-  --blue-100: #e7effc;
+  /* Ink stands in for the old navy so dark bands read as black, not a template blue. */
+  --navy: #111111;
+  --navy-900: #111111;
+  --navy-700: #2a2a2a;
+  --blue: #111111;
+  --blue-600: #2a2a2a;
+  --blue-100: #f0ece6;
   --orange: #ff7a1a;
-  /* #FF7A1A is 2.6:1 on white, so accent text on white uses this darker orange. Fills stay --orange. */
-  --orange-ink: #b84300;
-  /* Links are navy so the page does not read as blue. 17:1 on white. */
-  --link: #0a1a36;
-  --cyan-glow: #2f6fe0;
-  --bg: #ffffff;
-  --surface: #ffffff;
-  /* Cool hairline for controls and table heads. Not a section background. */
-  --surface-2: #e8edf4;
-  --border: #d5dce8;
-  --gray-900: #0a1a36;
-  --gray-700: #0a1a36;
-  --gray-500: #3a4c66;
-  --gray-300: #c5cedb;
-  --success: #16a34a;
-  --warning: #d97706;
-  --danger: #dc2626;
+  /* Orange fills fail contrast on paper, so accent text uses this darker orange. */
+  --orange-ink: #c2410c;
+  --link: #111111;
+  --cyan-glow: #111111;
+  --bg: #f6f4f0;
+  --surface: #fbfaf7;
+  --surface-2: #ece8e1;
+  --border: #e3ddd4;
+  --gray-900: #141414;
+  --gray-700: #3f3a34;
+  --gray-500: #6f685f;
+  --gray-300: #d9d3c9;
+  --success: #1f7a3a;
+  --warning: #a16207;
+  --danger: #b42318;
   --whatsapp: #ff7a1a;
 
-  /* Radii */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 20px;
+  /* Radii — almost sharp. Device frames keep a little curve via --radius-xl. */
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 0px;
+  --radius-xl: 12px;
   --radius-full: 9999px;
 
-  /* Shadows */
-  --shadow-sm: 0 1px 2px rgba(10, 26, 54, 0.06);
-  --shadow-md: 0 10px 30px -12px rgba(10, 26, 54, 0.18);
-  --shadow-lg: 0 30px 60px -24px rgba(10, 26, 54, 0.3);
-  --shadow-glow: 0 12px 32px -12px rgba(255, 122, 26, 0.45);
+  /* Shadows — hairline, never a glow. */
+  --shadow-sm: 0 1px 0 rgba(17, 17, 17, 0.04);
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-glow: none;
 
-  /* Brand gradient — navy only */
-  --brand-gradient: linear-gradient(160deg, #0a1a36 0%, #1a3158 100%);
+  --brand-gradient: #111111;
 
   /* Type scale */
-  --text-display: clamp(2.15rem, 8.2vw, 5.1rem);
-  --text-h1: clamp(1.85rem, 4.4vw + 0.6rem, 3.75rem);
-  --text-h2: clamp(1.5rem, 2.2vw + 0.8rem, 2.75rem);
-  --text-h3: clamp(1.15rem, 0.6vw + 1rem, 1.375rem);
-  --text-lead: 1.1875rem;
+  --text-display: clamp(2.7rem, 6.4vw, 5.75rem);
+  --text-h1: clamp(2.1rem, 3.6vw + 0.4rem, 3.5rem);
+  --text-h2: clamp(1.85rem, 2vw + 0.8rem, 3.15rem);
+  --text-h3: clamp(1.2rem, 0.4vw + 1rem, 1.5rem);
+  --text-lead: 1.125rem;
   --text-body: 1rem;
   --text-small: 0.875rem;
-  --text-micro: 0.75rem;
+  --text-micro: 0.6875rem;
 
-  --leading-display: 1.08;
-  --leading-h1: 1.06;
-  --leading-h2: 1.12;
-  --leading-h3: 1.3;
-  --leading-lead: 1.6;
-  --leading-body: 1.65;
-  --leading-small: 1.5;
+  --leading-display: 0.96;
+  --leading-h1: 1.02;
+  --leading-h2: 1.05;
+  --leading-h3: 1.25;
+  --leading-lead: 1.55;
+  --leading-body: 1.6;
+  --leading-small: 1.45;
   --leading-micro: 1.4;
 
   /* Container */
-  --container-max: 1200px;
-  --section-pad-y: 64px;
-  --container-pad-x: 16px;
+  --container-max: 1180px;
+  --section-pad-y: 80px;
+  --container-pad-x: 20px;
 }
 
 @media (min-width: 768px) {
@@ -84,27 +81,27 @@
 }
 
 [data-theme='dark'] {
-  --navy: #0a1a36;
-  --navy-900: #071226;
-  --navy-700: #1a3158;
-  --blue: #2f6fe0;
-  --blue-600: #245bc0;
-  --blue-100: #163056;
+  --navy: #0c0c0c;
+  --navy-900: #0c0c0c;
+  --navy-700: #1c1c1c;
+  --blue: #f6f4f0;
+  --blue-600: #d9d3c9;
+  --blue-100: #1c1c1c;
   --orange: #ff7a1a;
-  --orange-ink: #ff7a1a;
-  --link: #ffffff;
-  --cyan-glow: #2f6fe0;
-  --bg: #0a1a36;
-  --surface: #0a1a36;
-  --surface-2: #1a3158;
-  --border: #2c4366;
-  --gray-900: #ffffff;
-  --gray-700: #ffffff;
-  --gray-500: #d5dce6;
-  --gray-300: #5a6e8c;
-  --success: #22c55e;
-  --warning: #f59e0b;
-  --danger: #ef4444;
+  --orange-ink: #ff8a3d;
+  --link: #f6f4f0;
+  --cyan-glow: #f6f4f0;
+  --bg: #0c0c0c;
+  --surface: #141414;
+  --surface-2: #1c1c1c;
+  --border: #2a2a2a;
+  --gray-900: #f6f4f0;
+  --gray-700: #d4cfc7;
+  --gray-500: #a39e96;
+  --gray-300: #3a3a3a;
+  --success: #3dba6a;
+  --warning: #f5b942;
+  --danger: #f07167;
   --whatsapp: #ff7a1a;
 }
 

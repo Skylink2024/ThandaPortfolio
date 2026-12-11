@@ -27,7 +27,7 @@ function titleWithAccent(title: string, accent?: string) {
 /** Left-aligned editorial page intro used at the top of every inner page. */
 export function PageHeader({ eyebrow, title, subtitle, className, children, accent }: PageHeaderProps) {
   return (
-    <header className={cn('border-border bg-bg border-b pt-28 pb-14 md:pt-40 md:pb-20', className)}>
+    <header className={cn('bg-bg pt-28 pb-16 md:pt-40 md:pb-24', className)}>
       <div className="container-brike">
         <Reveal>
           <p className="text-micro flex items-center gap-3 text-gray-500">

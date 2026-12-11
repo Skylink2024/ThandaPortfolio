@@ -1,23 +1,26 @@
 import { cn } from '@/lib/cn';
 
 export interface LogoProps {
-  /** `dark` is the white wordmark for navy backgrounds. `light` is the navy wordmark. */
+  /** `dark` is for black backgrounds. `light` is for paper. */
   tone?: 'light' | 'dark';
   className?: string;
   priority?: boolean;
 }
 
-export function Logo({ tone = 'light', className, priority = false }: LogoProps) {
-  const src = tone === 'dark' ? '/brand/logo-on-dark.svg' : '/brand/logo-on-light.svg';
+/** Typographic wordmark. The illustrated mark stays off the chrome. */
+export function Logo({ tone = 'light', className }: LogoProps) {
+  const onDark = tone === 'dark';
 
   return (
-    <img
-      src={src}
-      alt=""
-      width={792}
-      height={164}
-      fetchPriority={priority ? 'high' : 'auto'}
-      className={cn('h-7 w-auto sm:h-8 md:h-9', className)}
-    />
+    <span
+      className={cn(
+        'font-heading inline-flex items-baseline gap-[0.28em] text-[1.05rem] leading-none font-medium tracking-[-0.045em] sm:text-[1.15rem]',
+        onDark ? 'text-white' : 'text-gray-900',
+        className,
+      )}
+    >
+      Brike
+      <span className={cn('accent-word text-[1.08em]', onDark && 'on-dark')}>Web</span>
+    </span>
   );
 }

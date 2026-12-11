@@ -1,23 +1,23 @@
 import type { Metadata, Viewport } from 'next';
 import { Analytics } from '@vercel/analytics/next';
-import { Inter, JetBrains_Mono, Noto_Serif_Display } from 'next/font/google';
+import { Instrument_Sans, Instrument_Serif, JetBrains_Mono } from 'next/font/google';
 import { ThemeProvider } from '@/components/providers/ThemeProvider';
 import { site } from '@data/site';
 import '@/styles/globals.css';
 
-const inter = Inter({
+const sans = Instrument_Sans({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-inter',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-sans-family',
   display: 'swap',
   preload: true,
 });
 
-const notoSerif = Noto_Serif_Display({
+const serif = Instrument_Serif({
   subsets: ['latin'],
-  weight: '600',
+  weight: '400',
   style: 'italic',
-  variable: '--font-noto-serif',
+  variable: '--font-serif-family',
   display: 'swap',
   preload: true,
 });
@@ -35,7 +35,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   viewportFit: 'cover',
-  themeColor: '#ffffff',
+  themeColor: '#f6f4f0',
 };
 
 export const metadata: Metadata = {
@@ -63,7 +63,7 @@ export default function RootLayout({
     <html
       lang="en-ZA"
       suppressHydrationWarning
-      className={`${inter.variable} ${notoSerif.variable} ${jetbrains.variable} h-full antialiased`}
+      className={`${sans.variable} ${serif.variable} ${jetbrains.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-bg font-sans text-gray-700">
         <ThemeProvider>

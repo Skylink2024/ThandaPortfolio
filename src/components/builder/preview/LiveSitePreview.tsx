@@ -6,8 +6,8 @@ import { cn } from '@/lib/cn';
 
 const fontStacks: Record<string, { heading: string; body: string }> = {
   modern: {
-    heading: 'var(--font-inter), system-ui, sans-serif',
-    body: 'var(--font-inter), system-ui, sans-serif',
+    heading: 'var(--font-sans-family), system-ui, sans-serif',
+    body: 'var(--font-sans-family), system-ui, sans-serif',
   },
   luxury: {
     heading: "Georgia, 'Times New Roman', serif",
@@ -31,7 +31,7 @@ const fontStacks: Record<string, { heading: string; body: string }> = {
   },
   'space-grotesk': {
     heading: 'system-ui, sans-serif',
-    body: 'var(--font-inter), system-ui, sans-serif',
+    body: 'var(--font-sans-family), system-ui, sans-serif',
   },
   poppins: {
     heading: 'system-ui, sans-serif',

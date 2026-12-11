@@ -5,7 +5,7 @@ const headingFamily: Record<string, string> = {
   bold: "Impact, 'Arial Narrow', sans-serif",
   luxury: "Georgia, 'Times New Roman', serif",
   playful: "'Trebuchet MS', ui-rounded, system-ui, sans-serif",
-  modern: 'var(--font-inter), system-ui, sans-serif',
+  modern: 'var(--font-sans-family), system-ui, sans-serif',
 };
 
 export interface MiniSiteProps {
@@ -40,7 +40,7 @@ export function MiniSite({ design, mobile = false, className }: MiniSiteProps) {
       style={{
         background: preset.bg,
         color: preset.text,
-        fontFamily: 'var(--font-inter), system-ui',
+        fontFamily: 'var(--font-sans-family), system-ui',
       }}
     >
       {/* header */}

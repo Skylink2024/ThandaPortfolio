@@ -55,7 +55,7 @@ export function MobileStickyCta({ className }: MobileStickyCtaProps) {
   return (
     <div
       className={cn(
-        'glass fixed inset-x-0 bottom-0 z-30 border-t border-border p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden',
+        'bg-bg fixed inset-x-0 bottom-0 z-30 border-t border-border p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden',
         className,
       )}
     >

@@ -61,7 +61,7 @@ export default function PricingPage() {
         }
       />
 
-      <Section id="packages-section" tone="navy" className="scroll-mt-20">
+      <Section id="packages-section" tone="default" className="scroll-mt-20">
         <PackageGrid />
       </Section>
 

@@ -1,33 +1,13 @@
 import Link from 'next/link';
 import { site } from '@data/site';
-import { Button } from '@/components/ui/Button';
-import { Tooltip } from '@/components/ui/Tooltip';
 import { SocialIcon } from '@/components/ui/SocialIcons';
 import { CopyrightYear } from '@/components/layout/CopyrightYear';
-import { Logo } from '@/components/layout/Logo';
 import { whatsappLink } from '@/lib/whatsapp';
 import { cn } from '@/lib/cn';
 
 export interface FooterProps {
   className?: string;
 }
-
-const explore = [
-  { label: 'Work', href: '/work' },
-  { label: 'Pricing', href: '/pricing' },
-  { label: 'Design your site', href: '/build' },
-  { label: 'About', href: '/about' },
-  { label: 'FAQ', href: '/faq' },
-  { label: 'Contact', href: '/contact' },
-];
-
-const services = [
-  { label: 'Websites', href: '/pricing#packages' },
-  { label: 'Online Shops', href: '/pricing#packages' },
-  { label: 'SEO', href: '/pricing#seo' },
-  { label: 'Google Business Profile', href: '/pricing#google' },
-  { label: 'Care plans', href: '/pricing#care' },
-];
 
 export function Footer({ className }: FooterProps) {
   const waHref = whatsappLink(
@@ -36,99 +16,68 @@ export function Footer({ className }: FooterProps) {
   );
 
   return (
-    <footer className={cn('relative overflow-hidden border-t border-white/10 bg-navy-900 pb-8 text-white md:pb-0', className)}>
+    <footer className={cn('bg-navy-900 text-white', className)}>
+      <div className="border-t border-white/10">
+        <div className="container-brike flex flex-col gap-10 py-10 md:flex-row md:items-start md:justify-between">
+          <div>
+            <p className="font-heading text-[clamp(3.5rem,12vw,7.5rem)] leading-none font-medium tracking-[-0.06em]">
+              Brike
+              <span className="accent-word on-dark"> Web</span>
+            </p>
+            <p className="mt-4 max-w-xs text-small text-white/55">{site.tagline}</p>
+          </div>
 
-      <div className="container-brike relative grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-4">
-        <div>
-          <Link href="/" aria-label="Brike Web home" className="inline-flex">
-            <Logo tone="dark" className="h-9 md:h-10" />
-          </Link>
-          <p className="mt-4 max-w-xs text-small text-white/75">{site.tagline}</p>
-          <p className="mt-2 max-w-xs text-small text-white/55">
-            Websites for small businesses. Cape Town, South Africa.
-          </p>
-        </div>
-
-        <div>
-          <p className="mb-3 text-micro text-white/50">Explore</p>
-          <ul className="space-y-2">
-            {explore.map((item) => (
-              <li key={item.label}>
-                <Link href={item.href} className="text-small text-white/70 transition-colors hover:text-white">
-                  {item.label}
-                </Link>
+          <div className="grid grid-cols-2 gap-x-12 gap-y-8 text-small sm:grid-cols-3">
+            <ul className="space-y-2">
+              {site.nav.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="text-white/70 transition-colors hover:text-white">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <ul className="space-y-2 text-white/70">
+              <li>
+                <a href={waHref} className="transition-colors hover:text-white" target="_blank" rel="noopener noreferrer">
+                  WhatsApp
+                </a>
               </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <p className="mb-3 text-micro text-white/50">Services</p>
-          <ul className="space-y-2">
-            {services.map((item) => (
-              <li key={item.label}>
-                <Link href={item.href} className="text-small text-white/70 transition-colors hover:text-white">
-                  {item.label}
-                </Link>
+              <li>
+                <a href={`mailto:${site.email}`} className="transition-colors hover:text-white">
+                  {site.email}
+                </a>
               </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <p className="mb-3 text-micro text-white/50">Talk to me</p>
-          <Button href={waHref} variant="whatsapp" size="sm" className="mb-4">
-            WhatsApp
-          </Button>
-          <a
-            href={`mailto:${site.email}`}
-            className="block text-small text-white/70 transition-colors hover:text-white"
-          >
-            {site.email}
-          </a>
-          <p className="mt-2 text-small text-white/70">{site.location}</p>
-          <p className="text-small text-white/70">{site.hours}</p>
+              <li>{site.location}</li>
+              <li>{site.hours}</li>
+            </ul>
+            <ul className="col-span-2 flex gap-4 sm:col-span-1 sm:flex-col sm:gap-2">
+              {site.socials.map((social) =>
+                social.placeholder ? null : (
+                  <li key={social.label}>
+                    <a
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-white/70 transition-colors hover:text-white"
+                    >
+                      <SocialIcon name={social.label} className="size-4" />
+                      {social.label}
+                    </a>
+                  </li>
+                ),
+              )}
+            </ul>
+          </div>
         </div>
       </div>
 
       <div className="border-t border-white/10">
-        <div className="container-brike flex flex-col items-center justify-between gap-4 py-4 text-center text-small text-white/50 sm:flex-row sm:text-left">
+        <div className="container-brike flex flex-col gap-2 py-5 text-small text-white/40 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © <CopyrightYear /> Brike Web. All rights reserved.
+            © <CopyrightYear /> Brike Web
           </p>
-
-          <div className="flex items-center gap-2">
-            {site.socials.map((social) => {
-              if (social.placeholder) {
-                return (
-                  <Tooltip key={social.label} content="Coming soon">
-                    <span
-                      aria-disabled="true"
-                      className="inline-flex size-9 items-center justify-center rounded-full border border-white/15 text-white/40"
-                    >
-                      <SocialIcon name={social.label} className="size-4" />
-                      <span className="sr-only">{social.label} coming soon</span>
-                    </span>
-                  </Tooltip>
-                );
-              }
-
-              return (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.label}
-                  className="inline-flex size-9 items-center justify-center rounded-[var(--radius-sm)] border border-white/15 text-white/70 transition-colors hover:border-white/40 hover:text-white"
-                >
-                  <SocialIcon name={social.label} className="size-4" />
-                </a>
-              );
-            })}
-          </div>
-
-          <p>Designed &amp; built in Cape Town.</p>
+          <p>Designed and built in Cape Town.</p>
         </div>
       </div>
     </footer>

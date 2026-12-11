@@ -7,7 +7,7 @@ import { WorkPageClient } from '@/components/work/WorkPageClient';
 import { getPublicCmsProjects } from '@/lib/public-content';
 
 export const metadata: Metadata = {
-  title: 'My work',
+  title: 'Selected work',
   description:
     'Websites built by Brike Web for Cape Town small businesses — designed to look great, load fast and bring in customers.',
   alternates: { canonical: '/work' },
@@ -20,7 +20,7 @@ export default async function WorkPage() {
     <>
       <PageHeader
         eyebrow="Work"
-        title="My work"
+        title="Selected work"
         subtitle="Websites built to look great, load fast and bring in customers."
       />
       <Suspense fallback={<div className="container-brike py-20 text-gray-500">Loading work…</div>}>

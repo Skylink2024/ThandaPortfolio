@@ -656,7 +656,9 @@ export function BuilderShell() {
   return (
     <div className="relative mx-auto w-full max-w-7xl px-4 pb-28 pt-24 md:px-6 lg:pb-10 lg:pt-28">
       <div className="mb-8 max-w-2xl">
-        <h1 className="text-h1 text-gray-900">Design your website</h1>
+        <h1 className="text-display max-w-[10ch] text-gray-900">
+          Design your <span className="accent-word">website</span>
+        </h1>
         <p className="text-lead mt-3 text-gray-700">
           Build a preview of your site and see the price live. Free, no sign-up.
         </p>
