@@ -27,31 +27,24 @@
   background: #07080b;
 }
 
-.stripe-field {
+.orange-lines {
   position: absolute;
-  top: 62vh;
-  left: -30%;
-  width: 160%;
-  height: 280%;
-  background-image:
-    repeating-linear-gradient(
-      104deg,
-      transparent 0 78px,
-      rgba(255, 122, 26, 0.16) 78px,
-      rgba(255, 154, 64, 0.92) 84px,
-      rgba(255, 214, 160, 0.98) 102px,
-      rgba(255, 90, 16, 0.42) 118px,
-      transparent 136px
-    ),
-    repeating-linear-gradient(
-      104deg,
-      transparent 0 210px,
-      rgba(255, 122, 26, 0.28) 210px,
-      rgba(255, 70, 8, 0.08) 228px,
-      transparent 248px
-    );
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 100%);
+  top: -8%;
+  right: 6vw;
+  display: flex;
+  gap: 18px;
+  height: 160%;
+}
+
+.orange-lines span {
+  display: block;
+  width: 4px;
+  height: 100%;
+  background: #ff7a1a;
+}
+
+.orange-lines span:nth-child(2) {
+  width: 6px;
 }
 
 .home-sky .glass {
