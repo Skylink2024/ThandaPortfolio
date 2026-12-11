@@ -21,6 +21,7 @@ export default async function ContactPage({
   return (
     <>
       <PageHeader
+        image="/hero-studio.jpg"
         eyebrow="Contact"
         title="Let's build your website"
         accent="website"

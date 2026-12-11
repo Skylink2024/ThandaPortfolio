@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { FinalCta } from '@/components/home/FinalCta';
+import { PageHeader } from '@/components/ui/PageHeader';
 import { WhyBrikeWeb } from '@/components/home/WhyBrikeWeb';
 import { PayAfterTimeline } from '@/components/pricing/PayAfterTimeline';
 import { Button } from '@/components/ui/Button';
@@ -45,32 +46,31 @@ export default async function AboutPage() {
 
   return (
     <>
-      <section className="bg-bg pt-28 pb-[var(--section-pad-y)] md:pt-40">
+      <PageHeader
+        eyebrow="About"
+        image="/studio-detail.jpg"
+        title={`Meet ${name}`}
+        subtitle={about.headline?.trim() || 'Website designer for Cape Town small businesses.'}
+      />
+      <section className="bg-bg pt-8 pb-[var(--section-pad-y)]">
         <div className="container-brike grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <Reveal className="lg:col-span-5">
-            <div className="bg-surface-2 relative overflow-hidden">
-              <Image
-                src={photoSrc}
-                alt={name}
-                width={800}
-                height={1000}
-                className="aspect-[4/5] w-full object-cover"
-                priority
-                unoptimized={remote}
-              />
-            </div>
-          </Reveal>
+          {remote ? (
+            <Reveal className="lg:col-span-5">
+              <div className="bg-surface-2 relative overflow-hidden">
+                <Image
+                  src={photoSrc}
+                  alt={name}
+                  width={800}
+                  height={1000}
+                  className="aspect-[4/5] w-full object-cover"
+                  unoptimized
+                />
+              </div>
+            </Reveal>
+          ) : null}
 
-          <Reveal delay={0.1} className="lg:col-span-7 lg:pt-6">
-            <p className="text-micro flex items-center gap-3 text-gray-700">
-              <span aria-hidden="true" className="bg-gray-900 h-px w-8" />
-              About Brike Web
-            </p>
-            <h1 className="text-display mt-6 text-gray-900">Meet {name}</h1>
-            {about.headline ? (
-              <p className="text-lead mt-6 text-gray-900">{about.headline}</p>
-            ) : null}
-            <p className="mt-6 text-lg leading-relaxed whitespace-pre-wrap text-gray-700">{bio}</p>
+          <Reveal delay={0.1} className={remote ? 'lg:col-span-7 lg:pt-6' : 'lg:col-span-8'}>
+            <p className="mt-6 max-w-3xl text-lg leading-relaxed whitespace-pre-wrap text-gray-700">{bio}</p>
             <div className="border-border mt-10 flex flex-wrap gap-3 border-t pt-8">
               {socials.map((s) => (
                 <Button

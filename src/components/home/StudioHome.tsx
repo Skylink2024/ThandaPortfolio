@@ -1,50 +1,69 @@
 'use client';
 
-import { useRef, type PointerEvent } from 'react';
+import { useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion, useReducedMotion, useScroll, useSpring, useTransform, useMotionValue } from 'framer-motion';
-import { industries } from '@data/builder';
-import { namedProjects, type Project } from '@data/projects';
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
+import { site } from '@data/site';
 import { Reveal } from '@/components/ui/Reveal';
-import { cn } from '@/lib/cn';
 import { ease } from '@/lib/motion';
 
 const services = [
   {
     title: 'Website Design',
     body: 'The structure, type and imagery of a site, decided around what a customer needs to understand and do.',
+    detail: 'Pages, hierarchy and the order of the story are set before anything is built.',
+    image: '/studio-light.jpg',
+    position: 'center 45%',
   },
   {
     title: 'Website Development',
     body: 'A carefully built website: quick to load, straightforward to use, and solid on the devices people actually have.',
+    detail: 'Forms, WhatsApp and a build that stays fast on a phone connection.',
+    image: '/hero-studio.jpg',
+    position: '68% center',
   },
   {
     title: 'E-commerce Development',
     body: 'An online shop with a clear path from the product to payment, built so it is practical to run.',
+    detail: 'The catalogue, the product page and checkout, without a shop that is harder to manage than the business.',
+    image: '/studio-detail.jpg',
+    position: 'center',
   },
   {
     title: 'Website Maintenance',
     body: 'The updates, fixes and care that keep a website accurate, secure and feeling finished.',
+    detail: 'Copy changes, small repairs, and a site that still feels looked after six months later.',
+    image: '/studio-light.jpg',
+    position: '30% 70%',
   },
 ];
 
 const steps = [
   {
     title: 'Discover',
-    body: 'We learn the business, who it is for, and what the website has to do.',
+    body: 'We learn the business, who it is for, and what the website has to do. The brief comes from that, not from a template.',
   },
   {
     title: 'Design',
-    body: 'We set the pages, the type and the order of the story before anything is built.',
+    body: 'We set the pages, the type and the order of the story. You can see the direction before a line of the site is built.',
   },
   {
     title: 'Develop',
-    body: 'We build the site properly, then check it on phones, tablets and desktop.',
+    body: 'We build it properly, then check it on phones, tablets and desktop. Speed and clarity are part of the build.',
   },
   {
     title: 'Launch',
-    body: 'We put it live, look after the last details, and stay available once it is up.',
+    body: 'We put it live, look after the last details, and stay available once it is up. You see it before you pay.',
   },
 ];
 
@@ -71,10 +90,6 @@ const reasons = [
   },
 ];
 
-function industryLabel(id: Project['industry']) {
-  return industries.find((item) => item.id === id)?.label ?? 'Website';
-}
-
 function StudioHero() {
   const reduced = useReducedMotion();
   const ref = useRef<HTMLElement>(null);
@@ -82,7 +97,7 @@ function StudioHero() {
     target: ref,
     offset: ['start start', 'end start'],
   });
-  const scrollY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
+  const scrollY = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
   const shiftX = useSpring(pointerX, { stiffness: 70, damping: 22, mass: 0.4 });
@@ -93,8 +108,8 @@ function StudioHero() {
     const bounds = event.currentTarget.getBoundingClientRect();
     const px = (event.clientX - bounds.left) / bounds.width - 0.5;
     const py = (event.clientY - bounds.top) / bounds.height - 0.5;
-    pointerX.set(px * -16);
-    pointerY.set(py * -10);
+    pointerX.set(px * -18);
+    pointerY.set(py * -12);
   }
 
   return (
@@ -105,7 +120,7 @@ function StudioHero() {
       className="relative min-h-[100svh] overflow-hidden bg-black text-white"
     >
       <motion.div
-        className="absolute -inset-y-[10%] inset-x-[-2%]"
+        className="absolute -inset-y-[12%] inset-x-[-3%]"
         style={reduced ? undefined : { y: scrollY, x: shiftX }}
         aria-hidden="true"
       >
@@ -161,10 +176,10 @@ function StudioHero() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
-                href="/#work"
+                href="/#services"
                 className="group inline-flex h-12 items-center bg-white px-5 text-sm font-medium text-[#111] transition-colors hover:bg-white/88"
               >
-                Explore Our Work
+                See what we do
                 <span
                   aria-hidden="true"
                   className="ml-2 inline-block transition-transform duration-300 group-hover:translate-x-0.5"
@@ -174,7 +189,7 @@ function StudioHero() {
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex h-12 items-center border border-white/45 px-5 text-sm font-medium text-white transition-colors hover:border-white hover:bg-white/8"
+                className="inline-flex h-12 items-center border border-white/45 px-5 text-sm font-medium text-white transition-colors hover:border-white hover:bg-white/10"
               >
                 Let&apos;s Talk
               </Link>
@@ -186,66 +201,111 @@ function StudioHero() {
   );
 }
 
-function ProjectSpread({ project, index }: { project: Project; index: number }) {
-  const number = String(index + 1).padStart(2, '0');
-  const flipped = index % 2 === 1;
+function PhotoFrame({
+  src,
+  position,
+  children,
+  label,
+}: {
+  src: string;
+  position: string;
+  children: ReactNode;
+  label: string;
+}) {
+  const reduced = useReducedMotion();
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start end', 'end start'],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], ['-12%', '12%']);
 
   return (
-    <article className={cn('grid items-stretch gap-8 lg:grid-cols-12 lg:gap-14', index > 0 && 'mt-24 md:mt-32')}>
-      <Link
-        href={`/work/${project.slug}`}
-        aria-label={`View ${project.name}`}
-        className={cn(
-          'group relative flex min-h-[440px] flex-col justify-between overflow-hidden bg-[#14161c] p-8 sm:min-h-[520px] md:p-12 lg:col-span-7 lg:min-h-[640px]',
-          flipped && 'lg:order-2',
-        )}
-      >
-        <span className="text-micro text-white/65">Photograph to be added</span>
-        <span
-          aria-hidden="true"
-          className="font-heading text-[7.5rem] leading-none tracking-[-0.07em] text-white/25 transition-colors duration-500 select-none group-hover:text-orange/80 md:text-[11rem]"
-        >
-          {number}
-        </span>
-        <span className="text-sm text-white/80">
-          View project
-          <span aria-hidden="true" className="inline-block transition-transform duration-300 group-hover:translate-x-1">
-            {' '}
-            →
-          </span>
-        </span>
-      </Link>
-
-      <div className={cn('flex flex-col justify-end lg:col-span-5', flipped && 'lg:order-1')}>
-        <p className="text-micro text-gray-500">
-          {number}
-          <span className="mx-2 text-white/25">/</span>
-          {industryLabel(project.industry)}
-        </p>
-        <h3 className="mt-4 text-[clamp(2.2rem,4vw,3.6rem)] leading-[0.98] font-medium tracking-[-0.045em] text-gray-900">
-          {project.name}
-        </h3>
-        <p className="mt-5 max-w-md text-lead text-gray-700">{project.summary}</p>
-        {project.placeholder ? (
-          <p className="mt-4 max-w-md text-sm text-gray-500">Case study in progress.</p>
-        ) : null}
-        <Link href={`/work/${project.slug}`} className="link-draw mt-8 inline-flex w-fit text-sm font-medium text-white">
-          View project
-        </Link>
+    <section ref={ref} className="relative min-h-[100svh] overflow-hidden bg-black text-white" aria-label={label}>
+      <motion.div className="absolute -inset-y-[14%] inset-x-0" style={reduced ? undefined : { y }} aria-hidden="true">
+        <Image src={src} alt="" fill sizes="100vw" className="object-cover" style={{ objectPosition: position }} />
+      </motion.div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(5,7,12,0.35)_0%,rgba(5,7,12,0.15)_38%,rgba(5,7,12,0.82)_100%)]"
+      />
+      <div className="relative z-[1] mx-auto flex min-h-[100svh] w-full max-w-[1440px] items-end px-5 pt-28 pb-14 md:px-10 md:pb-16">
+        {children}
       </div>
-    </article>
+    </section>
+  );
+}
+
+function ApproachScroll() {
+  const reduced = useReducedMotion();
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start start', 'end end'],
+  });
+  const [index, setIndex] = useState(0);
+
+  useMotionValueEvent(scrollYProgress, 'change', (value) => {
+    const next = Math.min(steps.length - 1, Math.max(0, Math.floor(value * steps.length)));
+    setIndex((current) => (current === next ? current : next));
+  });
+
+  const step = steps[index] ?? steps[0]!;
+
+  return (
+    <section ref={ref} className="relative h-[260vh] bg-bg md:h-[320vh]" aria-label="Our approach">
+      <div className="sticky top-0 flex h-[100svh] flex-col justify-end overflow-hidden">
+        <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-end px-5 pt-28 pb-12 md:px-10 md:pb-16">
+          <p className="text-micro text-gray-500">Our approach</p>
+          <p className="mt-8 text-micro text-orange">
+            {String(index + 1).padStart(2, '0')}
+            <span className="text-white/30"> / {String(steps.length).padStart(2, '0')}</span>
+          </p>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={step.title}
+              initial={reduced ? false : { opacity: 0, y: 22 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduced ? undefined : { opacity: 0, y: -16 }}
+              transition={{ duration: 0.35, ease: ease.out }}
+            >
+              <h2
+                aria-live="polite"
+                className="mt-3 text-[clamp(3.4rem,8vw,7.5rem)] leading-[0.9] font-medium tracking-[-0.055em] text-white"
+              >
+                {step.title}
+              </h2>
+              <p className="mt-6 max-w-xl text-lead text-white/70">{step.body}</p>
+            </motion.div>
+          </AnimatePresence>
+
+          <div className="mt-12 h-px w-full bg-white/15">
+            <motion.div className="h-px origin-left bg-orange" style={{ scaleX: scrollYProgress }} />
+          </div>
+          <ol className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">
+            {steps.map((item, itemIndex) => (
+              <li
+                key={item.title}
+                className={itemIndex === index ? 'text-sm text-white' : 'text-sm text-white/35'}
+                aria-current={itemIndex === index ? 'step' : undefined}
+              >
+                {item.title}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
   );
 }
 
 export function StudioHome() {
-  const work = namedProjects();
-
   return (
     <>
       <StudioHero />
 
       <section className="bg-bg">
-        <div className="mx-auto grid w-full max-w-[1440px] items-end gap-10 px-5 py-28 md:px-10 md:py-40 lg:grid-cols-12 lg:gap-16">
+        <div className="mx-auto grid w-full max-w-[1440px] items-end gap-10 px-5 py-28 md:px-10 md:py-36 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-7">
             <h2 className="text-[clamp(2.35rem,4.2vw,4.15rem)] leading-[1.04] font-medium tracking-[-0.045em] text-gray-900">
               Your business deserves more than an <span className="accent-word">ordinary</span> website.
@@ -257,108 +317,127 @@ export function StudioHome() {
               they look, and build them so they are fast, clear and ready for the people you want
               to reach.
             </p>
+            <p className="mt-5 text-gray-700">
+              Based in {site.location}. {site.hours}. You see the website before you pay.
+            </p>
           </Reveal>
         </div>
       </section>
 
-      <section id="work" className="scroll-mt-28 border-t border-white/10 bg-bg">
-        <div className="mx-auto w-full max-w-[1440px] px-5 py-28 md:px-10 md:py-40">
+      <PhotoFrame src="/studio-light.jpg" position="center 40%" label="A considered website">
+        <div className="grid w-full items-end gap-8 lg:grid-cols-12">
+          <h2 className="text-[clamp(2.4rem,4.6vw,4.4rem)] leading-[1.02] font-medium tracking-[-0.045em] lg:col-span-7">
+            A website should feel as considered as the business behind it.
+          </h2>
+          <p className="max-w-md text-lead text-white/75 lg:col-span-4 lg:col-start-9">
+            We design the pages, build them properly, and keep them fast on a phone. Someone should
+            understand what you do, and how to reach you, in a few seconds.
+          </p>
+        </div>
+      </PhotoFrame>
+
+      <section id="services" className="scroll-mt-0 bg-bg">
+        <div className="mx-auto w-full max-w-[1440px] px-5 py-24 md:px-10 md:py-32">
           <Reveal>
-            <p className="text-micro text-gray-500">Selected work</p>
+            <p className="text-micro text-gray-500">Services</p>
+            <h2 className="mt-5 max-w-[12em] text-[clamp(2.2rem,3.6vw,3.4rem)] leading-[1.05] font-medium tracking-[-0.04em] text-gray-900">
+              Four things, done properly.
+            </h2>
             <p className="mt-5 max-w-xl text-lead text-gray-700">
-              A small studio keeps the work close. Projects are shown here as the photography and
-              the case study are ready.
+              Design, build, shop and care. Scroll through them. Each one is part of the same site,
+              not a separate product.
             </p>
           </Reveal>
-
-          {work.length ? (
-            <div className="mt-16 md:mt-20">
-              {work.map((project, index) => (
-                <ProjectSpread key={project.slug} project={project} index={index} />
-              ))}
-            </div>
-          ) : (
-            <p className="mt-16 max-w-md text-gray-700">
-              Selected work will be published here. Nothing is shown until it is a real project.
-            </p>
-          )}
         </div>
-      </section>
 
-      <section id="services" className="scroll-mt-28 border-t border-white/10 bg-bg">
-        <div className="mx-auto w-full max-w-[1440px] px-5 py-28 md:px-10 md:py-40">
-          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-            <Reveal className="lg:col-span-4">
-              <p className="text-micro text-gray-500">Services</p>
-              <h2 className="mt-5 text-[clamp(2.2rem,3.4vw,3.25rem)] leading-[1.05] font-medium tracking-[-0.04em] text-gray-900">
-                Four things, done properly.
-              </h2>
-            </Reveal>
-            <ol className="border-b border-white/10 lg:col-span-8">
-              {services.map((service, index) => (
-                <li
-                  key={service.title}
-                  className="group grid gap-3 border-t border-white/10 py-8 md:grid-cols-12 md:gap-6 md:py-10"
-                >
-                  <span className="text-micro text-gray-500 transition-colors duration-300 group-hover:text-orange md:col-span-2">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <h3 className="text-[1.65rem] leading-none font-medium tracking-[-0.03em] text-gray-900 transition-transform duration-300 group-hover:translate-x-1 md:col-span-5">
-                    {service.title}
-                  </h3>
-                  <p className="max-w-md text-gray-700 md:col-span-5">{service.body}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-t border-white/10 bg-bg">
-        <div className="mx-auto w-full max-w-[1440px] px-5 py-28 md:px-10 md:py-40">
-          <Reveal>
-            <p className="text-micro text-gray-500">Our approach</p>
-            <h2 className="mt-5 max-w-[18em] text-[clamp(2.3rem,4vw,3.9rem)] leading-[1.04] font-medium tracking-[-0.045em] text-gray-900">
-              Good design is intentional. Great development makes it work.
-            </h2>
-          </Reveal>
-          <ol className="mt-16 grid gap-12 border-t border-white/10 pt-10 md:mt-24 md:grid-cols-4 md:gap-8 md:pt-12">
-            {steps.map((step, index) => (
-              <Reveal as="li" key={step.title} delay={index * 0.06}>
-                <span className="text-micro text-orange">{String(index + 1).padStart(2, '0')}</span>
-                <h3 className="mt-4 text-[1.75rem] leading-none font-medium tracking-[-0.03em] text-gray-900">
-                  {step.title}
+        {services.map((service, index) => (
+          <PhotoFrame
+            key={service.title}
+            src={service.image}
+            position={service.position}
+            label={service.title}
+          >
+            <div className="grid w-full items-end gap-8 lg:grid-cols-12">
+              <div className="lg:col-span-7">
+                <p className="text-micro text-orange">{String(index + 1).padStart(2, '0')}</p>
+                <h3 className="mt-4 text-[clamp(2.5rem,5vw,4.6rem)] leading-[0.96] font-medium tracking-[-0.048em]">
+                  {service.title}
                 </h3>
-                <p className="mt-4 max-w-[28ch] text-sm leading-relaxed text-gray-700">{step.body}</p>
-              </Reveal>
-            ))}
-          </ol>
-        </div>
+              </div>
+              <div className="lg:col-span-4 lg:col-start-9">
+                <p className="text-lead text-white/80">{service.body}</p>
+                <p className="mt-4 text-white/60">{service.detail}</p>
+              </div>
+            </div>
+          </PhotoFrame>
+        ))}
       </section>
 
+      <ApproachScroll />
+
       <section className="border-t border-white/10 bg-bg">
-        <div className="mx-auto grid w-full max-w-[1440px] gap-12 px-5 py-28 md:px-10 md:py-40 lg:grid-cols-12 lg:gap-16">
-          <Reveal className="lg:col-span-4">
-            <p className="text-micro text-gray-500">Why Brike Web</p>
-            <h2 className="mt-5 text-[clamp(2.2rem,3.6vw,3.4rem)] leading-[1.02] font-medium tracking-[-0.04em] text-gray-900">
-              Quiet standards. Visible in the work.
-            </h2>
-          </Reveal>
-          <ul className="border-b border-white/10 lg:col-span-8">
+        <div className="mx-auto grid w-full max-w-[1440px] gap-12 px-5 py-28 md:px-10 md:py-36 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-5">
+            <Reveal>
+              <p className="text-micro text-gray-500">Why Brike Web</p>
+              <h2 className="mt-5 text-[clamp(2.2rem,3.6vw,3.4rem)] leading-[1.02] font-medium tracking-[-0.04em] text-gray-900">
+                Quiet standards. Visible in the work.
+              </h2>
+              <p className="mt-5 max-w-md text-lead text-gray-700">
+                {site.tagline} The site is finished when it is clear, fast and ready for the people
+                you want to reach.
+              </p>
+            </Reveal>
+            <div className="relative mt-10 hidden min-h-[420px] overflow-hidden lg:block">
+              <Image
+                src="/studio-detail.jpg"
+                alt=""
+                fill
+                sizes="40vw"
+                className="object-cover object-center"
+              />
+            </div>
+          </div>
+          <ul className="border-b border-white/10 lg:col-span-7">
             {reasons.map((reason) => (
-              <li key={reason.title} className="grid gap-3 border-t border-white/10 py-7 md:grid-cols-12 md:gap-8 md:py-8">
-                <h3 className="text-lg font-medium tracking-[-0.02em] text-gray-900 md:col-span-4">
+              <li
+                key={reason.title}
+                className="group grid gap-3 border-t border-white/10 py-7 transition-colors md:grid-cols-12 md:gap-8 md:py-8"
+              >
+                <h3 className="text-lg font-medium tracking-[-0.02em] text-gray-900 transition-transform duration-300 group-hover:translate-x-1 md:col-span-5">
                   {reason.title}
                 </h3>
-                <p className="text-gray-700 md:col-span-7 md:col-start-6">{reason.body}</p>
+                <p className="text-gray-700 md:col-span-7">{reason.body}</p>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section className="border-t border-white/10 bg-bg">
-        <div className="mx-auto flex min-h-[72vh] w-full max-w-[1440px] flex-col justify-end px-5 py-24 md:px-10 md:py-32">
+      <PhotoFrame src="/studio-detail.jpg" position="center" label="How payment works">
+        <div className="grid w-full items-end gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <p className="text-micro text-white/70">{site.location}</p>
+            <h2 className="mt-4 max-w-[12em] text-[clamp(2.5rem,5vw,4.6rem)] leading-[0.98] font-medium tracking-[-0.045em]">
+              Your website first. You pay when you love it.
+            </h2>
+          </div>
+          <div className="lg:col-span-4 lg:col-start-9">
+            <p className="text-lead text-white/75">
+              No deposit. You see the site, and you pay only when you want it. {site.hours}.
+            </p>
+            <Link
+              href="/pricing"
+              className="link-draw mt-6 inline-flex text-sm font-medium text-white"
+            >
+              See the packages
+            </Link>
+          </div>
+        </div>
+      </PhotoFrame>
+
+      <section className="bg-bg">
+        <div className="mx-auto flex min-h-[78vh] w-full max-w-[1440px] flex-col justify-end px-5 py-24 md:px-10 md:py-32">
           <Reveal>
             <h2 className="max-w-[11em] text-[clamp(2.8rem,6vw,5.6rem)] leading-[0.94] font-medium tracking-[-0.05em] text-white">
               Let&apos;s build something worth remembering.
