@@ -6,7 +6,7 @@ import { Faq } from './faq';
 import { SkyWhatsApp } from './floating-whatsapp';
 import { SkyFooter } from './footer';
 import { SkyHeader } from './header';
-import { RefractFlag, SpotFilter } from './lens';
+import { LiquidCursor, RefractFlag } from './lens';
 import { SkyMarquee } from './marquee';
 import { Packages } from './packages';
 import { Process } from './process';
@@ -21,7 +21,6 @@ export function SkyFrame({ children }: { children: ReactNode }) {
     <SkyProviders>
       <div id="top" className="home-sky text-[#10283c]">
         <RefractFlag />
-        <SpotFilter />
         <SkyBackdrop />
         <SkyHeader />
         {children}
@@ -34,6 +33,7 @@ export function SkyFrame({ children }: { children: ReactNode }) {
         <ContactBand />
         <SkyFooter />
         <SkyWhatsApp />
+        <LiquidCursor />
       </div>
     </SkyProviders>
   );
