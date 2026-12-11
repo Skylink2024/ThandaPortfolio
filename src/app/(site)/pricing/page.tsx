@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Configurator } from '@/components/pricing/Configurator';
 import { ExtrasTable } from '@/components/pricing/ExtrasTable';
 import { PackageGrid } from '@/components/pricing/PackageGrid';
+import { PackageScenes } from '@/components/pricing/PackageScenes';
 import { PayAfterTimeline } from '@/components/pricing/PayAfterTimeline';
 import { FinalCta } from '@/components/home/FinalCta';
 import { Accordion } from '@/components/ui/Accordion';
@@ -10,7 +11,7 @@ import { Reveal } from '@/components/ui/Reveal';
 import { Section } from '@/components/ui/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { faqs } from '@data/faq';
-import { extras, ONCE_OFF_CAP } from '@data/pricing';
+import { ONCE_OFF_CAP } from '@data/pricing';
 import { formatZAR } from '@/lib/format';
 
 export const metadata: Metadata = {
@@ -36,10 +37,6 @@ const meanings = [
   },
 ];
 
-function price(id: (typeof extras)[number]['id']) {
-  return formatZAR(extras.find((e) => e.id === id)!.price);
-}
-
 export default function PricingPage() {
   const pricingFaqs = faqs
     .filter((f) => f.tags.includes('pricing'))
@@ -60,6 +57,8 @@ export default function PricingPage() {
           </>
         }
       />
+
+      <PackageScenes />
 
       <Section id="packages-section" tone="default" className="scroll-mt-20">
         <PackageGrid />
@@ -86,17 +85,18 @@ export default function PricingPage() {
           <div className="mt-6 space-y-4 text-lg text-gray-700">
             <p>
               Google Business Profile is the box that shows your business on Google Maps and
-              Search, with your hours, photos and reviews. Setup is {price('gbpSetup')} once-off,
-              and I can keep it active for {price('gbpCare')}/month.
+              Search, with your hours, photos and reviews. Setup is once-off. Care keeps the
+              listing active each month. Both amounts sit in the extras list above, behind Reveal
+              price.
             </p>
             <p>
               SEO means setting up your website so Google understands it and shows it to people
-              searching for what you do. A full setup is {price('seoOnce')} once-off, and Local
-              SEO at {price('localSeo')}/month keeps pushing you up in your area.
+              searching for what you do. A full setup is once-off. Local SEO is monthly, and it
+              keeps pushing you up in your area.
             </p>
             <p>
-              Want both? The Google Starter bundle gives you SEO once-off plus Google Business
-              Profile setup for {price('googleStarter')}.
+              Want both? The Google Starter bundle pairs the SEO setup with Google Business
+              Profile setup. Reveal that price in the extras list when you are ready.
             </p>
           </div>
         </Reveal>

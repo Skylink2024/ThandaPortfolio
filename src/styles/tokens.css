@@ -1,45 +1,42 @@
-/* Brike Web design tokens — warm paper + ink, orange only as a signal. */
+/* Brike Web — black, navy, orange. */
 
 :root {
-  /* Ink stands in for the old navy so dark bands read as black, not a template blue. */
-  --navy: #111111;
-  --navy-900: #111111;
-  --navy-700: #2a2a2a;
-  --blue: #111111;
-  --blue-600: #2a2a2a;
-  --blue-100: #f0ece6;
+  --navy: #0a1a36;
+  --navy-900: #05070c;
+  --navy-700: #163056;
+  --blue: #8eb4ff;
+  --blue-600: #245bc0;
+  --blue-100: #132038;
   --orange: #ff7a1a;
-  /* Orange fills fail contrast on paper, so accent text uses this darker orange. */
-  --orange-ink: #c2410c;
-  --link: #111111;
-  --cyan-glow: #111111;
-  --bg: #f6f4f0;
-  --surface: #fbfaf7;
-  --surface-2: #ece8e1;
-  --border: #e3ddd4;
-  --gray-900: #141414;
-  --gray-700: #3f3a34;
-  --gray-500: #6f685f;
-  --gray-300: #d9d3c9;
-  --success: #1f7a3a;
-  --warning: #a16207;
-  --danger: #b42318;
+  --orange-ink: #ff8a3d;
+  --link: #f4f1ea;
+  --cyan-glow: #ff7a1a;
+  --bg: #05070c;
+  --surface: #0c1628;
+  --surface-2: #13233d;
+  --border: #24344d;
+  --gray-900: #f7f4ef;
+  --gray-700: #d7d2c9;
+  --gray-500: #93a0b5;
+  --gray-300: #3d4d66;
+  --success: #3dba6a;
+  --warning: #f5b942;
+  --danger: #f07167;
   --whatsapp: #ff7a1a;
 
-  /* Radii — almost sharp. Device frames keep a little curve via --radius-xl. */
-  --radius-sm: 2px;
-  --radius-md: 2px;
-  --radius-lg: 0px;
-  --radius-xl: 12px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
   --radius-full: 9999px;
 
   /* Shadows — hairline, never a glow. */
-  --shadow-sm: 0 1px 0 rgba(17, 17, 17, 0.04);
-  --shadow-md: none;
-  --shadow-lg: none;
-  --shadow-glow: none;
+  --shadow-sm: 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-md: 0 18px 50px -24px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 30px 80px -30px rgba(0, 0, 0, 0.8);
+  --shadow-glow: 0 12px 40px -12px rgba(255, 122, 26, 0.45);
 
-  --brand-gradient: #111111;
+  --brand-gradient: linear-gradient(160deg, #05070c 0%, #0a1a36 100%);
 
   /* Type scale */
   --text-display: clamp(2.7rem, 6.4vw, 5.75rem);
@@ -81,24 +78,24 @@
 }
 
 [data-theme='dark'] {
-  --navy: #0c0c0c;
-  --navy-900: #0c0c0c;
-  --navy-700: #1c1c1c;
-  --blue: #f6f4f0;
-  --blue-600: #d9d3c9;
-  --blue-100: #1c1c1c;
+  --navy: #0a1a36;
+  --navy-900: #03050a;
+  --navy-700: #102445;
+  --blue: #8eb4ff;
+  --blue-600: #245bc0;
+  --blue-100: #101c30;
   --orange: #ff7a1a;
   --orange-ink: #ff8a3d;
-  --link: #f6f4f0;
-  --cyan-glow: #f6f4f0;
-  --bg: #0c0c0c;
-  --surface: #141414;
-  --surface-2: #1c1c1c;
-  --border: #2a2a2a;
-  --gray-900: #f6f4f0;
-  --gray-700: #d4cfc7;
-  --gray-500: #a39e96;
-  --gray-300: #3a3a3a;
+  --link: #f7f4ef;
+  --cyan-glow: #ff7a1a;
+  --bg: #03050a;
+  --surface: #0a1424;
+  --surface-2: #122038;
+  --border: #22324a;
+  --gray-900: #f7f4ef;
+  --gray-700: #d7d2c9;
+  --gray-500: #93a0b5;
+  --gray-300: #3d4d66;
   --success: #3dba6a;
   --warning: #f5b942;
   --danger: #f07167;
@@ -106,10 +103,13 @@
 }
 
 .glass {
-  background: color-mix(in srgb, var(--bg) 72%, transparent);
-  -webkit-backdrop-filter: blur(18px) saturate(180%);
-  backdrop-filter: blur(18px) saturate(180%);
-  border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+  background: linear-gradient(160deg, rgba(12, 22, 40, 0.72), rgba(5, 7, 12, 0.55));
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 18px 50px -28px rgba(0, 0, 0, 0.8);
 }
 
 /* Frosted glass for use on navy / image backgrounds */
@@ -165,7 +165,8 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-drift,
   .animate-float,
-  .animate-ping-soft {
+  .animate-ping-soft,
+  .hero-glow-orb {
     animation: none;
   }
 }

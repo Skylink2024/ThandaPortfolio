@@ -2,7 +2,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Reveal } from '@/components/ui/Reveal';
 import { Section } from '@/components/ui/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { formatPrice } from '@/lib/pricing';
+import { RevealPrice } from '@/components/ui/RevealPrice';
 import { extras, type Extra } from '@data/pricing';
 
 interface Group {
@@ -34,11 +34,11 @@ const groups: Group[] = [
 ];
 
 function PriceCell({ extra }: { extra: Extra }) {
-  return (
-    <span className="font-mono font-semibold text-orange-ink">
-      {formatPrice(extra.price, extra.billing)}
-    </span>
-  );
+  const period =
+    extra.billing === 'month' || extra.billing === 'year' || extra.billing === 'hour'
+      ? extra.billing
+      : 'once';
+  return <RevealPrice amount={extra.price} period={period} size="sm" />;
 }
 
 export function ExtrasTable() {

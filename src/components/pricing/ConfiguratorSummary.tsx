@@ -15,6 +15,9 @@ export interface ConfiguratorSummaryProps {
   /** Link that carries the selection to /build. */
   buildHref: string;
   onEmail(): void;
+  /** When true, rand amounts stay hidden until the visitor asks. */
+  conceal?: boolean;
+  onReveal?(): void;
 }
 
 function lineAmount(amount: number, billing: Quote['lines'][number]['billing'], note?: string) {
@@ -25,7 +28,13 @@ function lineAmount(amount: number, billing: Quote['lines'][number]['billing'], 
   return formatZAR(amount);
 }
 
-export function ConfiguratorSummary({ quote, buildHref, onEmail }: ConfiguratorSummaryProps) {
+export function ConfiguratorSummary({
+  quote,
+  buildHref,
+  onEmail,
+  conceal = false,
+  onReveal,
+}: ConfiguratorSummaryProps) {
   const { overCap } = quote;
 
   return (
@@ -54,7 +63,7 @@ export function ConfiguratorSummary({ quote, buildHref, onEmail }: ConfiguratorS
                   }
                 >
                   {included ? <Check className="size-3.5" aria-hidden="true" /> : null}
-                  {lineAmount(line.amount, line.billing, line.note)}
+                  {conceal && !included ? 'Hidden' : lineAmount(line.amount, line.billing, line.note)}
                 </span>
               )}
             </li>
@@ -98,21 +107,27 @@ export function ConfiguratorSummary({ quote, buildHref, onEmail }: ConfiguratorS
         ) : (
           <div className="flex items-baseline justify-between gap-3">
             <span className="font-semibold text-gray-900">Once-off total</span>
-            <Price amount={quote.onceOff} animate size="lg" period="once" />
+            {conceal ? (
+              <button type="button" onClick={onReveal} className="text-sm font-medium text-orange">
+                Reveal price
+              </button>
+            ) : (
+              <Price amount={quote.onceOff} animate size="lg" period="once" />
+            )}
           </div>
         )}
 
         <div className="text-small flex items-baseline justify-between gap-3 text-gray-700">
           <span>Monthly</span>
           <span className="font-mono font-semibold text-orange-ink">
-            {formatZAR(quote.monthly)}/month
+            {conceal ? 'Hidden' : `${formatZAR(quote.monthly)}/month`}
           </span>
         </div>
         {quote.yearly > 0 ? (
           <div className="text-small flex items-baseline justify-between gap-3 text-gray-700">
             <span>Yearly (domain)</span>
             <span className="font-mono font-semibold text-orange-ink">
-              {formatZAR(quote.yearly)}/year
+              {conceal ? 'Hidden' : `${formatZAR(quote.yearly)}/year`}
             </span>
           </div>
         ) : null}

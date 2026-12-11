@@ -4,7 +4,7 @@ import { Check, X } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
-import { Price } from '@/components/ui/Price';
+import { RevealPrice } from '@/components/ui/RevealPrice';
 import { cn } from '@/lib/cn';
 import type { Package, PackageId } from '@data/pricing';
 
@@ -39,7 +39,7 @@ export function PackageCard({ pkg, variant, selected = false, onSelect }: Packag
       {full ? <p className="mt-2 text-gray-700">{pkg.tagline}</p> : null}
 
       <div className="mt-4">
-        <Price amount={pkg.price} size={full ? 'xl' : 'md'} />
+        <RevealPrice amount={pkg.price} size={full ? 'xl' : 'md'} />
       </div>
 
       {full ? (

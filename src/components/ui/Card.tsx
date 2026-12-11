@@ -15,7 +15,7 @@ export function Card({
   return (
     <div
       className={cn(
-        'rounded-[var(--radius-lg)] border border-border bg-bg text-gray-900',
+        'glass rounded-[var(--radius-lg)] text-gray-900',
         padded && 'p-6',
         interactive && 'transition-colors duration-300 ease-out hover:border-gray-900',
         className,

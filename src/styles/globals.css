@@ -41,10 +41,10 @@
   --font-serif: var(--font-serif-family), Georgia, serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
-  --radius-sm: 2px;
-  --radius-md: 2px;
-  --radius-lg: 0px;
-  --radius-xl: 12px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
   --radius-full: 9999px;
 
   --shadow-sm: 0 1px 0 rgba(17, 17, 17, 0.04);
@@ -100,7 +100,7 @@ html {
 }
 
 :focus-visible {
-  outline: 2px solid var(--navy);
+  outline: 2px solid var(--orange);
   outline-offset: 2px;
 }
 
@@ -268,6 +268,24 @@ html {
 .brike-mask-x {
   -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+
+.hero-glow {
+  background:
+    radial-gradient(ellipse 70% 55% at 15% 20%, rgba(22, 48, 86, 0.95), transparent 60%),
+    radial-gradient(ellipse 45% 40% at 85% 75%, rgba(255, 122, 26, 0.22), transparent 62%),
+    radial-gradient(ellipse 40% 30% at 60% 10%, rgba(10, 26, 54, 0.8), transparent 70%),
+    #05070c;
+}
+
+.hero-glow-orb {
+  position: absolute;
+  width: 42vw;
+  height: 42vw;
+  border-radius: 9999px;
+  filter: blur(40px);
+  background: radial-gradient(circle, rgba(255, 122, 26, 0.28), transparent 68%);
+  animation: brike-float 9s ease-in-out infinite;
 }
 
 .hero-scrim {

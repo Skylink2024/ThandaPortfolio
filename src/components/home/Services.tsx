@@ -1,77 +1,165 @@
+'use client';
+
+import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
-import { Reveal } from '@/components/ui/Reveal';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Section } from '@/components/ui/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { formatZAR } from '@/lib/format';
-import { getExtra, getPackage } from '@/lib/pricing';
+import { cn } from '@/lib/cn';
 
 const services = [
   {
+    id: 'sites',
     title: 'Business websites',
-    body: 'One-page sites to full websites with services, gallery, Google Maps and a contact form.',
-    price: `From ${formatZAR(getPackage('starter').price)}`,
+    body: 'A clear site with your services, photos, a map and a way to message you. One page, or a full site when you need more room.',
     href: '/pricing#packages-section',
   },
   {
+    id: 'shops',
     title: 'Online shops',
-    body: 'Product pages, PayFast or Yoco payments and an editor so you can update stock yourself.',
-    price: `From ${formatZAR(getPackage('shop').price)}`,
+    body: 'Products, a cart and PayFast or Yoco. You can change prices and stock yourself after it goes live.',
     href: '/pricing#packages-section',
   },
   {
+    id: 'google',
     title: 'Get found on Google',
-    body: 'Google Business Profile, SEO setup and local SEO so nearby customers find you first.',
-    price: `From ${formatZAR(getExtra('gbpSetup').price)}`,
+    body: 'Your Google listing, the words people search, and the setup that helps nearby customers find you first.',
     href: '/pricing#google',
   },
   {
-    title: 'Hosting & care',
-    body: 'Hosting, backups, updates and small edits, so your site stays fast and safe.',
-    price: `From ${formatZAR(getExtra('hostingBasic').price)}/month`,
-    href: '/pricing',
+    id: 'care',
+    title: 'Hosting and care',
+    body: 'The site stays online, backed up and updated. Small edits are included so you are not stuck after launch.',
+    href: '/pricing#care',
   },
-];
+] as const;
+
+function Scene({ id }: { id: (typeof services)[number]['id'] }) {
+  if (id === 'shops') {
+    return (
+      <div className="grid h-full grid-cols-2 gap-3 p-5">
+        {['Linen shirt', 'Ceramic cup', 'Wool throw', 'Gift set'].map((item) => (
+          <div key={item} className="rounded-2xl border border-white/10 bg-white/5 p-3">
+            <div className="mb-3 aspect-[4/3] rounded-xl bg-gradient-to-br from-orange/70 to-navy-700" />
+            <p className="text-sm text-white">{item}</p>
+            <p className="mt-1 text-xs text-white/50">Add to cart</p>
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  if (id === 'google') {
+    return (
+      <div className="flex h-full flex-col justify-center gap-3 p-6">
+        <p className="text-xs tracking-wide text-white/40 uppercase">Google</p>
+        <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
+          <p className="text-sm text-blue">yourbusiness.co.za</p>
+          <p className="mt-1 text-lg text-white">Your business · Cape Town</p>
+          <p className="mt-2 text-sm text-white/60">Open now · 4.9 · Services, photos, directions and WhatsApp.</p>
+        </div>
+        <div className="rounded-2xl border border-white/10 bg-white/5 p-4 opacity-60">
+          <p className="text-sm text-white/70">Maps pin · Sea Point</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (id === 'care') {
+    return (
+      <div className="flex h-full flex-col justify-center gap-4 p-6">
+        {['Hosting online', 'Nightly backup', 'Small edit this week'].map((line, i) => (
+          <div key={line} className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
+            <span className={cn('size-2.5 rounded-full', i === 0 ? 'bg-orange' : 'bg-white/40')} />
+            <p className="text-white">{line}</p>
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex h-full flex-col p-4">
+      <div className="mb-3 flex gap-1.5">
+        <span className="size-2 rounded-full bg-white/30" />
+        <span className="size-2 rounded-full bg-white/20" />
+        <span className="size-2 rounded-full bg-white/10" />
+      </div>
+      <div className="flex flex-1 flex-col justify-end rounded-2xl bg-gradient-to-br from-navy-700 to-black p-5">
+        <p className="text-xs tracking-[0.16em] text-orange uppercase">Cape Town</p>
+        <p className="mt-2 text-2xl leading-tight text-white">Your business, clearly.</p>
+        <div className="mt-4 h-8 w-28 rounded-full bg-orange" />
+      </div>
+    </div>
+  );
+}
 
 export function Services({ index }: { index?: string }) {
+  const [active, setActive] = useState(0);
+  const reduced = useReducedMotion();
+  const current = services[active] ?? services[0];
+
   return (
     <Section id="services" tone="default">
       <SectionHeading
         index={index}
         eyebrow="Services"
-        title="What I do"
+        title="What you get"
         action={
           <Link href="/pricing" className="text-small link-draw font-semibold text-link">
-            Full pricing →
+            See pricing
           </Link>
         }
       />
 
-      <ul className="border-border border-t">
-        {services.map((s, i) => (
-          <Reveal as="li" key={s.title} delay={i * 0.05}>
-            <Link
-              href={s.href}
-              className="group border-border grid gap-3 border-b py-7 transition-colors md:grid-cols-12 md:items-baseline md:gap-6 md:py-9"
+      <div className="grid items-stretch gap-6 lg:grid-cols-12">
+        <ul className="lg:col-span-7">
+          {services.map((service, i) => {
+            const on = i === active;
+            return (
+              <li key={service.id}>
+                <button
+                  type="button"
+                  onMouseEnter={() => setActive(i)}
+                  onFocus={() => setActive(i)}
+                  onClick={() => setActive(i)}
+                  className={cn(
+                    'w-full border-t border-white/10 py-6 text-left transition-colors',
+                    on ? 'text-white' : 'text-white/55 hover:text-white',
+                  )}
+                >
+                  <span className="text-micro text-orange">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="mt-2 block text-2xl font-medium tracking-[-0.03em] md:text-3xl">
+                    {service.title}
+                  </span>
+                  {on ? <span className="mt-3 block max-w-xl text-base text-white/70">{service.body}</span> : null}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+
+        <div className="glass relative min-h-[320px] overflow-hidden rounded-[var(--radius-xl)] lg:col-span-5">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={current.id}
+              className="absolute inset-0"
+              initial={reduced ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduced ? undefined : { opacity: 0, y: -8 }}
+              transition={{ duration: 0.35 }}
             >
-              <span className="text-small text-gray-700 tabular-nums md:col-span-1">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <h3 className="font-heading text-2xl font-medium tracking-[-0.03em] text-gray-900 md:col-span-4 md:text-3xl">
-                {s.title}
-              </h3>
-              <p className="text-gray-700 md:col-span-4">{s.body}</p>
-              <span className="flex items-center justify-between gap-3 md:col-span-3 md:justify-end">
-                <span className="font-mono text-sm text-gray-900">{s.price}</span>
-                <ArrowUpRight
-                  className="size-4 text-gray-900 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
-              </span>
-            </Link>
-          </Reveal>
-        ))}
-      </ul>
+              <Scene id={current.id} />
+            </motion.div>
+          </AnimatePresence>
+          <Link
+            href={current.href}
+            className="absolute right-4 bottom-4 text-sm text-white/80 underline decoration-white/30 underline-offset-4 hover:text-white"
+          >
+            Learn more
+          </Link>
+        </div>
+      </div>
     </Section>
   );
 }
