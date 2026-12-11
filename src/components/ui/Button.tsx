@@ -16,13 +16,11 @@ export interface ButtonProps
 }
 
 const variantClasses: Record<NonNullable<ButtonProps['variant']>, string> = {
-  primary:
-    'bg-orange text-navy shadow-[var(--shadow-glow)] hover:brightness-95',
-  secondary: 'bg-navy text-white shadow-[var(--shadow-md)] hover:bg-navy-700',
+  primary: 'bg-orange text-navy hover:brightness-95',
+  secondary: 'bg-navy text-white hover:bg-navy-700',
   ghost: 'bg-transparent text-gray-900 hover:bg-surface-2',
   whatsapp: 'bg-orange text-navy hover:brightness-95',
-  outline:
-    'border border-border bg-transparent text-gray-900 hover:border-navy hover:text-navy',
+  outline: 'border border-border bg-transparent text-gray-900 hover:border-gray-900',
 };
 
 const sizeClasses: Record<NonNullable<ButtonProps['size']>, string> = {
@@ -56,7 +54,7 @@ export function Button({
   ...rest
 }: ButtonProps) {
   const classes = cn(
-    'inline-flex items-center justify-center gap-2 rounded-[var(--radius-md)] font-semibold whitespace-nowrap transition-all duration-150 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:pointer-events-none disabled:opacity-50',
+    'inline-flex items-center justify-center gap-2 rounded-[var(--radius-md)] font-medium tracking-[-0.01em] whitespace-nowrap transition-colors duration-150 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:pointer-events-none disabled:opacity-50',
     variantClasses[variant],
     sizeClasses[size],
     fullWidth && 'w-full',

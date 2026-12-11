@@ -3,148 +3,86 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { motion, useReducedMotion } from 'framer-motion';
 import { Menu } from 'lucide-react';
 import type { SiteConfig } from '@data/site';
-import { Button } from '@/components/ui/Button';
-import { ThemeToggle } from '@/components/layout/ThemeToggle';
 import { Logo } from '@/components/layout/Logo';
 import { MobileMenu } from '@/components/layout/MobileMenu';
+import { LiquidGlass } from '@/components/ui/LiquidGlass';
 import { cn } from '@/lib/cn';
-import { ease } from '@/lib/motion';
 
 export interface NavbarProps {
   items: SiteConfig['nav'];
   className?: string;
 }
 
+function isActive(href: string, pathname: string) {
+  const path = href.split('#')[0] || '/';
+  if (href.includes('#')) return false;
+  if (path === '/') return pathname === '/';
+  return pathname === path || pathname.startsWith(`${path}/`);
+}
+
 export function Navbar({ items, className }: NavbarProps) {
   const pathname = usePathname();
-  const reduced = useReducedMotion();
-  const [compact, setCompact] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const lastY = useRef(0);
+  const [solid, setSolid] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    lastY.current = window.scrollY;
-
     function onScroll() {
-      const y = window.scrollY;
-      setCompact(y > 24);
-
-      if (y <= 400) {
-        setHidden(false);
-      } else if (y > lastY.current + 2) {
-        setHidden(true);
-      } else if (y < lastY.current - 2) {
-        setHidden(false);
-      }
-
-      lastY.current = y;
+      setSolid(window.scrollY > 40);
     }
-
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  const overHero = pathname === '/' && !compact && !menuOpen;
+  }, [pathname]);
 
   return (
     <>
-      <header
-        className={cn(
-          'sticky top-0 z-40 transition-[transform,background-color,border-color,box-shadow] duration-300 ease-out',
-          overHero
-            ? 'border-b border-transparent bg-transparent'
-            : 'glass border-x-0 border-t-0 shadow-[var(--shadow-sm)]',
-          hidden && !menuOpen && '-translate-y-full',
-          className,
-        )}
-        style={
-          {
-            '--nav-h': compact ? '60px' : '72px',
-          } as React.CSSProperties
-        }
-      >
-        <div
-          className="container-brike flex items-center justify-between gap-4 transition-[height] duration-300 ease-out"
-          style={{ height: 'var(--nav-h)' }}
+      <header className={cn('pointer-events-none fixed inset-x-0 top-0 z-40 px-3 pt-3 md:px-6 md:pt-5', className)}>
+        <LiquidGlass
+          float
+          className={cn(
+            'pointer-events-auto mx-auto flex h-14 max-w-3xl items-center gap-2 rounded-full pr-1.5 pl-4 md:h-[60px] md:pl-5',
+            solid && 'is-solid',
+          )}
         >
-          <Link
-            href="/"
-            className="relative inline-flex shrink-0 items-center"
-            aria-label="Brike Web home"
-          >
-            <motion.span
-              animate={{ scale: compact ? 0.9 : 1 }}
-              transition={
-                reduced ? { duration: 0 } : { duration: 0.3, ease: ease.out }
-              }
-              className="inline-flex origin-left"
-            >
-              <Logo tone={overHero ? 'dark' : 'light'} priority />
-            </motion.span>
+          <Link href="/" className="inline-flex shrink-0 items-center" aria-label="Brike Web home">
+            <Logo tone="light" priority className="text-[#16181c]" />
           </Link>
 
-          <nav
-            className="hidden items-center gap-1 lg:flex"
-            aria-label="Primary"
-          >
-            {items.map((item) => {
-              const active =
-                pathname === item.href ||
-                (item.href !== '/' && pathname.startsWith(item.href));
+          <span aria-hidden="true" className="mx-1 hidden h-4 w-px bg-[#16181c]/15 lg:block" />
 
+          <nav className="hidden min-w-0 flex-1 items-center justify-center lg:flex" aria-label="Primary">
+            {items.map((item) => {
+              const active = isActive(item.href, pathname);
               return (
                 <Link
                   key={item.href}
                   href={item.href}
+                  aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'relative px-3.5 py-2 text-small transition-colors',
-                    overHero
-                      ? active
-                        ? 'text-white'
-                        : 'text-white/70 hover:text-white'
-                      : active
-                        ? 'text-gray-900'
-                        : 'text-gray-500 hover:text-gray-900',
+                    'rounded-full px-3 py-1.5 text-[0.8125rem] transition-colors duration-300',
+                    active ? 'bg-white/70 text-[#16181c]' : 'text-[#16181c]/65 hover:text-[#16181c]',
                   )}
                 >
                   {item.label}
-                  {active ? (
-                    <motion.span
-                      layoutId="nav-underline"
-                      className={cn(
-                        'absolute right-3.5 bottom-0.5 left-3.5 h-px',
-                        overHero ? 'bg-white' : 'bg-gray-900',
-                      )}
-                      transition={
-                        reduced
-                          ? { duration: 0 }
-                          : { type: 'spring', stiffness: 380, damping: 34 }
-                      }
-                    />
-                  ) : null}
                 </Link>
               );
             })}
           </nav>
 
-          <div className="flex items-center gap-2">
-            <ThemeToggle className={overHero ? 'border-white/25 text-white' : undefined} />
-            <Button href="/build" size="sm" className="hidden md:inline-flex">
-              Design my site
-            </Button>
+          <div className="ml-auto flex items-center">
+            <Link
+              href="/contact"
+              className="hidden h-10 items-center rounded-full bg-white px-4 text-sm font-medium text-[#16181c] transition-transform duration-300 hover:scale-[1.03] md:inline-flex"
+            >
+              Start a Project
+            </Link>
             <button
               ref={menuButtonRef}
               type="button"
-              className={cn(
-                'inline-flex size-11 items-center justify-center rounded-[var(--radius-md)] border lg:hidden',
-                overHero ? 'border-white/25 text-white' : 'border-border text-gray-900',
-              )}
+              className="inline-flex size-10 items-center justify-center rounded-full text-[#16181c] lg:hidden"
               aria-label="Open menu"
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
@@ -153,7 +91,7 @@ export function Navbar({ items, className }: NavbarProps) {
               <Menu className="size-5" aria-hidden="true" />
             </button>
           </div>
-        </div>
+        </LiquidGlass>
       </header>
 
       <MobileMenu

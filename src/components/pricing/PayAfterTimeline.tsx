@@ -10,7 +10,7 @@ import { cn } from '@/lib/cn';
 /** The 4 pay-after steps. Used on the homepage, pricing and about pages. */
 export function PayAfterTimeline({
   index,
-  tone = 'navy',
+  tone = 'default',
 }: {
   index?: string;
   tone?: 'default' | 'surface' | 'navy';

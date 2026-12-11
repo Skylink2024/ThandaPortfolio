@@ -87,6 +87,15 @@ export const projects: Project[] = [
   },
 ];
 
+export function isUnresolvedCopy(value: string) {
+  return value.includes('[[PLACEHOLDER');
+}
+
+/** Named work only. Unnamed slots stay out of the public site. */
+export function namedProjects(): Project[] {
+  return projects.filter((p) => !isUnresolvedCopy(p.name));
+}
+
 export function getVisibleProjects(): Project[] {
   const showPlaceholders =
     process.env.NODE_ENV !== 'production' || process.env.SHOW_PLACEHOLDERS === 'true';

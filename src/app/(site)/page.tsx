@@ -1,51 +1,21 @@
-import { preload } from 'react-dom';
-import { Suspense } from 'react';
-import { Hero } from '@/components/home/Hero';
-import { WorkShowcase } from '@/components/home/WorkShowcase';
-import { Services } from '@/components/home/Services';
-import { PayAfterTimeline } from '@/components/pricing/PayAfterTimeline';
-import { MeetThanda } from '@/components/home/MeetThanda';
-import { Testimonials } from '@/components/home/Testimonials';
-import { FinalCta } from '@/components/home/FinalCta';
-import {
-  getPublicAbout,
-  getPublicCmsProjects,
-  portraitSrc,
-  socialsFromAbout,
-} from '@/lib/public-content';
+import type { Metadata } from 'next';
+import { StudioHome } from '@/components/home/StudioHome';
+
+const title = 'Digital experiences built to move businesses forward';
+const description =
+  'We design and develop exceptional websites that bring brands to life, connect with customers and help businesses grow.';
+
+export const metadata: Metadata = {
+  title: { absolute: `Brike Web | ${title}` },
+  description,
+  alternates: { canonical: '/' },
+  openGraph: {
+    title: `Brike Web | ${title}`,
+    description,
+    images: [{ url: '/hero-studio.jpg', alt: 'Glass meeting a concrete edge, in black and white.' }],
+  },
+};
 
 export default function HomePage() {
-  preload('/hero-gradient.jpg', { as: 'image', fetchPriority: 'high' });
-
-  return (
-    <>
-      <Hero />
-      <Suspense>
-        <HomeBelow />
-      </Suspense>
-    </>
-  );
-}
-
-async function HomeBelow() {
-  const [about, cmsProjects] = await Promise.all([
-    getPublicAbout(),
-    getPublicCmsProjects(),
-  ]);
-
-  return (
-    <>
-      <WorkShowcase cmsProjects={cmsProjects} index="01" />
-      <Services index="02" />
-      <PayAfterTimeline index="03" />
-      <MeetThanda
-        about={about}
-        socials={socialsFromAbout(about)}
-        photoSrc={portraitSrc(about)}
-        index="04"
-      />
-      <Testimonials />
-      <FinalCta />
-    </>
-  );
+  return <StudioHome />;
 }

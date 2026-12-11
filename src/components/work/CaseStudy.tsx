@@ -9,7 +9,7 @@ import { Section } from '@/components/ui/Section';
 import { LivePreview } from '@/components/work/LivePreview';
 import { industries } from '@data/builder';
 import { packages } from '@data/pricing';
-import { projects, type Project } from '@data/projects';
+import { isUnresolvedCopy, projects, type Project } from '@data/projects';
 import { testimonials } from '@data/testimonials';
 
 function industryLabel(id: Project['industry']) {
@@ -24,7 +24,14 @@ export function CaseStudy({ project }: { project: Project }) {
     ? testimonials.find((t) => t.id === project.testimonialId)
     : undefined;
   const idx = projects.findIndex((p) => p.slug === project.slug);
-  const next = projects[(idx + 1) % projects.length];
+  const next = projects.slice(idx + 1).find((p) => !isUnresolvedCopy(p.name));
+  const story = (
+    [
+      ['The problem', project.problem, AlertCircle],
+      ['What I built', project.built, Wrench],
+      ['The result', project.result, CheckCircle2],
+    ] as const
+  ).filter(([, body]) => !isUnresolvedCopy(body));
 
   return (
     <>
@@ -52,21 +59,21 @@ export function CaseStudy({ project }: { project: Project }) {
       </Section>
 
       <Section tone="default">
-        <div className="grid gap-6 md:grid-cols-3">
-          {(
-            [
-              ['The problem', project.problem, AlertCircle],
-              ['What I built', project.built, Wrench],
-              ['The result', project.result, CheckCircle2],
-            ] as const
-          ).map(([title, body, Icon]) => (
-            <Card key={title} className="p-6">
-              <Icon className="text-blue size-6" aria-hidden="true" />
-              <h2 className="text-h3 mt-4 text-gray-900">{title}</h2>
-              <p className="mt-3 text-gray-700">{body}</p>
-            </Card>
-          ))}
-        </div>
+        {story.length ? (
+          <div className="grid gap-6 md:grid-cols-3">
+            {story.map(([title, body, Icon]) => (
+              <Card key={title} className="p-6">
+                <Icon className="text-blue size-6" aria-hidden="true" />
+                <h2 className="text-h3 mt-4 text-gray-900">{title}</h2>
+                <p className="mt-3 text-gray-700">{body}</p>
+              </Card>
+            ))}
+          </div>
+        ) : (
+          <p className="max-w-xl text-gray-700">
+            The full case study is being written. What we can share for now is above.
+          </p>
+        )}
 
         {project.tech.length ? (
           <div className="mt-10">
@@ -103,7 +110,7 @@ export function CaseStudy({ project }: { project: Project }) {
         ) : null}
       </Section>
 
-      {next && next.slug !== project.slug ? (
+      {next ? (
         <Section tone="default">
           <p className="text-micro text-gray-500">Next project</p>
           <Link href={`/work/${next.slug}`} className="group mt-4 flex items-center gap-4">

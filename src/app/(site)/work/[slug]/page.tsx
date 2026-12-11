@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { CaseStudy } from '@/components/work/CaseStudy';
-import { getVisibleProjects, projects } from '@data/projects';
+import { isUnresolvedCopy, namedProjects, projects } from '@data/projects';
 
 export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+  return namedProjects().map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({
@@ -14,7 +14,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
-  if (!project) return { title: 'Project' };
+  if (!project || isUnresolvedCopy(project.name)) return { title: 'Project' };
   return {
     title: project.name,
     description: project.summary,
@@ -28,11 +28,9 @@ export default async function WorkSlugPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const visible = getVisibleProjects();
-  const project = visible.find((p) => p.slug === slug) ?? projects.find((p) => p.slug === slug);
+  const project = namedProjects().find((p) => p.slug === slug);
 
-  // Hide placeholder-only projects in production unless SHOW_PLACEHOLDERS.
-  if (!project || (project.placeholder && !visible.some((p) => p.slug === slug))) {
+  if (!project) {
     notFound();
   }
 

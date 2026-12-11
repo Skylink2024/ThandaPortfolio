@@ -133,8 +133,16 @@ export function Configurator({ initialPackage = 'business' }: ConfiguratorProps)
   const business = getExtra('hostingBusiness');
   const extraPage = getExtra('extraPage');
 
+  const [pricesOpen, setPricesOpen] = useState(false);
+  const shown = (amount: number, suffix = '') => (pricesOpen ? `${formatZAR(amount)}${suffix}` : 'Hidden');
   const summary = (
-    <ConfiguratorSummary quote={quote} buildHref={path} onEmail={() => setEmailOpen(true)} />
+    <ConfiguratorSummary
+      quote={quote}
+      buildHref={path}
+      onEmail={() => setEmailOpen(true)}
+      conceal={!pricesOpen}
+      onReveal={() => setPricesOpen(true)}
+    />
   );
 
   return (
@@ -142,7 +150,7 @@ export function Configurator({ initialPackage = 'business' }: ConfiguratorProps)
       <SectionHeading
         eyebrow="Configurator"
         title="Build your price"
-        subtitle="Pick a package, add what you need, and see your price instantly. No sign-up."
+        subtitle="Pick a package and add what you need. Prices stay hidden until you reveal them."
       />
 
       <div ref={sectionRef} className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_400px]">
@@ -177,9 +185,7 @@ export function Configurator({ initialPackage = 'business' }: ConfiguratorProps)
                     </span>
                   ) : null}
                   <span className="font-semibold text-gray-900">{p.name}</span>
-                  <span className="font-mono text-lg font-bold text-orange-ink">
-                    {formatZAR(p.price)}
-                  </span>
+                  <span className="font-mono text-lg font-bold text-orange-ink">{shown(p.price)}</span>
                   <span className="text-micro text-gray-500">once-off</span>
                 </label>
               ))}
@@ -216,10 +222,10 @@ export function Configurator({ initialPackage = 'business' }: ConfiguratorProps)
                             onChange={(value) => dispatch({ type: 'hosting', value })}
                             options={[
                               { value: 'none', label: 'No hosting' },
-                              { value: 'hostingBasic', label: `Basic ${formatZAR(basic.price)}/m` },
+                              { value: 'hostingBasic', label: pricesOpen ? `Basic ${formatZAR(basic.price)}/m` : 'Basic' },
                               {
                                 value: 'hostingBusiness',
-                                label: `Business ${formatZAR(business.price)}/m`,
+                                label: pricesOpen ? `Business ${formatZAR(business.price)}/m` : 'Business',
                               },
                             ]}
                           />
@@ -232,7 +238,7 @@ export function Configurator({ initialPackage = 'business' }: ConfiguratorProps)
                               Extra pages
                             </p>
                             <p className="text-small text-orange-ink mt-1 font-medium">
-                              +{formatZAR(extraPage.price)} each
+                              {shown(extraPage.price, ' each')}
                             </p>
                             <p className="text-micro mt-1 text-gray-500">
                               On top of the {pkg.capability.maxPages}{' '}
@@ -281,7 +287,7 @@ export function Configurator({ initialPackage = 'business' }: ConfiguratorProps)
                           key={id}
                           label={extra.name}
                           description={extra.description}
-                          priceLabel={formatPrice(extra.price, extra.billing)}
+                          priceLabel={pricesOpen ? formatPrice(extra.price, extra.billing) : 'Hidden'}
                           checked={included || state.extras.includes(id)}
                           disabled={included}
                           badge={included ? 'Included' : undefined}
@@ -311,10 +317,18 @@ export function Configurator({ initialPackage = 'business' }: ConfiguratorProps)
                 {quote.overCap ? (
                   <p className="text-small font-semibold text-gray-900">Let&apos;s chat, custom quote</p>
                 ) : (
-                  <Price amount={quote.onceOff} animate size="sm" />
+                  pricesOpen ? <Price amount={quote.onceOff} animate size="sm" /> : (
+                    <button type="button" className="text-sm font-medium text-orange" onClick={() => setPricesOpen(true)}>
+                      Reveal price
+                    </button>
+                  )
                 )}
                 <p className="text-micro text-gray-500">
-                  {quote.monthly > 0 ? `+ ${formatZAR(quote.monthly)}/month` : 'No monthly costs'}
+                  {pricesOpen
+                    ? quote.monthly > 0
+                      ? `+ ${formatZAR(quote.monthly)}/month`
+                      : 'No monthly costs'
+                    : 'Monthly stays hidden too'}
                 </p>
               </div>
               <Button

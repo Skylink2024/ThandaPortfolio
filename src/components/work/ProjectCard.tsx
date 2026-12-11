@@ -36,7 +36,7 @@ export function WorkCard({
   const remote = Boolean(image?.startsWith('http'));
   const content = (
     <>
-      <div className="bg-surface border-border relative aspect-[16/11] overflow-hidden rounded-[var(--radius-lg)] border">
+      <div className="bg-surface-2 relative aspect-[4/3] overflow-hidden">
         {image ? (
           <Image
             src={image}
@@ -47,7 +47,11 @@ export function WorkCard({
             priority={priority}
             unoptimized={remote}
           />
-        ) : null}
+        ) : (
+          <div className="absolute inset-0 flex items-end bg-[#0c0e12] p-5">
+            <span className="text-micro text-white/55">Photograph to be added</span>
+          </div>
+        )}
         {badge ? (
           <span className="text-micro bg-bg/90 absolute top-3 left-3 rounded-full border border-dashed border-gray-300 px-2.5 py-1 text-gray-700">
             {badge}
@@ -62,7 +66,7 @@ export function WorkCard({
         <span className="text-small flex shrink-0 items-center gap-1.5 text-gray-700">
           {meta}
           <ArrowUpRight
-            className="size-4 text-blue transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            className="size-4 text-gray-900 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
             aria-hidden="true"
           />
         </span>
@@ -101,9 +105,9 @@ export function ProjectCard({
         title={project.name}
         meta={industryLabel(project.industry)}
         description={project.summary}
-        image={project.cover}
+        image={project.cover.endsWith('.svg') ? null : project.cover}
         priority={priority}
-        badge={project.placeholder ? 'Placeholder' : undefined}
+        badge={project.placeholder ? 'In progress' : undefined}
       />
     </motion.div>
   );

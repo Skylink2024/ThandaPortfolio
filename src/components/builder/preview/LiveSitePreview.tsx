@@ -6,8 +6,8 @@ import { cn } from '@/lib/cn';
 
 const fontStacks: Record<string, { heading: string; body: string }> = {
   modern: {
-    heading: 'var(--font-inter), system-ui, sans-serif',
-    body: 'var(--font-inter), system-ui, sans-serif',
+    heading: 'var(--font-sans-family), system-ui, sans-serif',
+    body: 'var(--font-sans-family), system-ui, sans-serif',
   },
   luxury: {
     heading: "Georgia, 'Times New Roman', serif",
@@ -31,7 +31,7 @@ const fontStacks: Record<string, { heading: string; body: string }> = {
   },
   'space-grotesk': {
     heading: 'system-ui, sans-serif',
-    body: 'var(--font-inter), system-ui, sans-serif',
+    body: 'var(--font-sans-family), system-ui, sans-serif',
   },
   poppins: {
     heading: 'system-ui, sans-serif',
@@ -50,8 +50,21 @@ export function LiveSitePreview({
     stylePresets.find((p) => p.id === state.style.presetId) ?? stylePresets[0]!;
   const industry =
     industries.find((i) => i.id === state.business.industry) ?? industries[0]!;
-  const name = state.business.name.trim() || 'Your Business';
+  const sampleNames: Record<string, string> = {
+    salon: 'Maison Lumen',
+    barber: 'Atlantic Fade',
+    restaurant: 'Harbour Table',
+    tourism: 'Cape Drift Tours',
+    cleaning: 'Clearwater Clean',
+    construction: 'Stone & Line',
+    retail: 'Market & Co',
+    professional: 'North Studio',
+    other: 'Harbour & Co',
+  };
+  const typedName = state.business.name.trim();
+  const name = typedName || sampleNames[industry.id] || 'Harbour & Co';
   const location = state.business.location.trim() || 'Cape Town';
+  const story = `${name} is a ${industry.label.toLowerCase()} in ${location}. The page shows what is on offer, what a visit costs, and how to reach the team on WhatsApp. Hours, photos and a map sit where a customer looks first.`;
   const tagline =
     state.business.tagline.trim() || industry.suggestedTaglines[0] || '';
   const headline = industry.heroHeadline
@@ -184,6 +197,22 @@ export function LiveSitePreview({
         ) : null}
       </section>
 
+      <div
+        className="grid grid-cols-3 border-y text-center"
+        style={{ borderColor: `${preset.text}18`, padding: mobile ? '12px 8px' : '14px 12px' }}
+      >
+        {[
+          ['Hours', 'Mon–Sat · 8am–6pm'],
+          ['Area', location],
+          ['Reply', 'Same day on WhatsApp'],
+        ].map(([label, value]) => (
+          <div key={label}>
+            <p className="text-[10px] tracking-wide uppercase opacity-50">{label}</p>
+            <p className="mt-1 text-xs font-semibold">{value}</p>
+          </div>
+        ))}
+      </div>
+
       {state.pages.includes('services') || state.pages.includes('menu') ? (
         <section style={{ padding: mobile ? '16px' : '20px 28px' }}>
           <p className="mb-3 text-xs font-semibold tracking-wide uppercase opacity-60">
@@ -204,22 +233,18 @@ export function LiveSitePreview({
                 }}
               >
                 <div>{s.name}</div>
-                <div className="mt-1 text-[11px] font-normal opacity-60">{s.priceLabel}</div>
+                <div className="mt-1 text-[11px] font-normal opacity-60">{s.priceLabel.replace(' · Sample', '')}</div>
+                <div className="mt-1 text-[11px] font-normal opacity-50">Book or ask on WhatsApp</div>
               </div>
             ))}
           </div>
         </section>
       ) : null}
 
-      {state.pages.includes('about') ? (
-        <section style={{ padding: mobile ? '16px' : '12px 28px 24px' }}>
+      <section style={{ padding: mobile ? '16px' : '12px 28px 24px' }}>
           <p className="mb-2 text-xs font-semibold tracking-wide uppercase opacity-60">About</p>
-          <p className="text-sm opacity-80">
-            {name} serves customers in {location}. Friendly service, clear pricing, and a website
-            that works on every phone.
-          </p>
+          <p className="text-sm leading-relaxed opacity-80">{story}</p>
         </section>
-      ) : null}
 
       {state.pages.includes('gallery') ? (
         <section style={{ padding: mobile ? '12px 16px 20px' : '8px 28px 24px' }}>
@@ -243,7 +268,7 @@ export function LiveSitePreview({
         <section style={{ padding: mobile ? '12px 16px 20px' : '8px 28px 24px' }}>
           <p className="mb-3 text-xs font-semibold tracking-wide uppercase opacity-60">Book</p>
           <div className="flex flex-wrap gap-2">
-            {['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map((d) => (
+            {['09:00', '10:30', '13:00', '15:30', '17:00'].map((d) => (
               <span
                 key={d}
                 className="rounded-full px-3 py-1.5 text-xs font-semibold text-white"
@@ -260,9 +285,9 @@ export function LiveSitePreview({
         <section style={{ padding: mobile ? '12px 16px 20px' : '8px 28px 24px' }}>
           <p className="mb-3 text-xs font-semibold tracking-wide uppercase opacity-60">Shop</p>
           <div className="grid grid-cols-2 gap-2">
-            {['Product A', 'Product B'].map((p) => (
+            {industry.services.slice(0, 2).map((p) => (
               <div
-                key={p}
+                key={p.name}
                 className="p-3"
                 style={{
                   borderRadius: radius,
@@ -276,7 +301,8 @@ export function LiveSitePreview({
                     background: `${state.style.accent}33`,
                   }}
                 />
-                <p className="text-sm font-semibold">{p}</p>
+                <p className="text-sm font-semibold">{p.name}</p>
+                <p className="mt-1 text-[11px] opacity-60">{p.priceLabel.replace(' · Sample', '')}</p>
                 {state.features.includes('payments') ? (
                   <p className="mt-1 text-[11px]" style={{ color: state.style.primary }}>
                     Pay now
@@ -346,10 +372,14 @@ export function LiveSitePreview({
       ) : null}
 
       <footer
-        className="mt-auto border-t px-4 py-3 text-center text-[10px] opacity-50"
+        className="mt-auto border-t px-4 py-4 text-[11px] opacity-70"
         style={{ borderColor: `${preset.text}18` }}
       >
-        © {name}
+        <p className="font-semibold">{name}</p>
+        <p className="mt-1">
+          {location} · Mon–Sat 8am–6pm · WhatsApp
+        </p>
+        <p className="mt-2 opacity-60">© {name}. Sample preview.</p>
       </footer>
 
       {showWa ? (
