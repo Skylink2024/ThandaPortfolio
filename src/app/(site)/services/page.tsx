@@ -5,7 +5,7 @@ import { SkyServices } from '@/components/home/sky/services';
 export const metadata: Metadata = {
   title: 'Services',
   description:
-    'Websites, WhatsApp and contact buttons, and social media for small businesses. Brike Web, Cape Town.',
+    'Business websites, menus, maps, WhatsApp, booking links and social media. Brike Web, Cape Town.',
   alternates: { canonical: '/services' },
 };
 

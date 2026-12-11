@@ -91,8 +91,8 @@ function readBox(el: HTMLElement): Box {
 }
 
 /**
- * The nearest small control inside a glass panel: a link, a button, a chip, or a compact panel.
- * Large cards stay glass on their own. A second sheet over them bends the type.
+ * The nearest control: a link, a button, a chip, or a compact glass panel.
+ * The header links and the card buttons use this. A large card stays the panel itself.
  */
 function pickTarget(start: Element | null): HTMLElement | null {
   if (!(start instanceof Element) || !start.closest('.home-sky .glass')) return null;
@@ -104,7 +104,7 @@ function pickTarget(start: Element | null): HTMLElement | null {
         const control = node.getBoundingClientRect();
         const panel = node.classList.contains('glass');
         const maxWidth = panel ? 760 : 480;
-        const maxHeight = panel ? 200 : 96;
+        const maxHeight = panel ? 220 : 96;
         if (control.width <= maxWidth && control.height <= maxHeight) return node;
         return null;
       }

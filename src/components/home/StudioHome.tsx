@@ -13,8 +13,8 @@ import { site } from '@data/site';
 import { ease } from '@/lib/motion';
 
 const STUDIO: Record<string, string> = {
-  '/services': 'A website, a way for customers to reach you, and social media that matches.',
-  '/packages': 'Essential, Business and Social. Every project is quoted for your business.',
+  '/services': 'Websites, menus, maps, WhatsApp, booking and social media.',
+  '/packages': 'Starter, Business, Get Found on Google, Edit It Yourself and Online Shop.',
   '/about': `${site.owner}, Cape Town. ${site.tagline}`,
   '/contact': 'Tell us about your business. We usually reply the same day.',
 };
