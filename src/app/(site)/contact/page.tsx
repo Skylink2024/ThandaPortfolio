@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { Clock, Mail, MapPin } from 'lucide-react';
 import { ContactForm } from '@/components/contact/ContactForm';
 import { PageHero } from '@/components/home/iris/PageHero';
-import { Glass } from '@/components/home/sky/glass';
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
 import { HOURS, HOME, wa } from '@/lib/home-sky';
 
@@ -33,12 +32,12 @@ export default async function ContactPage({
       </PageHero>
 
       <section className="px-5 pb-16 md:px-10 md:pb-24">
-        <div className="mx-auto grid max-w-[1100px] gap-4 md:grid-cols-2 lg:grid-cols-4">
-          <Glass tilt={3} className="glass-studio rounded-[28px] p-6">
-            <span className="grid size-10 place-items-center rounded-2xl border border-white/15 bg-white/5 text-white">
+        <ul className="mx-auto grid max-w-[1100px] gap-0 border-t border-white/10 md:grid-cols-2 lg:grid-cols-4">
+          <li className="border-b border-white/10 py-7 md:border-r md:pr-6 lg:py-8">
+            <span className="text-[#b6abff]">
               <WhatsAppIcon className="size-5" />
             </span>
-            <p className="mt-5 text-[12px] tracking-[0.14em] text-white/45 uppercase">WhatsApp</p>
+            <p className="mt-5 text-[11px] tracking-[0.16em] text-white/45 uppercase">WhatsApp</p>
             <a
               href={wa()}
               target="_blank"
@@ -48,48 +47,42 @@ export default async function ContactPage({
               {HOME.whatsappDisplay}
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
-          </Glass>
-          <Glass tilt={3} className="glass-studio rounded-[28px] p-6">
-            <span className="grid size-10 place-items-center rounded-2xl border border-white/15 bg-white/5 text-white">
-              <Mail className="size-5" aria-hidden strokeWidth={1.8} />
-            </span>
-            <p className="mt-5 text-[12px] tracking-[0.14em] text-white/45 uppercase">Email</p>
+          </li>
+          <li className="border-b border-white/10 py-7 md:pl-6 lg:border-r lg:py-8 lg:pr-6">
+            <Mail className="size-5 text-[#b6abff]" aria-hidden strokeWidth={1.8} />
+            <p className="mt-5 text-[11px] tracking-[0.16em] text-white/45 uppercase">Email</p>
             <a href={`mailto:${HOME.email}`} className="mt-2 block text-[16px] font-medium text-white hover:text-[#b6abff]">
               {HOME.email}
             </a>
-          </Glass>
-          <Glass tilt={3} className="glass-studio rounded-[28px] p-6">
-            <span className="grid size-10 place-items-center rounded-2xl border border-white/15 bg-white/5 text-white">
-              <MapPin className="size-5" aria-hidden strokeWidth={1.8} />
-            </span>
-            <p className="mt-5 text-[12px] tracking-[0.14em] text-white/45 uppercase">Studio</p>
+          </li>
+          <li className="border-b border-white/10 py-7 md:border-r md:pr-6 lg:py-8 lg:pl-6">
+            <MapPin className="size-5 text-[#b6abff]" aria-hidden strokeWidth={1.8} />
+            <p className="mt-5 text-[11px] tracking-[0.16em] text-white/45 uppercase">Studio</p>
             <p className="mt-2 text-[16px] font-medium text-white">{HOME.location}</p>
-          </Glass>
-          <Glass tilt={3} className="glass-studio rounded-[28px] p-6">
-            <span className="grid size-10 place-items-center rounded-2xl border border-white/15 bg-white/5 text-white">
-              <Clock className="size-5" aria-hidden strokeWidth={1.8} />
-            </span>
-            <p className="mt-5 text-[12px] tracking-[0.14em] text-white/45 uppercase">Hours (SAST)</p>
+          </li>
+          <li className="border-b border-white/10 py-7 md:pl-6 lg:py-8">
+            <Clock className="size-5 text-[#b6abff]" aria-hidden strokeWidth={1.8} />
+            <p className="mt-5 text-[11px] tracking-[0.16em] text-white/45 uppercase">Hours (SAST)</p>
             <dl className="mt-2 space-y-1">
               {HOURS.map((row) => (
                 <div key={row.day} className="flex justify-between gap-2 text-[13px]">
-                  <dt className="text-white/60">{row.day}</dt>
+                  <dt className="text-white/55">{row.day}</dt>
                   <dd className="font-medium text-white tabular-nums">{row.time}</dd>
                 </div>
               ))}
             </dl>
-          </Glass>
-        </div>
+          </li>
+        </ul>
       </section>
 
       <section aria-labelledby="message-title" className="px-5 pb-28 md:px-10 md:pb-36">
-        <div className="mx-auto max-w-[760px]">
+        <div className="mx-auto max-w-[760px] border-t border-white/10 pt-12">
           <h2 id="message-title" className="text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.04em] text-white">
             Or send a message
           </h2>
-          <Glass tilt={3} className="glass-studio mt-6 rounded-[28px] p-3 md:p-5">
+          <div className="mt-8">
             <ContactForm designCode={designCode} />
-          </Glass>
+          </div>
         </div>
       </section>
     </article>

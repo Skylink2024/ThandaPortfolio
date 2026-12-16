@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Glass } from '@/components/home/sky/glass';
 import { PageHero } from '@/components/home/iris/PageHero';
 import { getPublicAbout, portraitSrc, socialsFromAbout } from '@/lib/public-content';
 
@@ -27,28 +26,34 @@ export default async function AboutPage() {
 
   return (
     <article className="text-white">
-      <PageHero kicker="About" title={`Meet ${name}.`} accent={name.split(' ')[0]} primaryHref="/contact" primaryLabel="Start a project">
+      <PageHero
+        kicker="About"
+        title={`Meet ${name}.`}
+        accent={name.split(' ')[0]}
+        primaryHref="/contact"
+        primaryLabel="Start a project"
+      >
         {about.headline?.trim() || 'Cape Town web developer. Websites first. You pay when you love it.'}
       </PageHero>
 
-      <div className="mx-auto grid max-w-[1240px] items-center gap-10 px-5 pb-16 md:px-10 md:pb-24 lg:grid-cols-12 lg:gap-16">
-        <Glass tilt={4} className="glass-studio overflow-hidden rounded-[32px] lg:col-span-5">
+      <div className="mx-auto grid max-w-[1240px] items-start gap-12 px-5 pb-20 md:px-10 md:pb-28 lg:grid-cols-12 lg:gap-16">
+        <div className="relative aspect-[4/5] overflow-hidden lg:col-span-5">
           <Image
             src={photoSrc}
             alt={name}
             width={900}
             height={1120}
-            className="aspect-[4/5] w-full object-cover"
+            className="size-full object-cover"
             priority
             unoptimized={remote}
           />
-        </Glass>
-        <div className="lg:col-span-7">
-          <p className="max-w-[58ch] text-[17px] leading-relaxed whitespace-pre-wrap text-white/75">{bio}</p>
-          <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-[15px]">
+        </div>
+        <div className="lg:col-span-7 lg:pt-6">
+          <p className="max-w-[52ch] text-[17px] leading-relaxed whitespace-pre-wrap text-white/70">{bio}</p>
+          <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
             {socials.map((social) => (
               <li key={social.label}>
-                <a href={social.href} target="_blank" rel="noopener noreferrer" className="text-white/75 hover:text-white">
+                <a href={social.href} target="_blank" rel="noopener noreferrer" className="text-link-neon">
                   {social.label}
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
@@ -58,20 +63,27 @@ export default async function AboutPage() {
         </div>
       </div>
 
-      <ul className="mx-auto grid max-w-[1240px] gap-4 px-5 pb-24 md:grid-cols-3 md:px-10 md:pb-32">
-        {beliefs.map((belief) => (
-          <li key={belief.title}>
-            <Glass tilt={3} className="glass-studio h-full rounded-[28px] p-7">
-              <h2 className="text-[20px] font-semibold tracking-[-0.03em] text-white">{belief.title}</h2>
-              <p className="mt-3 text-[15px] leading-relaxed text-white/65">{belief.body}</p>
-            </Glass>
-          </li>
-        ))}
-      </ul>
+      <section className="mx-auto max-w-[1240px] px-5 pb-24 md:px-10 md:pb-32">
+        <p className="sec-kicker">Principles</p>
+        <ul className="mt-8 border-t border-white/10">
+          {beliefs.map((belief, i) => (
+            <li
+              key={belief.title}
+              className="grid gap-3 border-b border-white/10 py-8 md:grid-cols-[4rem_1fr_1.2fr] md:items-baseline md:gap-10"
+            >
+              <span className="font-mono text-[12px] tracking-[0.16em] text-[#b6abff]/80">0{i + 1}</span>
+              <h2 className="text-[clamp(1.4rem,2.5vw,1.85rem)] font-semibold tracking-[-0.03em] text-white">
+                {belief.title}
+              </h2>
+              <p className="text-[15px] leading-relaxed text-white/60 md:text-[16px]">{belief.body}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <p className="mx-auto max-w-[1240px] px-5 pb-28 md:px-10">
-        <Link href="/contact" className="text-[16px] text-white/80 underline decoration-white/30 underline-offset-4 hover:text-white">
-          Start a project
+        <Link href="/contact" className="text-link-neon text-[16px]">
+          Start a project →
         </Link>
       </p>
     </article>

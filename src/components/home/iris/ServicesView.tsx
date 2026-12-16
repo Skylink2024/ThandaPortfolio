@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { useRef, useState } from 'react';
-import { Glass } from '@/components/home/sky/glass';
 import { SERVICES, wa } from '@/lib/home-sky';
 import { gsap, MOTION_OK, ScrollTrigger, useGSAP } from '@/lib/gsap';
 import { cn } from '@/lib/cn';
@@ -31,24 +30,24 @@ export function ServicesView() {
       mm.add(MOTION_OK, () => {
         gsap.utils.toArray<HTMLElement>('.svc').forEach((block) => {
           const img = block.querySelector('.svc-img img');
-          const frame = block.querySelector('.svc-img');
-          if (frame) {
+          if (img) {
             gsap.fromTo(
-              frame,
-              { clipPath: 'inset(18% 18% 18% 18% round 28px)' },
-              { clipPath: 'inset(0% 0% 0% 0% round 28px)', ease: 'none', scrollTrigger: { trigger: block, start: 'top 90%', end: 'top 35%', scrub: 1 } },
+              img,
+              { yPercent: -8 },
+              {
+                yPercent: 8,
+                ease: 'none',
+                scrollTrigger: { trigger: block, start: 'top bottom', end: 'bottom top', scrub: true },
+              },
             );
           }
-          if (img) {
-            gsap.fromTo(img, { yPercent: -12 }, { yPercent: 12, ease: 'none', scrollTrigger: { trigger: block, start: 'top bottom', end: 'bottom top', scrub: true } });
-          }
           gsap.from(block.querySelectorAll('.svc-in'), {
-            y: 40,
+            y: 28,
             opacity: 0,
-            stagger: 0.08,
-            duration: 1,
+            stagger: 0.06,
+            duration: 0.9,
             ease: 'expo.out',
-            scrollTrigger: { trigger: block, start: 'top 75%', once: true },
+            scrollTrigger: { trigger: block, start: 'top 78%', once: true },
           });
         });
       });
@@ -70,9 +69,9 @@ export function ServicesView() {
         them on WhatsApp, or pick a plan that bundles them.
       </PageHero>
 
-      <div className="mx-auto grid max-w-[1240px] gap-10 px-5 pb-24 md:px-10 lg:grid-cols-[230px_1fr]">
+      <div className="mx-auto grid max-w-[1240px] gap-10 px-5 pb-24 md:px-10 lg:grid-cols-[220px_1fr]">
         <nav aria-label="Services on this page" className="hidden lg:sticky lg:top-28 lg:block lg:self-start">
-          <ol className="grid gap-1">
+          <ol className="grid gap-0 border-t border-white/10">
             {SERVICES.map((service, i) => (
               <li key={service.id}>
                 <a
@@ -80,65 +79,73 @@ export function ServicesView() {
                   aria-current={active === service.id ? 'location' : undefined}
                   className={cn('svc-index', active === service.id && 'is-on')}
                 >
-                  <span className="font-mono text-[11px]">0{i + 1}</span>
+                  <span className="font-mono text-[11px] text-[#b6abff]/70">0{i + 1}</span>
                   {service.title}
                 </a>
               </li>
             ))}
           </ol>
-          <Link href="/packages" className="link-pill mt-8">
-            See plans <span aria-hidden="true">→</span>
+          <Link href="/packages" className="text-link-neon mt-8 inline-block">
+            See plans →
           </Link>
         </nav>
 
-        <div className="grid gap-24 md:gap-32">
+        <div className="grid gap-28 md:gap-36">
           {SERVICES.map((service, i) => {
             const Icon = SERVICE_ICONS[service.icon];
             const example = EXAMPLES[i % EXAMPLES.length]!;
             return (
-              <article key={service.id} id={service.id} className="svc grid scroll-mt-28 items-center gap-8 md:grid-cols-2 md:gap-10">
-                <div className={cn('svc-img relative aspect-[4/5] overflow-hidden rounded-[28px]', i % 2 && 'md:order-2')}>
+              <article
+                key={service.id}
+                id={service.id}
+                className="svc grid scroll-mt-28 items-center gap-10 border-t border-white/10 pt-12 md:grid-cols-2 md:gap-14"
+              >
+                <div className={cn('svc-img relative aspect-[4/5] overflow-hidden', i % 2 && 'md:order-2')}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={example.img} alt={`Example ${example.kind.toLowerCase()} design`} className="absolute inset-0 size-full scale-125 object-cover" />
-                  <span className="absolute bottom-4 left-4 rounded-full border border-white/20 bg-black/40 px-3 py-1 text-[11px] text-white/80 backdrop-blur-md">
+                  <img
+                    src={example.img}
+                    alt={`Example ${example.kind.toLowerCase()} design`}
+                    className="absolute inset-0 size-full scale-110 object-cover"
+                  />
+                  <span className="absolute bottom-4 left-0 text-[11px] tracking-[0.16em] text-white/70 uppercase">
                     Example design
                   </span>
                 </div>
-                <Glass tilt={5} className="rounded-[28px] p-7 md:p-10">
-                  <div className="svc-in flex items-center justify-between">
-                    <span className="grid size-12 place-items-center rounded-2xl border border-white/15 bg-white/10">
-                      <Icon className="size-5" aria-hidden="true" />
-                    </span>
-                    <span className="stack-n text-[clamp(3rem,6vw,5rem)]">0{i + 1}</span>
+
+                <div>
+                  <div className="svc-in flex items-center justify-between gap-4">
+                    <Icon className="size-5 text-[#b6abff]" aria-hidden="true" />
+                    <span className="font-mono text-[12px] tracking-[0.18em] text-white/35">0{i + 1}</span>
                   </div>
-                  <h2 className="svc-in mt-8 text-[clamp(2rem,3.4vw,3rem)] leading-[1] font-semibold tracking-[-0.04em] text-white">
+                  <h2 className="svc-in mt-6 text-[clamp(2rem,3.6vw,3.1rem)] leading-[1.02] font-semibold tracking-[-0.04em] text-white">
                     {service.title}
                   </h2>
-                  <p className="svc-in mt-4 text-[16px] leading-relaxed text-white/70">{service.text}</p>
-                  <p className="svc-in mt-7 text-[12px] font-semibold tracking-[0.16em] text-white/45 uppercase">What you get</p>
-                  <ul className="svc-in mt-3 flex flex-wrap gap-2">
+                  <p className="svc-in mt-4 max-w-[42ch] text-[16px] leading-relaxed text-white/65">{service.text}</p>
+                  <p className="svc-in mt-8 text-[11px] font-medium tracking-[0.18em] text-[#b6abff]/75 uppercase">
+                    What you get
+                  </p>
+                  <ul className="svc-in mt-3 flex flex-wrap gap-x-5 gap-y-2">
                     {service.includes.map((item) => (
-                      <li key={item} className="chip">
+                      <li key={item} className="text-[14px] text-white/70">
                         {item}
                       </li>
                     ))}
                   </ul>
-                  <div className="svc-in mt-9 flex flex-wrap items-center gap-3">
+                  <div className="svc-in mt-10 flex flex-wrap items-center gap-x-7 gap-y-3">
                     <a
                       href={wa(`Hi Thanda, I'd like to ask about ${service.title.toLowerCase()}.`)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-white"
-                      data-cursor="Ask"
+                      className="pill pill-volt"
                     >
                       Ask on WhatsApp
                       <span className="sr-only"> (opens in a new tab)</span>
                     </a>
-                    <Link href="/packages" className="link-pill link-pill-ghost">
+                    <Link href="/packages" className="text-link-neon">
                       Which plan?
                     </Link>
                   </div>
-                </Glass>
+                </div>
               </article>
             );
           })}
@@ -149,24 +156,25 @@ export function ServicesView() {
 
       <section className="px-5 py-24 md:px-10" aria-labelledby="svc-steps">
         <div className="mx-auto max-w-[1240px]">
-          <p className="kicker">How it works</p>
-          <h2 id="svc-steps" className="mt-5 max-w-[18ch] text-[clamp(2.2rem,4.6vw,4rem)] leading-[0.98] font-semibold tracking-[-0.045em] text-white">
+          <p className="sec-kicker">How it works</p>
+          <h2
+            id="svc-steps"
+            className="mt-5 max-w-[18ch] text-[clamp(2.2rem,4.6vw,4rem)] leading-[0.98] font-semibold tracking-[-0.045em] text-white"
+          >
             See it first. Pay when you <span className="font-serif font-normal italic">love</span> it.
           </h2>
-          <ol className="mt-12 grid gap-4 md:grid-cols-4">
+          <ol className="mt-14 grid gap-0 border-t border-white/10 md:grid-cols-4">
             {STEPS.map((step) => (
-              <li key={step.n}>
-                <Glass tilt={8} className="h-full rounded-[24px] p-6">
-                  <span className="font-mono text-[12px] text-white/45">{step.n}</span>
-                  <h3 className="mt-10 text-[24px] font-semibold tracking-[-0.03em] text-white">{step.title}</h3>
-                  <p className="mt-2 text-[14px] leading-relaxed text-white/60">{step.text}</p>
-                </Glass>
+              <li key={step.n} className="border-b border-white/10 py-8 md:border-r md:border-b-0 md:px-6 md:py-10 md:first:pl-0 md:last:border-r-0 md:last:pr-0">
+                <span className="font-mono text-[12px] tracking-[0.16em] text-[#b6abff]">{step.n}</span>
+                <h3 className="mt-8 text-[20px] font-semibold tracking-[-0.03em] text-white md:text-[22px]">{step.title}</h3>
+                <p className="mt-3 text-[14px] leading-relaxed text-white/55">{step.text}</p>
               </li>
             ))}
           </ol>
-          <div className="mt-12">
+          <div className="mt-14">
             <Magnetic>
-              <a href={wa()} target="_blank" rel="noopener noreferrer" className="btn-white" data-cursor="Chat">
+              <a href={wa()} target="_blank" rel="noopener noreferrer" className="pill pill-volt" data-cursor="Chat">
                 Start on WhatsApp
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>

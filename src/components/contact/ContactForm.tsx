@@ -5,13 +5,16 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Button } from '@/components/ui/Button';
-import { Card } from '@/components/ui/Card';
 import { SocialIcon } from '@/components/ui/SocialIcons';
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
 import { packages } from '@data/pricing';
 import { site } from '@data/site';
 import { cn } from '@/lib/cn';
 import { whatsappLink } from '@/lib/whatsapp';
+
+const fieldClass =
+  'mt-2 h-12 w-full border-0 border-b border-white/20 bg-transparent px-0 text-white outline-none transition-[border-color] placeholder:text-white/30 focus:border-[#b6abff]';
+
 
 const schema = z.object({
   name: z.string().min(2, 'Please enter your name'),
@@ -111,14 +114,14 @@ export function ContactForm({ designCode }: { designCode?: string }) {
   }
 
   return (
-    <Card className="p-6 md:p-8">
+    <div>
       {designCode ? (
-        <div className="border-navy/20 bg-bg mb-6 rounded-[var(--radius-md)] border p-4 text-sm text-gray-900">
+        <div className="mb-8 border-b border-[#b6abff]/40 pb-4 text-sm text-white/70">
           Your design is attached. I&apos;ll open it from the link when I reply.
         </div>
       ) : null}
 
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-6" noValidate>
         <input
           type="text"
           tabIndex={-1}
@@ -138,19 +141,16 @@ export function ContactForm({ designCode }: { designCode?: string }) {
           ] as const
         ).map(([key, label, type]) => (
           <label key={key} className="block">
-            <span className="text-micro text-gray-500">{label} *</span>
+            <span className="text-[11px] tracking-[0.14em] text-white/45 uppercase">{label} *</span>
             <input
               type={type}
               {...register(key)}
-              className={cn(
-                'mt-2 h-12 w-full rounded-[var(--radius-md)] border bg-bg px-4 text-gray-900 outline-none focus:border-navy',
-                errors[key] ? 'border-danger' : 'border-border',
-              )}
+              className={cn(fieldClass, errors[key] && 'border-red-400')}
               aria-invalid={Boolean(errors[key])}
               aria-describedby={errors[key] ? `${key}-err` : undefined}
             />
             {errors[key] ? (
-              <span id={`${key}-err`} className="text-danger mt-1 block text-sm">
+              <span id={`${key}-err`} className="mt-1 block text-sm text-red-300">
                 {errors[key]?.message}
               </span>
             ) : null}
@@ -158,14 +158,16 @@ export function ContactForm({ designCode }: { designCode?: string }) {
         ))}
 
         <label className="block">
-          <span className="text-micro text-gray-500">Package interest</span>
+          <span className="text-[11px] tracking-[0.14em] text-white/45 uppercase">Package interest</span>
           <select
             {...register('packageInterest')}
-            className="mt-2 h-12 w-full rounded-[var(--radius-md)] border border-border bg-bg px-4 text-gray-900 outline-none focus:border-navy"
+            className={cn(fieldClass, 'appearance-none')}
           >
-            <option value="not-sure">Not sure yet</option>
+            <option value="not-sure" className="bg-[#05040e] text-white">
+              Not sure yet
+            </option>
             {packages.map((p) => (
-              <option key={p.id} value={p.id}>
+              <option key={p.id} value={p.id} className="bg-[#05040e] text-white">
                 {p.name}
               </option>
             ))}
@@ -173,45 +175,45 @@ export function ContactForm({ designCode }: { designCode?: string }) {
         </label>
 
         <label className="block">
-          <span className="text-micro text-gray-500">Message *</span>
+          <span className="text-[11px] tracking-[0.14em] text-white/45 uppercase">Message *</span>
           <textarea
             rows={5}
             {...register('message')}
             className={cn(
-              'mt-2 w-full rounded-[var(--radius-md)] border bg-bg px-4 py-3 text-gray-900 outline-none focus:border-navy',
-              errors.message ? 'border-danger' : 'border-border',
+              'mt-2 w-full resize-y border-0 border-b border-white/20 bg-transparent px-0 py-3 text-white outline-none transition-[border-color] focus:border-[#b6abff]',
+              errors.message && 'border-red-400',
             )}
             aria-invalid={Boolean(errors.message)}
             aria-describedby={errors.message ? 'message-err' : undefined}
           />
           {errors.message ? (
-            <span id="message-err" className="text-danger mt-1 block text-sm">
+            <span id="message-err" className="mt-1 block text-sm text-red-300">
               {errors.message.message}
             </span>
           ) : null}
         </label>
 
-        <Button type="submit" loading={isSubmitting} fullWidth>
-          Send message
-        </Button>
+        <div className="pt-2">
+          <Button type="submit" loading={isSubmitting} className="pill pill-volt min-h-12 border-0">
+            Send message
+          </Button>
+        </div>
 
         {status === 'ok' ? (
-          <p role="status" className="text-success text-sm font-medium">
+          <p role="status" className="text-sm font-medium text-[#b6abff]">
             Thanks! I&apos;ll get back to you within one working day.
           </p>
         ) : null}
         {status === 'error' ? (
           <div role="status" className="space-y-3">
-            <p className="text-danger text-sm">
-              Something went wrong. Please WhatsApp me instead.
-            </p>
+            <p className="text-sm text-red-300">Something went wrong. Please WhatsApp me instead.</p>
             <Button href={waFallback} variant="whatsapp" icon={<WhatsAppIcon />}>
               WhatsApp me
             </Button>
           </div>
         ) : null}
       </form>
-    </Card>
+    </div>
   );
 }
 

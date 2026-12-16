@@ -1483,25 +1483,46 @@ html.has-cursor textarea {
   display: flex;
   align-items: baseline;
   gap: 12px;
-  padding: 9px 12px;
-  border-radius: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0;
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.45);
   transition:
     color 0.25s,
-    background-color 0.25s,
-    padding 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    padding-left 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.work-rail {
+  display: grid;
+  gap: 4.5rem;
+}
+
+@media (min-width: 768px) {
+  .work-rail {
+    gap: 6rem;
+  }
+
+  .work-item.is-offset {
+    width: 86%;
+    margin-left: auto;
+  }
+
+  .work-item:not(.is-offset) {
+    width: 92%;
+  }
 }
 
 .svc-index:hover {
   color: #fff;
+  padding-left: 8px;
 }
 
 .svc-index.is-on {
-  padding-left: 20px;
+  padding-left: 10px;
   color: #fff;
-  background: rgba(98, 78, 255, 0.2);
-  box-shadow: inset 2px 0 0 #b6abff;
+  border-bottom-color: rgba(182, 171, 255, 0.45);
+  box-shadow: inset 2px 0 0 #6f80ff;
 }
 
 .tab {

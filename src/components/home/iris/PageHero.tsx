@@ -5,7 +5,7 @@ import type { ReactNode } from 'react';
 import { wa } from '@/lib/home-sky';
 import { Rise, SplitTitle } from './fx';
 
-/** Opening of an inner page — same room as the home hero: big title, one line, glass CTAs. */
+/** Opening of an inner page — same room as the home hero: big title, one line, neon CTAs. */
 export function PageHero({
   kicker,
   title,
