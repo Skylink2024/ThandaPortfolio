@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { StudioPricing } from '@/components/home/StudioPricing';
+import { Packages } from '@/components/home/sky/packages';
 
 export const metadata: Metadata = {
   title: 'Packages',
@@ -10,8 +10,6 @@ export const metadata: Metadata = {
 
 export default function PackagesPage() {
   return (
-    <div className="pt-8">
-      <StudioPricing />
-    </div>
+    <Packages className="py-10 md:py-14" />
   );
 }

@@ -20,7 +20,7 @@ export default async function ContactPage({
 
   return (
     <>
-      <ContactBand className="pt-36 pb-10 md:pt-44 md:pb-12" />
+      <ContactBand className="py-10 md:py-14" />
       <section aria-labelledby="message-title" className="px-5 pb-28 md:px-8 md:pb-36">
         <div className="mx-auto max-w-[760px]">
           <h2 id="message-title" className="text-[28px] font-semibold tracking-[-0.04em]">

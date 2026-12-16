@@ -10,6 +10,6 @@ export const metadata: Metadata = {
 
 export default function ServicesPage() {
   return (
-    <SkyServices className="pt-36 md:pt-44" />
+    <SkyServices className="py-10 md:py-14" />
   );
 }

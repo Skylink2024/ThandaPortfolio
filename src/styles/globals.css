@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import './tokens.css';
 @import './home-sky.css';
+@import './iris.css';
 
 @theme inline {
   --color-navy: var(--navy);

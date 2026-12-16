@@ -2,7 +2,7 @@
 
 import { usePathname } from 'next/navigation';
 import { site } from '@data/site';
-import { SkyFrame } from '@/components/home/sky/frame';
+import { IrisFrame } from '@/components/home/iris/Frame';
 import { Footer } from '@/components/layout/Footer';
 import { FloatingWhatsApp } from '@/components/layout/FloatingWhatsApp';
 import { MobileStickyCta } from '@/components/layout/MobileStickyCta';
@@ -20,11 +20,11 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <SkyFrame>
+        <IrisFrame>
           <main id="main" className="relative z-[1] flex min-w-0 flex-1 flex-col">
             <PageTransition shift={false}>{children}</PageTransition>
           </main>
-        </SkyFrame>
+        </IrisFrame>
       </>
     );
   }
