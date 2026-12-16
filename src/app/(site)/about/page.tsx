@@ -27,6 +27,7 @@ export default async function AboutPage() {
   return (
     <article className="text-white">
       <PageHero
+        tone="about"
         kicker="About"
         title={`Meet ${name}.`}
         accent={name.split(' ')[0]}

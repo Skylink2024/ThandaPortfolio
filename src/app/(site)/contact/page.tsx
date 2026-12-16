@@ -22,6 +22,7 @@ export default async function ContactPage({
   return (
     <article className="text-white">
       <PageHero
+        tone="default"
         kicker="Contact"
         title="Let’s put your business online."
         accent="online"

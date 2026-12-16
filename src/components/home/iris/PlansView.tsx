@@ -62,6 +62,7 @@ export function PlansView() {
   return (
     <div className="plans-page">
       <PageHero
+        tone="plans"
         kicker="Plans"
         title="Honest prices. Once-off."
         accent="Once-off"
@@ -71,7 +72,7 @@ export function PlansView() {
         No deposit. You pay after you approve the design. Pick a plan to see everything it includes.
       </PageHero>
 
-      <section className="px-5 pb-8 md:px-10" aria-label="Choose a plan">
+      <section className="plans-read px-5 pb-8 md:px-10" aria-label="Choose a plan">
         <div className="mx-auto grid max-w-[1200px] items-end gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
           <div>
             <p className="sec-kicker">From</p>
@@ -102,7 +103,7 @@ export function PlansView() {
         </div>
       </section>
 
-      <section id="plan-detail" className="scroll-mt-24 px-5 pt-20 md:px-10 md:pt-28" aria-labelledby="plan-detail-title">
+      <section id="plan-detail" className="plans-read scroll-mt-24 px-5 pt-20 md:px-10 md:pt-28" aria-labelledby="plan-detail-title">
         <div className="mx-auto max-w-[1200px] border-t border-white/15 pt-14">
           <AnimatePresence mode="wait">
             <motion.div
@@ -181,7 +182,7 @@ export function PlansView() {
         </div>
       </section>
 
-      <section className="px-5 pt-28 md:px-10" aria-labelledby="compare-title">
+      <section className="plans-read px-5 pt-28 md:px-10" aria-labelledby="compare-title">
         <div className="mx-auto max-w-[1240px]">
           <p className="sec-kicker">Side by side</p>
           <h2
@@ -251,7 +252,7 @@ export function PlansView() {
         </div>
       </section>
 
-      <section className="px-5 pt-28 pb-16 md:px-10" aria-labelledby="extras-title">
+      <section className="plans-read px-5 pt-28 pb-16 md:px-10" aria-labelledby="extras-title">
         <div className="mx-auto max-w-[1240px]">
           <p className="sec-kicker">Add when you need them</p>
           <h2

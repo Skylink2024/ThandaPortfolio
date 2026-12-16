@@ -6,8 +6,20 @@ import { SERVICES, wa } from '@/lib/home-sky';
 import { gsap, MOTION_OK, ScrollTrigger, useGSAP } from '@/lib/gsap';
 import { cn } from '@/lib/cn';
 import { Magnetic, Marquee } from './fx';
-import { SERVICE_IMAGES, STEPS } from './icons';
+import { STEPS } from './icons';
 import { PageHero } from './PageHero';
+
+/** Abstract neon panels — no stock / AI photos. */
+function ServiceNeon({ id, n }: { id: string; n: string }) {
+  return (
+    <div className={cn('svc-neon', `svc-neon--${id}`)} aria-hidden="true">
+      <span className="svc-neon__wash" />
+      <span className="svc-neon__line" />
+      <span className="svc-neon__glow" />
+      <span className="svc-neon__mark">{n}</span>
+    </div>
+  );
+}
 
 export function ServicesView() {
   const root = useRef<HTMLDivElement>(null);
@@ -29,14 +41,14 @@ export function ServicesView() {
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
         gsap.utils.toArray<HTMLElement>('.svc').forEach((block) => {
-          const img = block.querySelector('.svc-img img');
-          if (img) {
+          const neon = block.querySelector('.svc-neon__glow');
+          if (neon) {
             gsap.fromTo(
-              img,
-              { yPercent: -6, scale: 1.06 },
+              neon,
+              { opacity: 0.35, scale: 0.92 },
               {
-                yPercent: 6,
-                scale: 1,
+                opacity: 1,
+                scale: 1.05,
                 ease: 'none',
                 scrollTrigger: { trigger: block, start: 'top bottom', end: 'bottom top', scrub: true },
               },
@@ -60,6 +72,7 @@ export function ServicesView() {
   return (
     <div ref={root}>
       <PageHero
+        tone="services"
         kicker="Services"
         title="Everything your business needs online."
         accent="online"
@@ -93,7 +106,7 @@ export function ServicesView() {
 
         <div className="grid gap-24 md:gap-32">
           {SERVICES.map((service, i) => {
-            const visual = SERVICE_IMAGES[service.id] ?? SERVICE_IMAGES.websites!;
+            const n = `0${i + 1}`;
             const layout = i % 3;
 
             return (
@@ -101,29 +114,23 @@ export function ServicesView() {
                 {layout === 0 ? (
                   <>
                     <div className="svc-img relative aspect-[16/9] overflow-hidden md:aspect-[21/9]">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={visual.img}
-                        alt={visual.alt}
-                        className="absolute inset-0 size-full scale-105 object-cover"
-                      />
-                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05040e] via-[#05040e]/35 to-transparent" />
+                      <ServiceNeon id={service.id} n={n} />
                       <div className="absolute inset-x-0 bottom-0 p-6 md:p-10">
-                        <p className="svc-in font-mono text-[12px] tracking-[0.18em] text-[#b6abff]">0{i + 1}</p>
+                        <p className="svc-in font-mono text-[12px] tracking-[0.18em] text-[#cdd8ff]">0{i + 1}</p>
                         <h2 className="svc-in mt-3 max-w-[18ch] text-[clamp(2rem,4vw,3.4rem)] leading-[1.02] font-semibold tracking-[-0.04em] text-white">
                           {service.title}
                         </h2>
                       </div>
                     </div>
                     <div className="mt-8 grid gap-8 md:grid-cols-[1.1fr_0.9fr] md:items-end">
-                      <p className="svc-in max-w-[46ch] text-[16px] leading-relaxed text-white/65">{service.text}</p>
+                      <p className="svc-in max-w-[46ch] text-[17px] leading-relaxed text-white/70">{service.text}</p>
                       <div>
-                        <p className="svc-in text-[11px] font-medium tracking-[0.18em] text-[#b6abff]/75 uppercase">
+                        <p className="svc-in text-[11px] font-medium tracking-[0.18em] text-[#b6abff]/80 uppercase">
                           What you get
                         </p>
                         <ul className="svc-in mt-3 flex flex-wrap gap-x-5 gap-y-2">
                           {service.includes.map((item) => (
-                            <li key={item} className="text-[14px] text-white/70">
+                            <li key={item} className="text-[15px] text-white/75">
                               {item}
                             </li>
                           ))}
@@ -148,17 +155,17 @@ export function ServicesView() {
                 ) : layout === 1 ? (
                   <div className="grid items-center gap-10 md:grid-cols-12 md:gap-12">
                     <div className="md:col-span-5">
-                      <p className="svc-in font-mono text-[12px] tracking-[0.18em] text-[#b6abff]">0{i + 1}</p>
+                      <p className="svc-in font-mono text-[12px] tracking-[0.18em] text-[#cdd8ff]">0{i + 1}</p>
                       <h2 className="svc-in mt-5 text-[clamp(2rem,3.6vw,3.1rem)] leading-[1.02] font-semibold tracking-[-0.04em] text-white">
                         {service.title}
                       </h2>
-                      <p className="svc-in mt-4 max-w-[42ch] text-[16px] leading-relaxed text-white/65">{service.text}</p>
-                      <p className="svc-in mt-8 text-[11px] font-medium tracking-[0.18em] text-[#b6abff]/75 uppercase">
+                      <p className="svc-in mt-4 max-w-[42ch] text-[17px] leading-relaxed text-white/70">{service.text}</p>
+                      <p className="svc-in mt-8 text-[11px] font-medium tracking-[0.18em] text-[#b6abff]/80 uppercase">
                         What you get
                       </p>
-                      <ul className="svc-in mt-3 space-y-2 border-l border-[#6f80ff]/40 pl-4">
+                      <ul className="svc-in mt-3 space-y-2 border-l border-[#6f80ff]/45 pl-4">
                         {service.includes.map((item) => (
-                          <li key={item} className="text-[14px] text-white/70">
+                          <li key={item} className="text-[15px] text-white/75">
                             {item}
                           </li>
                         ))}
@@ -179,37 +186,25 @@ export function ServicesView() {
                       </div>
                     </div>
                     <div className="svc-img relative aspect-[4/5] overflow-hidden md:col-span-7 md:aspect-[5/4]">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={visual.img}
-                        alt={visual.alt}
-                        className="absolute inset-0 size-full scale-105 object-cover"
-                      />
-                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#05040e]/45 via-transparent to-transparent" />
+                      <ServiceNeon id={service.id} n={n} />
                     </div>
                   </div>
                 ) : (
                   <div className="grid items-center gap-10 md:grid-cols-12 md:gap-12">
                     <div className="svc-img relative aspect-[5/4] overflow-hidden md:col-span-7 md:aspect-[16/11]">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={visual.img}
-                        alt={visual.alt}
-                        className="absolute inset-0 size-full scale-105 object-cover"
-                      />
-                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-tl from-[#05040e]/5 via-transparent to-transparent" />
+                      <ServiceNeon id={service.id} n={n} />
                     </div>
                     <div className="md:col-span-5">
-                      <p className="svc-in font-mono text-[12px] tracking-[0.18em] text-[#b6abff]">0{i + 1}</p>
+                      <p className="svc-in font-mono text-[12px] tracking-[0.18em] text-[#cdd8ff]">0{i + 1}</p>
                       <h2 className="svc-in mt-5 text-[clamp(2rem,3.6vw,3.1rem)] leading-[1.02] font-semibold tracking-[-0.04em] text-white">
                         {service.title}
                       </h2>
-                      <p className="svc-in mt-4 max-w-[42ch] text-[16px] leading-relaxed text-white/65">{service.text}</p>
+                      <p className="svc-in mt-4 max-w-[42ch] text-[17px] leading-relaxed text-white/70">{service.text}</p>
                       <div className="svc-in mt-8 flex flex-wrap gap-3">
                         {service.includes.map((item) => (
                           <span
                             key={item}
-                            className="border border-[#6f80ff]/35 bg-[#6f80ff]/10 px-3 py-1.5 text-[13px] text-white/80"
+                            className="border border-[#6f80ff]/35 px-3 py-1.5 text-[14px] text-white/80"
                           >
                             {item}
                           </span>
@@ -259,7 +254,7 @@ export function ServicesView() {
                 <h3 className="mt-8 text-[20px] font-semibold tracking-[-0.03em] text-white md:text-[22px]">
                   {step.title}
                 </h3>
-                <p className="mt-3 text-[14px] leading-relaxed text-white/55">{step.text}</p>
+                <p className="mt-3 text-[15px] leading-relaxed text-white/60">{step.text}</p>
               </li>
             ))}
           </ol>

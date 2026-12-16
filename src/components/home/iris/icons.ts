@@ -21,34 +21,6 @@ export const SERVICE_ICONS: Record<ServiceIcon, typeof Camera> = {
   seo: Search,
 };
 
-/** One image per service id — matched to what the service is. */
-export const SERVICE_IMAGES: Record<string, { img: string; alt: string }> = {
-  websites: {
-    img: '/services/websites.jpg',
-    alt: 'Laptop showing a local business website with menu and contact',
-  },
-  shops: {
-    img: '/services/shops.jpg',
-    alt: 'Customer paying at a modern shop checkout',
-  },
-  google: {
-    img: '/services/google.jpg',
-    alt: 'Neon Google sign — get found on Google',
-  },
-  care: {
-    img: '/services/hosting.jpg',
-    alt: 'Server racks — hosting, backups and care',
-  },
-  whatsapp: {
-    img: '/services/whatsapp.jpg',
-    alt: 'Phone open on WhatsApp chat for customer contact',
-  },
-  maps: {
-    img: '/services/maps.jpg',
-    alt: 'Phone showing map directions to a local business',
-  },
-};
-
 export const STEPS = [
   {
     n: '01',
