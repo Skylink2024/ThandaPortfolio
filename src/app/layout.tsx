@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Analytics } from '@vercel/analytics/next';
-import { Instrument_Sans, Instrument_Serif, JetBrains_Mono } from 'next/font/google';
+import { Instrument_Sans, Instrument_Serif, JetBrains_Mono, Michroma, Syncopate } from 'next/font/google';
 import { ThemeProvider } from '@/components/providers/ThemeProvider';
 import { site } from '@data/site';
 import '@/styles/globals.css';
@@ -30,12 +30,28 @@ const jetbrains = JetBrains_Mono({
   preload: false,
 });
 
+const syncopate = Syncopate({
+  subsets: ['latin'],
+  weight: '700',
+  variable: '--font-syncopate',
+  display: 'swap',
+  preload: false,
+});
+
+const michroma = Michroma({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-michroma',
+  display: 'swap',
+  preload: false,
+});
+
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
   viewportFit: 'cover',
-  themeColor: '#8a8a8a',
+  themeColor: '#030306',
 };
 
 export const metadata: Metadata = {
@@ -63,7 +79,7 @@ export default function RootLayout({
     <html
       lang="en-ZA"
       suppressHydrationWarning
-      className={`${sans.variable} ${serif.variable} ${jetbrains.variable} h-full antialiased`}
+      className={`${sans.variable} ${serif.variable} ${jetbrains.variable} ${syncopate.variable} ${michroma.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-bg font-sans text-gray-700">
         <ThemeProvider>

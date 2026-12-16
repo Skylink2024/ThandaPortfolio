@@ -49,6 +49,13 @@
   --font-sans: var(--font-sans-family), system-ui, sans-serif;
   --font-serif: var(--font-serif-family), Georgia, serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-display: var(--font-syncopate), var(--font-sans-family), system-ui, sans-serif;
+  --font-wide: var(--font-michroma), var(--font-sans-family), system-ui, sans-serif;
+  --color-void: #030306;
+  --color-volt: #3b4bff;
+  --color-volt-2: #5a6dff;
+  --color-ice: #cdd8ff;
+  --color-snow: #f4f6ff;
 
   --radius-sm: 10px;
   --radius-md: 14px;

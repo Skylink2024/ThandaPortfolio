@@ -1,3 +1,12 @@
+'use client';
+
+import dynamic from 'next/dynamic';
+
+const ShaderAnimation = dynamic(
+  () => import('@/components/ui/shader-animation').then((mod) => mod.ShaderAnimation),
+  { ssr: false },
+);
+
 const DUST = [
   { x: '18%', y: '46%', d: '7s', delay: '2.2s' },
   { x: '26%', y: '54%', d: '9s', delay: '3.1s' },
@@ -13,26 +22,29 @@ const DUST = [
   { x: '62%', y: '66%', d: '9s', delay: '5.4s' },
 ] as const;
 
-/** The ion arc for the opening: it sweeps in from the bottom, flashes, then breathes. */
+/** The ion arc for the opening: fluid light inside, then the sweep, flash and dust. */
 export function Ion() {
   return (
     <div className="ion" aria-hidden="true">
       <div className="ion-grid" />
       <div className="ion-haze" />
+      <div className="ion-shader">
+        <ShaderAnimation className="h-full w-full" tint="#6f80ff" tintMix={0.9} intensity={0.7} speed={0.6} />
+      </div>
       <div className="ion-sky">
-      <div className="ion-arc ion-bloom">
-        <i />
-      </div>
-      <div className="ion-arc ion-glow">
-        <i />
-      </div>
-      <div className="ion-arc ion-core">
-        <i />
-      </div>
-      <div className="ion-arc ion-spark">
-        <i />
-      </div>
-      <div className="ion-flash" />
+        <div className="ion-arc ion-bloom">
+          <i />
+        </div>
+        <div className="ion-arc ion-glow">
+          <i />
+        </div>
+        <div className="ion-arc ion-core">
+          <i />
+        </div>
+        <div className="ion-arc ion-spark">
+          <i />
+        </div>
+        <div className="ion-flash" />
       </div>
       {DUST.map((dot) => (
         <span

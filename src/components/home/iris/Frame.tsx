@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { Backdrop } from './Backdrop';
 import { Chrome } from './Chrome';
 import { Cursor } from './Cursor';
+import { FloatWa } from './FloatWa';
 import { Footer } from './Footer';
 import { Motion } from './Motion';
 import { Progress } from './Progress';
@@ -21,6 +22,7 @@ export function IrisFrame({ children }: { children: ReactNode }) {
       <Chrome />
       <div className="relative z-[1]">{children}</div>
       <Footer />
+      <FloatWa />
       <Cursor />
     </div>
   );

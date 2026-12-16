@@ -3,11 +3,12 @@
 import Link from 'next/link';
 import { useRef, useState } from 'react';
 import { Glass } from '@/components/home/sky/glass';
+import { SpotlightCard } from '@/components/ui/spotlight-card';
 import { StudioPricing } from '@/components/home/StudioPricing';
 import { SERVICES, wa } from '@/lib/home-sky';
 import { gsap, MOTION_OK, useGSAP } from '@/lib/gsap';
 import { Counter, Magnetic, Marquee, Rise, ScrubWords, SplitTitle } from './fx';
-import { EXAMPLES, SERVICE_ICONS, STEPS } from './icons';
+import { EXAMPLES, SERVICE_ICONS } from './icons';
 
 function Kicker({ n, children }: { n: string; children: string }) {
   return (
@@ -117,7 +118,7 @@ export function ServiceRail() {
         {SERVICES.map((service, i) => {
           const Icon = SERVICE_ICONS[service.icon];
           return (
-            <Glass key={service.id} tilt={6} className="rail-card rounded-[28px]">
+            <SpotlightCard key={service.id} className="rail-card rounded-[28px]">
               <span className="rail-num" aria-hidden="true">
                 0{i + 1}
               </span>
@@ -154,7 +155,7 @@ export function ServiceRail() {
                   </Link>
                 </div>
               </div>
-            </Glass>
+            </SpotlightCard>
           );
         })}
       </div>
@@ -304,61 +305,6 @@ export function Examples() {
           // eslint-disable-next-line @next/next/no-img-element
           <img key={example.name} src={example.img} alt="" className={i === active ? 'is-on' : ''} />
         ))}
-      </div>
-    </section>
-  );
-}
-
-export function Process() {
-  const root = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add(MOTION_OK, () => {
-        const cards = gsap.utils.toArray<HTMLElement>('.stack-card');
-        cards.forEach((card, i) => {
-          const next = cards[i + 1];
-          if (!next) return;
-          const scroll = { trigger: next, start: 'top 85%', end: 'top 20%', scrub: true };
-          gsap.to(card, { scale: 0.9 + i * 0.015, ease: 'none', scrollTrigger: scroll });
-          gsap.to(card.querySelector('.stack-dim'), { opacity: 0.6, ease: 'none', scrollTrigger: scroll });
-        });
-      });
-      return () => mm.revert();
-    },
-    { scope: root },
-  );
-
-  return (
-    <section ref={root} id="process" className="px-5 py-28 md:px-10 md:py-40">
-      <div className="mx-auto grid max-w-[1240px] gap-12 lg:grid-cols-[0.9fr_1.1fr]">
-        <div className="lg:sticky lg:top-32 lg:self-start">
-          <Kicker n="04">How it works</Kicker>
-          <SplitTitle
-            text="See it first. Pay when you love it."
-            accent="love"
-            className="mt-6 text-[clamp(2.4rem,5vw,4.6rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-white"
-          />
-          <p className="mt-6 max-w-[38ch] text-[15px] leading-relaxed text-white/60">
-            Four steps, no deposit, and nothing to pay until the design is right.
-          </p>
-        </div>
-        <ol className="grid gap-6">
-          {STEPS.map((step, i) => (
-            <li key={step.n} className="stack-card" style={{ top: `${120 + i * 28}px` }}>
-              <Glass className="stack-glass flex min-h-[300px] flex-col rounded-[28px] p-8 md:min-h-[340px] md:p-10">
-                <div className="flex items-start justify-between">
-                  <span className="stack-n">{step.n}</span>
-                  <span className="font-mono text-[12px] text-white/45">Step {i + 1} of 4</span>
-                </div>
-                <h3 className="mt-auto text-[clamp(2rem,4vw,3.4rem)] font-semibold tracking-[-0.04em] text-white">{step.title}</h3>
-                <p className="mt-2 max-w-[40ch] text-[15px] leading-relaxed text-white/65">{step.text}</p>
-                <span className="stack-dim" aria-hidden="true" />
-              </Glass>
-            </li>
-          ))}
-        </ol>
       </div>
     </section>
   );

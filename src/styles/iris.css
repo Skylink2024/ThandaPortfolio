@@ -3,10 +3,23 @@
 .iris-world {
   --navy-900: #eef0ff;
   --color-ink: #eef0ff;
+  --color-void: #030306;
+  --color-night: #07080e;
+  --color-panel: #0b0d16;
+  --color-volt: #3b4bff;
+  --color-volt-2: #5a6dff;
+  --color-ice: #cdd8ff;
+  --color-snow: #f4f6ff;
+  --color-haze: #9aa3bd;
+  --color-dim: #626a84;
   position: relative;
   min-height: 100svh;
   color: #eef0ff;
-  background: #04040c;
+  background: #030306;
+}
+
+.hero-frame {
+  box-shadow: 0 40px 120px -40px rgba(59, 75, 255, 0.35);
 }
 
 .iris-page {
@@ -414,6 +427,16 @@ html.has-cursor textarea {
   inset: 0;
   background: radial-gradient(55% 40% at 50% calc(var(--ion-bottom) - 6%), rgba(88, 56, 255, 0.42), transparent 72%);
   animation: ion-fade 2.2s ease-out 0.9s both;
+}
+
+.ion-shader {
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(80% 62% at 50% 70%, #000 5%, transparent 82%);
+  mask-image: radial-gradient(80% 62% at 50% 70%, #000 5%, transparent 82%);
+  animation: ion-fade 2.4s ease-out 0.4s both;
 }
 
 .ion-arc {
@@ -1299,5 +1322,156 @@ html.has-cursor textarea {
 
   .zoom-frame {
     clip-path: none;
+  }
+}
+
+
+/* Pack cinematic pieces: glass, pills, spotlight, arc */
+
+.glass-dark {
+  position: relative;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02) 45%, rgba(255, 255, 255, 0.05)),
+    rgba(10, 12, 22, 0.42);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+    0 30px 60px -30px rgba(0, 0, 0, 0.9);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0 1.5rem;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s,
+    background-color 0.3s;
+}
+
+.pill:hover {
+  transform: translateY(-2px);
+}
+
+.pill:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.pill-light {
+  background: linear-gradient(180deg, #fff, #e9ecf7);
+  color: #05060c;
+  box-shadow:
+    inset 0 -2px 4px rgba(0, 0, 0, 0.08),
+    0 10px 30px -10px rgba(205, 216, 255, 0.55);
+}
+
+.pill-light:hover {
+  box-shadow:
+    inset 0 -2px 4px rgba(0, 0, 0, 0.08),
+    0 14px 40px -8px rgba(205, 216, 255, 0.8);
+}
+
+.pill-volt {
+  color: #fff;
+  background:
+    radial-gradient(120% 140% at 50% 0%, rgba(120, 135, 255, 0.55), rgba(40, 40, 200, 0.35) 55%, rgba(10, 10, 60, 0.6)),
+    #0b0b2a;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 0 0 1px rgba(110, 125, 255, 0.55),
+    0 10px 34px -10px rgba(59, 75, 255, 0.9);
+}
+
+.pill-volt:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 0 0 1px rgba(150, 160, 255, 0.8),
+    0 16px 44px -8px rgba(59, 75, 255, 1);
+}
+
+.grid-faint {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+.font-display {
+  font-family: var(--font-syncopate), var(--font-sans-family), system-ui, sans-serif;
+}
+
+.font-wide {
+  font-family: var(--font-michroma), var(--font-sans-family), system-ui, sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.spot {
+  --x: 50%;
+  --y: 0%;
+  --o: 0;
+}
+
+.spot::before,
+.spot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--o);
+  transition: opacity 0.5s;
+  z-index: 1;
+}
+
+.spot::before {
+  background: radial-gradient(420px circle at var(--x) var(--y), rgba(90, 109, 255, 0.16), transparent 45%);
+}
+
+.spot::after {
+  padding: 1px;
+  background: radial-gradient(260px circle at var(--x) var(--y), rgba(170, 182, 255, 0.9), transparent 55%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.spot > * {
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes arc-breathe {
+  0%,
+  100% {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.88;
+    transform: translate3d(-50%, 0, 0) scale(1.015);
+  }
+}
+
+.arc-breathe {
+  animation: arc-breathe 9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arc-breathe,
+  .ion-shader {
+    animation: none !important;
   }
 }
