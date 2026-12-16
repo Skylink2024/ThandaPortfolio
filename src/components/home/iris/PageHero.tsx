@@ -7,7 +7,13 @@ import { cn } from '@/lib/cn';
 import { Rise, SplitTitle } from './fx';
 import { NeonHero } from './NeonHero';
 
-/** Opening of an inner page — neon field runs under the header so it reads as one piece. */
+const HERO_IMAGE: Partial<Record<'services' | 'plans' | 'about' | 'default', string>> = {
+  services: '/heroes/tech-desk.jpg',
+  plans: '/heroes/tech-code.jpg',
+  about: '/heroes/tech-laptop.jpg',
+};
+
+/** Opening of an inner page — neon + optional tech photo, continuous with the header. */
 export function PageHero({
   kicker,
   title,
@@ -28,20 +34,21 @@ export function PageHero({
   primaryLabel?: string;
   showCtas?: boolean;
   tone?: 'services' | 'plans' | 'about' | 'default';
-  /** Extra content inside the same neon field (e.g. plan picker). */
   after?: ReactNode;
   compact?: boolean;
 }) {
+  const image = HERO_IMAGE[tone];
+
   return (
     <header
       className={cn(
         'page-hero relative overflow-hidden px-5 md:px-10',
-        compact ? 'pb-10 md:pb-14' : 'pb-20 md:pb-28',
-        after ? 'min-h-[min(92svh,920px)]' : 'min-h-[min(78svh,780px)]',
+        compact ? 'pb-10 md:pb-14' : 'pb-16 md:pb-24',
+        after ? 'min-h-0' : 'min-h-[min(70svh,680px)]',
       )}
     >
-      <NeonHero tone={tone} />
-      <div className="relative z-[1] mx-auto flex max-w-[1240px] flex-col justify-center pt-[7.5rem] md:pt-40">
+      <NeonHero tone={tone} image={image} />
+      <div className="relative z-[1] mx-auto flex max-w-[1240px] flex-col justify-center pt-[7.5rem] md:pt-36">
         <p className="kicker">{kicker}</p>
         <SplitTitle
           as="h1"
@@ -49,15 +56,15 @@ export function PageHero({
           delay={0.12}
           text={title}
           accent={accent}
-          className="mt-6 max-w-[14ch] text-[clamp(3rem,8.4vw,7.2rem)] leading-[0.92] font-semibold tracking-[-0.05em] text-white [text-shadow:0_2px_40px_rgba(5,4,14,0.65)]"
+          className="mt-5 max-w-[14ch] text-[clamp(2.6rem,7vw,5.8rem)] leading-[0.94] font-semibold tracking-[-0.05em] text-white [text-shadow:0_2px_40px_rgba(5,4,14,0.75)]"
         />
         {children ? (
-          <Rise delay={0.4} className="mt-7 max-w-[48ch] text-[17px] leading-relaxed text-white/75 md:text-[18px]">
+          <Rise delay={0.35} className="mt-6 max-w-[46ch] text-[16px] leading-relaxed text-white/78 md:text-[17px]">
             {children}
           </Rise>
         ) : null}
         {showCtas ? (
-          <Rise delay={0.55} className="mt-10 flex flex-wrap items-center gap-3">
+          <Rise delay={0.5} className="mt-8 flex flex-wrap items-center gap-3">
             {primaryHref.startsWith('http') || primaryHref.startsWith('mailto:') ? (
               <a href={primaryHref} target="_blank" rel="noopener noreferrer" className="pill pill-neon">
                 {primaryLabel}
@@ -76,8 +83,8 @@ export function PageHero({
             )}
           </Rise>
         ) : null}
-        {after ? <div className="mt-16 md:mt-20">{after}</div> : null}
       </div>
+      {after ? <div className="relative z-[1] mx-auto mt-12 max-w-[1240px] md:mt-16">{after}</div> : null}
     </header>
   );
 }

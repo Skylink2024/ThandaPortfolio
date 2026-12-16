@@ -90,6 +90,7 @@ html.has-cursor textarea {
   height: min(80vw, 820px);
   transform: translateX(-50%);
   background: radial-gradient(closest-side, rgba(111, 128, 255, 0.52), rgba(90, 109, 255, 0.18) 55%, transparent 74%);
+  animation: bd-breathe 14s ease-in-out infinite;
 }
 
 .bd-neon-glow-b {
@@ -99,12 +100,96 @@ html.has-cursor textarea {
   height: min(55vw, 620px);
   transform: translateX(-50%);
   background: radial-gradient(closest-side, rgba(120, 90, 255, 0.34), transparent 74%);
+  animation: bd-breathe 18s ease-in-out infinite reverse;
+}
+
+@keyframes bd-breathe {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bd-neon-glow-a,
+  .bd-neon-glow-b {
+    animation: none;
+  }
 }
 
 .bd-vignette {
   inset: 0;
   background: radial-gradient(80% 60% at 50% 35%, transparent 40%, rgba(5, 4, 14, 0.35) 100%);
   will-change: auto;
+}
+
+/* Living colour — soft drifting lights so the void never feels dead */
+.bd-life {
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.55;
+  mix-blend-mode: screen;
+  animation: bd-drift 18s ease-in-out infinite;
+}
+
+.bd-life-a {
+  top: 12%;
+  left: -8%;
+  width: min(55vw, 520px);
+  height: min(55vw, 520px);
+  background: radial-gradient(closest-side, rgba(111, 128, 255, 0.45), transparent 72%);
+}
+
+.bd-life-b {
+  top: 48%;
+  right: -12%;
+  width: min(60vw, 580px);
+  height: min(50vw, 480px);
+  background: radial-gradient(closest-side, rgba(232, 201, 138, 0.22), transparent 72%);
+  animation-delay: -6s;
+  animation-duration: 22s;
+}
+
+.bd-life-c {
+  bottom: 8%;
+  left: 30%;
+  width: min(50vw, 460px);
+  height: min(40vw, 360px);
+  background: radial-gradient(closest-side, rgba(90, 180, 255, 0.2), transparent 72%);
+  animation-delay: -11s;
+  animation-duration: 26s;
+}
+
+.bd-grain {
+  inset: 0;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+
+@keyframes bd-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(4%, -3%, 0) scale(1.08);
+    opacity: 0.7;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bd-life {
+    animation: none;
+  }
 }
 
 .bd-glow {
@@ -1503,6 +1588,33 @@ html.has-cursor textarea {
   background: #05040e;
 }
 
+.neon-hero__photo {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  opacity: 0.42;
+  filter: saturate(0.85) contrast(1.05);
+}
+
+.neon-hero--photo .neon-hero__wash {
+  background:
+    linear-gradient(105deg, rgba(5, 4, 14, 0.94) 0%, rgba(5, 4, 14, 0.78) 38%, rgba(5, 4, 14, 0.5) 68%, rgba(5, 4, 14, 0.72) 100%),
+    linear-gradient(180deg, transparent 55%, rgba(5, 4, 14, 0.85) 100%),
+    radial-gradient(55% 50% at 80% 20%, rgba(111, 128, 255, 0.4), transparent 68%),
+    radial-gradient(40% 40% at 20% 80%, rgba(232, 201, 138, 0.12), transparent 70%);
+}
+
+.neon-hero--photo .neon-hero__ribbon-a,
+.neon-hero--photo .neon-hero__ribbon-b {
+  opacity: 0.55;
+}
+
+.neon-hero--photo .neon-hero__beam-a {
+  opacity: 0.65;
+}
+
 .neon-hero__wash {
   inset: -10% -5% 15%;
   background:
@@ -1589,13 +1701,18 @@ html.has-cursor textarea {
   inset: -5% -5% -5%;
 }
 
-/* Plans — cooler columns of light */
-.neon-hero--plans .neon-hero__wash {
+/* Plans — cooler columns when no photo */
+.neon-hero--plans:not(.neon-hero--photo) .neon-hero__wash {
   background:
     radial-gradient(40% 70% at 22% 40%, rgba(111, 128, 255, 0.42), transparent 70%),
     radial-gradient(35% 65% at 55% 35%, rgba(90, 109, 255, 0.35), transparent 68%),
     radial-gradient(30% 55% at 82% 50%, rgba(232, 201, 138, 0.18), transparent 70%),
     linear-gradient(180deg, #0a0822 0%, #05040e 100%);
+}
+
+.neon-hero--plans.neon-hero--photo .neon-hero__photo {
+  object-position: center 40%;
+  opacity: 0.38;
 }
 
 .neon-hero--plans .neon-hero__ribbon-a {
@@ -2509,20 +2626,79 @@ html.has-cursor textarea {
   }
 }
 
-/* Plans — one continuous field from hero into chooser */
+.hero-tech-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid rgba(111, 128, 255, 0.28);
+  box-shadow:
+    0 0 0 1px rgba(111, 128, 255, 0.08),
+    0 0 48px rgba(111, 128, 255, 0.25);
+}
+
+.hero-tech-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, transparent 40%, rgba(5, 4, 14, 0.55)),
+    radial-gradient(80% 60% at 70% 20%, rgba(111, 128, 255, 0.2), transparent 65%);
+  pointer-events: none;
+}
+
+.hero-tech-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.04);
+}
+
+/* Plans — compact folds + visual price panel */
 .plans-page {
   position: relative;
 }
 
 .plans-page .page-hero {
   min-height: auto;
-  padding-bottom: 4rem;
+  padding-bottom: 2.5rem;
 }
 
-@media (min-width: 768px) {
-  .plans-page .page-hero {
-    padding-bottom: 5.5rem;
-  }
+.plans-visual {
+  border: 1px solid rgba(111, 128, 255, 0.25);
+  box-shadow: 0 0 40px rgba(111, 128, 255, 0.18);
+}
+
+.plans-fold {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.35rem 0;
+  text-align: left;
+  color: #fff;
+  transition: color 0.25s ease;
+}
+
+.plans-fold:hover {
+  color: #cdd8ff;
+}
+
+.plans-fold-kicker {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(232, 201, 138, 0.8);
+}
+
+.plans-fold-title {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
 }
 
 .plans-page .price-giant {

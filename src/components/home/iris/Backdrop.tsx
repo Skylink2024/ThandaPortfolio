@@ -1,6 +1,5 @@
 /**
- * Still purple-neon field — same colour language as the hero.
- * No stars, aurora motion, grain, or crystal effects.
+ * Living neon field — soft aurora + ember breath so the site never feels flat.
  */
 export function Backdrop() {
   return (
@@ -9,6 +8,10 @@ export function Backdrop() {
       <div className="bd-neon-wash" />
       <div className="bd-neon-glow bd-neon-glow-a" />
       <div className="bd-neon-glow bd-neon-glow-b" />
+      <div className="bd-life bd-life-a" />
+      <div className="bd-life bd-life-b" />
+      <div className="bd-life bd-life-c" />
+      <div className="bd-grain" />
       <div className="bd-vignette" />
     </div>
   );
