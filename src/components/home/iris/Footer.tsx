@@ -9,7 +9,6 @@ import { gsap, MOTION_OK, useGSAP } from '@/lib/gsap';
 const PAGES = [
   { href: '/services', label: 'Services' },
   { href: '/packages', label: 'Plans' },
-  { href: '/work', label: 'Work' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
   { href: '/faq', label: 'FAQ' },
@@ -25,14 +24,14 @@ export function Footer() {
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
         gsap.fromTo(
-          '.ft-mirror > .ft-word span',
+          '.ft-word span',
           { yPercent: 100 },
           {
             yPercent: 0,
             stagger: 0.06,
             ease: 'none',
             scrollTrigger: {
-              trigger: '.ft-mirror > .ft-word',
+              trigger: '.ft-word',
               start: 'top bottom',
               end: 'bottom bottom',
               scrub: 1,
@@ -102,13 +101,11 @@ export function Footer() {
         <span>Made in Cape Town</span>
       </p>
 
-      <div className="ft-mirror" aria-hidden="true">
-        <p className="ft-word">
-          {'BRIKE'.split('').map((letter, i) => (
-            <span key={i}>{letter}</span>
-          ))}
-        </p>
-      </div>
+      <p className="ft-word" aria-hidden="true">
+        {'BRIKE'.split('').map((letter, i) => (
+          <span key={i}>{letter}</span>
+        ))}
+      </p>
     </footer>
   );
 }

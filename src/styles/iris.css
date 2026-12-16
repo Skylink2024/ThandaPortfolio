@@ -16,7 +16,9 @@
   position: relative;
   min-height: 100svh;
   color: #eef0ff;
-  background: #05040e;
+  background:
+    radial-gradient(90% 55% at 50% -5%, rgba(111, 128, 255, 0.22), transparent 58%),
+    #05040e;
 }
 
 .iris-page {
@@ -56,12 +58,6 @@ html.has-cursor textarea {
   will-change: auto;
 }
 
-.bd-vignette {
-  inset: 0;
-  background: radial-gradient(75% 55% at 50% 35%, transparent 30%, rgba(5, 4, 14, 0.55) 100%);
-  will-change: auto;
-}
-
 /* Still purple-neon field — hero colours, no motion effects */
 .bd-neon > * {
   will-change: auto;
@@ -70,33 +66,41 @@ html.has-cursor textarea {
 .bd-neon-wash {
   inset: 0;
   background:
-    radial-gradient(70% 55% at 50% 42%, rgba(111, 128, 255, 0.28), transparent 68%),
-    radial-gradient(55% 40% at 50% 78%, rgba(90, 109, 255, 0.18), transparent 70%),
-    linear-gradient(180deg, #07061a 0%, #05040e 55%, #04030c 100%);
+    radial-gradient(80% 60% at 50% 28%, rgba(111, 128, 255, 0.42), transparent 70%),
+    radial-gradient(65% 50% at 50% 72%, rgba(90, 109, 255, 0.3), transparent 72%),
+    radial-gradient(50% 40% at 15% 60%, rgba(140, 110, 255, 0.16), transparent 70%),
+    radial-gradient(45% 35% at 88% 40%, rgba(90, 160, 255, 0.12), transparent 68%),
+    linear-gradient(180deg, #0a0820 0%, #07061a 45%, #05040e 100%);
 }
 
 .bd-neon-glow {
   border-radius: 50%;
-  filter: blur(110px);
-  opacity: 0.9;
+  filter: blur(100px);
+  opacity: 1;
 }
 
 .bd-neon-glow-a {
-  top: 8%;
+  top: 4%;
   left: 50%;
-  width: min(90vw, 920px);
-  height: min(70vw, 720px);
+  width: min(100vw, 1100px);
+  height: min(80vw, 820px);
   transform: translateX(-50%);
-  background: radial-gradient(closest-side, rgba(111, 128, 255, 0.38), transparent 72%);
+  background: radial-gradient(closest-side, rgba(111, 128, 255, 0.52), rgba(90, 109, 255, 0.18) 55%, transparent 74%);
 }
 
 .bd-neon-glow-b {
-  top: 48%;
+  top: 42%;
   left: 50%;
-  width: min(100vw, 1100px);
-  height: min(50vw, 520px);
+  width: min(110vw, 1280px);
+  height: min(55vw, 620px);
   transform: translateX(-50%);
-  background: radial-gradient(closest-side, rgba(90, 59, 255, 0.22), transparent 74%);
+  background: radial-gradient(closest-side, rgba(120, 90, 255, 0.34), transparent 74%);
+}
+
+.bd-vignette {
+  inset: 0;
+  background: radial-gradient(80% 60% at 50% 35%, transparent 40%, rgba(5, 4, 14, 0.35) 100%);
+  will-change: auto;
 }
 
 .bd-glow {
@@ -397,12 +401,12 @@ html.has-cursor textarea {
 }
 
 .bar.is-solid .bar-pills {
-  border-color: rgba(255, 255, 255, 0.12);
-  background: rgba(20, 18, 40, 0.45);
+  border-color: rgba(111, 128, 255, 0.35);
+  background: rgba(8, 6, 22, 0.82);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 10px 30px -10px rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(18px) saturate(1.4);
+    0 0 0 1px rgba(111, 128, 255, 0.12),
+    0 0 28px rgba(111, 128, 255, 0.22);
+  backdrop-filter: none;
 }
 
 .bar-pill {
@@ -437,10 +441,11 @@ html.has-cursor textarea {
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(8, 6, 22, 0.9);
+  border: 1px solid rgba(111, 128, 255, 0.35);
   color: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(12px);
-  transition: background-color 0.2s;
+  box-shadow: 0 0 18px rgba(111, 128, 255, 0.2);
+  transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
 
 .bar-grid:hover {
@@ -457,9 +462,9 @@ html.has-cursor textarea {
   justify-content: space-between;
   padding: 110px 24px 40px;
   background:
-    radial-gradient(80% 60% at 80% 0%, rgba(90, 59, 255, 0.35), transparent 70%),
-    rgba(6, 6, 18, 0.82);
-  backdrop-filter: blur(30px) saturate(1.5);
+    radial-gradient(80% 60% at 80% 0%, rgba(111, 128, 255, 0.42), transparent 70%),
+    radial-gradient(60% 50% at 20% 100%, rgba(90, 109, 255, 0.22), transparent 65%),
+    #07061a;
   color: #fff;
 }
 
@@ -539,19 +544,18 @@ html.has-cursor textarea {
   width: 64px;
   height: 64px;
   margin: -32px 0 0 -32px;
-  border-color: rgba(255, 255, 255, 0.35);
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(6px) saturate(1.6);
+  border-color: rgba(182, 171, 255, 0.55);
+  background: rgba(111, 128, 255, 0.18);
+  box-shadow: 0 0 24px rgba(111, 128, 255, 0.35);
 }
 
 .cur-ring[data-state='label'] {
   width: 88px;
   height: 88px;
   margin: -44px 0 0 -44px;
-  border-color: rgba(200, 190, 255, 0.6);
-  background: rgba(98, 78, 255, 0.35);
+  border-color: rgba(200, 190, 255, 0.7);
+  background: rgba(90, 109, 255, 0.42);
   box-shadow: 0 0 40px rgba(110, 90, 255, 0.55);
-  backdrop-filter: blur(10px) saturate(1.6);
 }
 
 .cur-ring[data-state='label'] span {
@@ -1018,12 +1022,11 @@ html.has-cursor textarea {
   padding: 0 22px;
   border-radius: 999px;
   border: 1px solid rgba(140, 120, 255, 0.7);
-  background: rgba(13, 11, 46, 0.6);
+  background: rgba(13, 11, 46, 0.85);
   font-size: 14px;
   font-weight: 500;
   color: #fff;
   box-shadow: 0 0 24px rgba(91, 75, 255, 0.35);
-  backdrop-filter: blur(12px);
   transition:
     background-color 0.25s,
     box-shadow 0.25s;
@@ -1407,18 +1410,11 @@ html.has-cursor textarea {
   background-size: 100% 1px;
 }
 
-.ft-mirror {
-  margin-top: 48px;
-  /* room for -webkit-box-reflect under the giant word */
-  padding-bottom: clamp(7rem, 28vw, 18rem);
-  overflow: visible;
-}
-
 .ft-word {
   display: flex;
   justify-content: space-between;
-  overflow: visible;
-  margin: 0 -0.02em;
+  overflow: hidden;
+  margin: 40px -0.02em -0.18em;
   font-size: clamp(5rem, 24vw, 24rem);
   font-weight: 700;
   line-height: 0.85;
@@ -1427,8 +1423,6 @@ html.has-cursor textarea {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  -webkit-box-reflect: below 4px
-    linear-gradient(to bottom, transparent 0%, rgba(255, 255, 255, 0.5) 12%, transparent 70%);
 }
 
 .ft-word span {
@@ -1441,14 +1435,15 @@ html.has-cursor textarea {
   place-items: center;
   width: clamp(150px, 16vw, 200px);
   aspect-ratio: 1;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  background: rgba(98, 78, 255, 0.35);
+  border-radius: 18px;
+  border: 1px solid rgba(111, 128, 255, 0.55);
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(111, 128, 255, 0.35), transparent 55%),
+    rgba(8, 6, 22, 0.92);
   color: #fff;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.4),
-    0 0 60px rgba(110, 90, 255, 0.6);
-  backdrop-filter: blur(16px) saturate(1.5);
+    0 0 0 1px rgba(111, 128, 255, 0.15),
+    0 0 40px rgba(111, 128, 255, 0.4);
   transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -1474,8 +1469,8 @@ html.has-cursor textarea {
   height: min(70vw, 720px);
   transform: translateX(-50%);
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(111, 128, 255, 0.28), transparent 72%);
-  filter: blur(40px);
+  background: radial-gradient(closest-side, rgba(111, 128, 255, 0.42), rgba(90, 109, 255, 0.16) 55%, transparent 74%);
+  filter: blur(36px);
   pointer-events: none;
 }
 
@@ -1596,18 +1591,18 @@ html.has-cursor textarea {
 
 /* Pack cinematic pieces: glass, pills, spotlight, arc */
 
+/* Legacy class kept as neon panel — no frost / blur */
 .glass-dark {
   position: relative;
   background:
-    linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02) 45%, rgba(255, 255, 255, 0.05)),
-    rgba(10, 12, 22, 0.42);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  backdrop-filter: blur(18px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+    radial-gradient(120% 90% at 50% 0%, rgba(111, 128, 255, 0.16), transparent 55%),
+    linear-gradient(180deg, rgba(18, 16, 40, 0.94), rgba(6, 5, 16, 0.97));
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 1px solid rgba(111, 128, 255, 0.35);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
-    0 30px 60px -30px rgba(0, 0, 0, 0.9);
+    0 0 0 1px rgba(90, 109, 255, 0.08),
+    0 0 28px rgba(111, 128, 255, 0.2);
 }
 
 .pill {

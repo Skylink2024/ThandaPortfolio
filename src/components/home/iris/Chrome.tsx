@@ -11,7 +11,6 @@ const PILLS = [
   { href: '/', label: 'Home' },
   { href: '/services', label: 'Services' },
   { href: '/packages', label: 'Plans' },
-  { href: '/work', label: 'Work' },
   { href: '/about', label: 'About' },
 ] as const;
 

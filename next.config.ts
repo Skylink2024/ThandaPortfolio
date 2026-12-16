@@ -13,6 +13,12 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      { source: "/work", destination: "/services", permanent: true },
+      { source: "/work/:slug*", destination: "/services", permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;

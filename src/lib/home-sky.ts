@@ -31,7 +31,6 @@ export const HOURS = [
 export const NAV = [
   { label: 'Services', href: '/services' },
   { label: 'Packages', href: '/packages' },
-  { label: 'Work', href: '/work' },
   { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
 ] as const;

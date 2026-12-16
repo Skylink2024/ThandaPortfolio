@@ -37,14 +37,14 @@ export function ContactBand() {
             </a>
           </Rise>
           <Rise delay={0.18} className="mx-auto mt-14 grid max-w-[920px] gap-3 text-left md:grid-cols-3">
-            <div className="glass-dark rounded-[22px] p-5">
+            <div className="neon-panel rounded-[18px] p-5">
               <WhatsAppIcon className="size-5 text-[#5a6dff]" />
               <p className="mt-3 text-[12.5px] text-white/55">WhatsApp</p>
               <a href={wa()} target="_blank" rel="noopener noreferrer" className="text-[17px] font-semibold tracking-[-0.01em] text-white hover:text-[#cdd8ff]">
                 {HOME.whatsappDisplay}
               </a>
             </div>
-            <div className="glass-dark rounded-[22px] p-5">
+            <div className="neon-panel rounded-[18px] p-5">
               <Clock className="size-5 text-[#5a6dff]" aria-hidden strokeWidth={1.7} />
               <p className="mt-3 text-[12.5px] text-white/55">Hours (SAST)</p>
               <dl className="mt-1 space-y-0.5 text-[14px]">
@@ -56,7 +56,7 @@ export function ContactBand() {
                 ))}
               </dl>
             </div>
-            <div className="glass-dark rounded-[22px] p-5">
+            <div className="neon-panel rounded-[18px] p-5">
               <MapPin className="size-5 text-[#5a6dff]" aria-hidden strokeWidth={1.7} />
               <p className="mt-3 text-[12.5px] text-white/55">Studio</p>
               <p className="text-[17px] font-semibold tracking-[-0.01em] text-white">{HOME.location}</p>

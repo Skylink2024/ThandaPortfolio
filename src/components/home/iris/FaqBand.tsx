@@ -52,7 +52,7 @@ export function FaqBand() {
             className="mt-5 text-[clamp(2.2rem,4.6vw,4rem)] leading-[0.98] font-semibold tracking-[-0.045em] text-white"
           />
           <Rise delay={0.15}>
-            <div className="glass-dark mt-10 rounded-[24px] p-6">
+            <div className="neon-panel mt-10 rounded-[18px] p-6">
               <p className="text-[17px] font-semibold tracking-[-0.02em] text-white">Still wondering?</p>
               <p className="mt-1 text-[14.5px] text-white/60">Message us on WhatsApp during business hours.</p>
               <a href={wa()} target="_blank" rel="noopener noreferrer" className="pill pill-light mt-5 !min-h-[44px] !text-[14px]" data-cursor="Ask">
@@ -70,21 +70,21 @@ export function FaqBand() {
             return (
               <li key={item.q}>
                 <Rise delay={i * 0.04}>
-                  <div className={cn('glass-dark rounded-[22px] transition-[border-color,box-shadow] duration-500', on && '!border-[#5a6dff]/40 shadow-[0_0_40px_-12px_rgba(90,109,255,.6)]')}>
+                  <div className={cn('neon-panel rounded-[18px] transition-[border-color,box-shadow] duration-500', on && 'is-on')}>
                     <h3>
                       <button
                         type="button"
                         aria-expanded={on}
                         aria-controls={id}
                         onClick={() => setOpen(on ? null : i)}
-                        className="flex w-full items-center gap-5 rounded-[22px] px-6 py-5 text-left md:px-7"
+                        className="flex w-full items-center gap-5 rounded-[18px] px-6 py-5 text-left md:px-7"
                       >
                         <span className="font-wide text-[11px] text-white/40">0{i + 1}</span>
                         <span className="flex-1 text-[16.5px] font-medium tracking-[-0.015em] text-white md:text-[18px]">{item.q}</span>
                         <motion.span
                           animate={{ rotate: on ? 45 : 0 }}
                           transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-                          className={cn('grid size-9 shrink-0 place-items-center rounded-full transition-colors', on ? 'bg-white text-black' : 'bg-white/10 text-white')}
+                          className={cn('grid size-9 shrink-0 place-items-center rounded-md transition-colors', on ? 'bg-white text-black' : 'bg-white/10 text-white')}
                         >
                           <Plus className="size-4" aria-hidden />
                         </motion.span>
