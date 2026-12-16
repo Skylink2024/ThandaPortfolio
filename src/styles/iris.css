@@ -185,51 +185,103 @@ html.has-cursor textarea {
   will-change: auto;
 }
 
-/* Aurora ribbon — blooms as you scroll the page */
-.follow-line {
+/* Flowing cyan ribbon — the laptop-screen strands */
+.follow-fluid {
   position: fixed;
   inset: 0;
   z-index: 1;
   pointer-events: none;
+  visibility: hidden;
   opacity: 0;
   mix-blend-mode: screen;
+  will-change: opacity, transform;
 }
 
-.follow-line-svg {
+.follow-flow-canvas {
   display: block;
   width: 100%;
   height: 100%;
-  overflow: visible;
-}
-
-.follow-wake {
-  filter: blur(8px);
-  opacity: 0.7;
-}
-
-.follow-line-tip {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 14px;
-  height: 14px;
-  margin: -7px 0 0 -7px;
-  border-radius: 50%;
-  background: #fff;
-  opacity: 0;
-  box-shadow:
-    0 0 10px 3px rgba(180, 220, 255, 0.95),
-    0 0 28px 10px rgba(100, 180, 255, 0.55),
-    0 0 60px 22px rgba(160, 130, 255, 0.35);
-  will-change: transform, opacity;
 }
 
 .promise {
   isolation: isolate;
 }
 
+/* Pay-after website carousel */
+.proc-carousel {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  cursor: grab;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: max(20px, calc((100vw - 1100px) / 2 + 20px));
+  padding: 8px max(20px, calc((100vw - 1100px) / 2 + 20px)) 28px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.proc-carousel.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+.proc-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.proc-slide {
+  position: relative;
+  flex: 0 0 min(82vw, 720px);
+  scroll-snap-align: center;
+}
+
+.proc-slide-frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #0a0a12;
+  box-shadow: 0 40px 100px -50px rgba(80, 140, 255, 0.55);
+}
+
+.proc-slide-chrome {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.proc-slide-chrome i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.proc-slide-chrome span {
+  margin-left: 8px;
+  overflow: hidden;
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.35);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.proc-slide-meta {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-top: 18px;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .follow-line {
+  .follow-fluid {
     display: none;
   }
 }

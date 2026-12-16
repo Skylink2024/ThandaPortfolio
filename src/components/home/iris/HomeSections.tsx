@@ -3,106 +3,102 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRef } from 'react';
+import dynamic from 'next/dynamic';
 import { StudioPricing } from '@/components/home/StudioPricing';
 import { formatZAR } from '@/lib/format';
 import { HOME_SERVICES, wa } from '@/lib/home-sky';
 import { homePlans } from '@/lib/studio-plans';
 import { gsap, MOTION_OK, useGSAP } from '@/lib/gsap';
+import { FlowRibbon } from './FlowRibbon';
 import { STEPS } from './icons';
 import { Rise } from './fx';
 
-const PROCESS_SCENES = [
+const ShaderAnimation = dynamic(
+  () => import('@/components/ui/shader-animation').then((mod) => mod.ShaderAnimation),
+  { ssr: false },
+);
+
+const SITE_SLIDES = [
   {
     ...STEPS[0]!,
-    img: '/images/process/01.jpg',
-    alt: 'A calm workspace — where the conversation begins',
+    img: '/images/sites/restaurant.jpg',
+    alt: 'Example restaurant website',
     kicker: 'Share the story',
+    url: 'harbourtable.co.za',
+    label: 'Restaurant site',
   },
   {
     ...STEPS[1]!,
-    img: '/images/process/02.jpg',
-    alt: 'Colour and craft — your site taking shape',
+    img: '/images/sites/salon.jpg',
+    alt: 'Example salon website',
     kicker: 'Watch it appear',
+    url: 'maisonlumen.co.za',
+    label: 'Salon site',
   },
   {
     ...STEPS[2]!,
-    img: '/images/process/03.jpg',
-    alt: 'Reviewing the details together',
+    img: '/images/sites/barber.jpg',
+    alt: 'Example barbershop website',
     kicker: 'Shape it with me',
+    url: 'atlanticfade.co.za',
+    label: 'Barber site',
   },
   {
     ...STEPS[3]!,
-    img: '/images/process/04.jpg',
-    alt: 'A team celebrating the launch',
+    img: '/images/sites/shop.jpg',
+    alt: 'Example shop website',
     kicker: 'Then it goes live',
+    url: 'marketandco.co.za',
+    label: 'Shop site',
   },
 ] as const;
 
-/** The promise — full-bleed atmosphere, not a mockup. */
+/**
+ * Promise — keep the living light (user likes it).
+ * Cyan silk ribbons + shader so it never dies to black.
+ */
 export function WhatWeDo() {
-  const root = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add(MOTION_OK, () => {
-        gsap.fromTo(
-          '.promise-img',
-          { scale: 1.12, yPercent: -4 },
-          {
-            scale: 1,
-            yPercent: 4,
-            ease: 'none',
-            scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: true },
-          },
-        );
-        gsap.fromTo(
-          '.promise-veil',
-          { opacity: 0.35 },
-          {
-            opacity: 0.72,
-            ease: 'none',
-            scrollTrigger: { trigger: root.current, start: 'top 70%', end: 'center center', scrub: true },
-          },
-        );
-      });
-      return () => mm.revert();
-    },
-    { scope: root },
-  );
-
   return (
-    <section ref={root} id="promise" className="promise relative z-10 min-h-[100svh] overflow-hidden">
+    <section id="promise" className="promise relative z-10 min-h-[100svh] overflow-hidden">
       <div className="absolute inset-0">
-        <Image
-          src="/images/studio-blue.webp"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="promise-img object-cover"
-        />
-        <div className="promise-veil absolute inset-0 bg-gradient-to-b from-[#030306]/30 via-[#030306]/55 to-[#030306]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(3,3,6,0.55)_70%,#030306_100%)]" />
+        <FlowRibbon className="h-full w-full" intensity={1.05} />
       </div>
+      <div className="absolute inset-0 opacity-65 mix-blend-screen">
+        <ShaderAnimation
+          className="h-full w-full"
+          tint="#5ec8ff"
+          tintMix={0.9}
+          intensity={1.2}
+          speed={0.48}
+          maxDpr={1.25}
+        />
+      </div>
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#030306]/45 via-[#030306]/12 to-[#030306]/65" />
 
-      <div className="relative z-10 flex min-h-[100svh] flex-col justify-end px-5 pb-20 md:px-10 md:pb-28">
-        <div className="mx-auto w-full max-w-[1100px]">
-          <p className="text-[12px] font-medium tracking-[0.2em] text-white/45 uppercase">The promise</p>
-          <Rise>
-            <h2 className="mt-5 max-w-[14ch] text-[clamp(2.6rem,7vw,5.6rem)] leading-[0.98] font-semibold tracking-[-0.045em] text-white">
-              See it.
-              <br />
-              Love it.
-              <br />
-              <span className="font-serif font-normal italic tracking-[-0.03em] text-white/90">Then pay.</span>
-            </h2>
-            <p className="mt-7 max-w-[38ch] text-[16px] leading-relaxed text-white/65 md:text-[18px]">
-              A website built for your business — on a phone, on a laptop, ready for real customers. No deposit. No
-              guessing. You only spend when it feels right.
-            </p>
-          </Rise>
-        </div>
+      <div className="relative z-10 flex min-h-[100svh] flex-col items-center justify-center px-5 py-28 text-center md:px-10">
+        <p className="text-[12px] font-medium tracking-[0.22em] text-white/45 uppercase">How we work</p>
+        <Rise>
+          <h2 className="mt-6 max-w-[16ch] text-[clamp(2.8rem,8vw,6.2rem)] leading-[0.96] font-semibold tracking-[-0.05em] text-white">
+            We do the work.
+            <br />
+            <span className="font-serif font-normal italic tracking-[-0.03em] text-white/88">You pay when it’s done.</span>
+          </h2>
+          <p className="mx-auto mt-7 max-w-[36ch] text-[16px] leading-relaxed text-white/60 md:text-[18px]">
+            No deposit. No guessing. A finished website in your hands first — then you decide.
+          </p>
+          <ul className="mt-10 flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
+            {[
+              { k: 'R0', v: 'upfront' },
+              { k: 'Days', v: 'not months' },
+              { k: 'You', v: 'approve first' },
+            ].map((item) => (
+              <li key={item.k} className="text-center">
+                <p className="text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.04em] text-white">{item.k}</p>
+                <p className="mt-1 text-[12px] tracking-[0.14em] text-white/40 uppercase">{item.v}</p>
+              </li>
+            ))}
+          </ul>
+        </Rise>
       </div>
     </section>
   );
@@ -150,88 +146,114 @@ export function HomeServices() {
   );
 }
 
-/** How pay-after works — cinematic image journey. */
+/** How pay-after works — beautiful website carousel. */
 export function HomeProcess() {
-  const root = useRef<HTMLElement>(null);
+  const track = useRef<HTMLDivElement>(null);
 
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add(MOTION_OK, () => {
-        gsap.utils.toArray<HTMLElement>('.proc-scene').forEach((scene) => {
-          const img = scene.querySelector('.proc-scene-img');
-          if (!img) return;
-          gsap.fromTo(
-            img,
-            { scale: 1.08 },
-            {
-              scale: 1,
-              ease: 'none',
-              scrollTrigger: { trigger: scene, start: 'top bottom', end: 'bottom top', scrub: true },
-            },
-          );
-          gsap.from(scene.querySelectorAll('.proc-scene-in'), {
-            y: 36,
-            opacity: 0,
-            duration: 1,
-            stagger: 0.08,
-            ease: 'expo.out',
-            scrollTrigger: { trigger: scene, start: 'top 72%', once: true },
-          });
-        });
+  useGSAP(() => {
+    const el = track.current;
+    if (!el) return;
+    const mm = gsap.matchMedia();
+    mm.add(MOTION_OK, () => {
+      gsap.from(el.children, {
+        opacity: 0,
+        y: 28,
+        stagger: 0.08,
+        duration: 0.9,
+        ease: 'expo.out',
+        scrollTrigger: { trigger: el, start: 'top 80%', once: true },
       });
-      return () => mm.revert();
-    },
-    { scope: root },
-  );
+
+      // Pointer drag for desktop.
+      let down = false;
+      let startX = 0;
+      let startScroll = 0;
+      const onDown = (e: PointerEvent) => {
+        if (e.pointerType === 'touch') return;
+        down = true;
+        startX = e.clientX;
+        startScroll = el.scrollLeft;
+        el.setPointerCapture(e.pointerId);
+        el.classList.add('is-dragging');
+      };
+      const onMove = (e: PointerEvent) => {
+        if (!down) return;
+        el.scrollLeft = startScroll - (e.clientX - startX);
+      };
+      const onUp = () => {
+        down = false;
+        el.classList.remove('is-dragging');
+      };
+      el.addEventListener('pointerdown', onDown);
+      el.addEventListener('pointermove', onMove);
+      el.addEventListener('pointerup', onUp);
+      el.addEventListener('pointercancel', onUp);
+      return () => {
+        el.removeEventListener('pointerdown', onDown);
+        el.removeEventListener('pointermove', onMove);
+        el.removeEventListener('pointerup', onUp);
+        el.removeEventListener('pointercancel', onUp);
+      };
+    });
+    return () => mm.revert();
+  });
 
   return (
-    <section ref={root} id="process" className="relative scroll-mt-24 py-16 md:py-24">
+    <section id="process" className="relative scroll-mt-24 py-16 md:py-24">
       <div className="mx-auto max-w-[1100px] px-5 md:px-10">
-        <div className="max-w-[640px]">
-          <p className="text-[12px] font-medium tracking-[0.16em] text-white/40 uppercase">Process</p>
-          <h2 className="mt-4 text-[clamp(2rem,4.4vw,3.6rem)] leading-[1.05] font-semibold tracking-[-0.04em] text-white">
-            How pay-after works
-          </h2>
-          <p className="mt-4 text-[16px] leading-relaxed text-white/55">
-            You see your website before you spend a cent.
-          </p>
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div className="max-w-[640px]">
+            <p className="text-[12px] font-medium tracking-[0.16em] text-white/40 uppercase">Process</p>
+            <h2 className="mt-4 text-[clamp(2rem,4.4vw,3.6rem)] leading-[1.05] font-semibold tracking-[-0.04em] text-white">
+              How pay-after works
+            </h2>
+            <p className="mt-4 text-[16px] leading-relaxed text-white/55">
+              You see your website before you spend a cent. Swipe the sites.
+            </p>
+          </div>
+          <p className="hidden text-[13px] text-white/35 md:block">Drag or scroll →</p>
         </div>
       </div>
 
-      <ol className="mt-14 space-y-8 md:mt-20 md:space-y-12">
-        {PROCESS_SCENES.map((step, i) => (
-          <li key={step.n} className="proc-scene relative mx-auto max-w-[1240px] px-5 md:px-10">
-            <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
-              <div
-                className={`relative aspect-[4/5] overflow-hidden md:aspect-[5/4] ${i % 2 === 1 ? 'lg:order-2' : ''}`}
-              >
-                <Image
-                  src={step.img}
-                  alt={step.alt}
-                  fill
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  className="proc-scene-img object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#030306]/70 via-transparent to-transparent" />
-                <span className="absolute top-5 left-5 font-mono text-[12px] tracking-[0.16em] text-white/80">
-                  {step.n}
-                </span>
+      <div ref={track} className="proc-carousel mt-12 md:mt-16">
+        {SITE_SLIDES.map((slide) => (
+          <article key={slide.n} className="proc-slide">
+            <div className="proc-slide-frame">
+              <div className="proc-slide-chrome" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+                <span>{slide.url}</span>
               </div>
-
-              <div className={`proc-scene-copy max-w-[38ch] lg:py-8 ${i % 2 === 1 ? 'lg:order-1' : ''}`}>
-                <p className="proc-scene-in text-[12px] font-medium tracking-[0.18em] text-white/40 uppercase">
-                  {step.kicker}
-                </p>
-                <h3 className="proc-scene-in mt-4 text-[clamp(1.6rem,3vw,2.4rem)] leading-[1.1] font-semibold tracking-[-0.035em] text-white">
-                  {step.title}
-                </h3>
-                <p className="proc-scene-in mt-4 text-[15px] leading-relaxed text-white/55 md:text-[16px]">{step.text}</p>
+              <div className="relative aspect-[16/9]">
+                <Image
+                  src={slide.img}
+                  alt={slide.alt}
+                  fill
+                  sizes="(min-width: 768px) 720px, 85vw"
+                  className="object-cover object-top"
+                  draggable={false}
+                />
               </div>
             </div>
-          </li>
+            <div className="proc-slide-meta">
+              <div>
+                <p className="font-mono text-[11px] tracking-[0.16em] text-white/35">
+                  {slide.n} · {slide.kicker}
+                </p>
+                <h3 className="mt-2 text-[20px] leading-snug font-semibold tracking-[-0.025em] text-white md:text-[22px]">
+                  {slide.title}
+                </h3>
+                <p className="mt-2 max-w-[40ch] text-[14px] leading-relaxed text-white/55">{slide.text}</p>
+              </div>
+              <span className="shrink-0 pt-1 text-[12px] tracking-[0.12em] text-white/40 uppercase">{slide.label}</span>
+            </div>
+          </article>
         ))}
-      </ol>
+      </div>
+      <p className="mt-2 px-5 text-center text-[12px] text-white/30 md:px-10">
+        Example designs — fictional businesses, not client work.
+      </p>
     </section>
   );
 }
