@@ -3,11 +3,12 @@
 .iris-world {
   --navy-900: #eef0ff;
   --color-ink: #eef0ff;
-  --color-void: #030306;
-  --color-night: #07080e;
+  --color-void: #05040e;
+  --color-night: #0a0818;
   --color-panel: #0b0d16;
   --color-volt: #3b4bff;
   --color-volt-2: #5a6dff;
+  --color-neon: #6f80ff;
   --color-ice: #cdd8ff;
   --color-snow: #f4f6ff;
   --color-haze: #9aa3bd;
@@ -15,7 +16,7 @@
   position: relative;
   min-height: 100svh;
   color: #eef0ff;
-  background: #030306;
+  background: #05040e;
 }
 
 .iris-page {
@@ -51,14 +52,51 @@ html.has-cursor textarea {
 
 .bd-void {
   inset: 0;
-  background: #030306;
+  background: #05040e;
   will-change: auto;
 }
 
 .bd-vignette {
   inset: 0;
-  background: radial-gradient(75% 55% at 50% 35%, transparent 30%, rgba(3, 3, 6, 0.55) 100%);
+  background: radial-gradient(75% 55% at 50% 35%, transparent 30%, rgba(5, 4, 14, 0.55) 100%);
   will-change: auto;
+}
+
+/* Still purple-neon field — hero colours, no motion effects */
+.bd-neon > * {
+  will-change: auto;
+}
+
+.bd-neon-wash {
+  inset: 0;
+  background:
+    radial-gradient(70% 55% at 50% 42%, rgba(111, 128, 255, 0.28), transparent 68%),
+    radial-gradient(55% 40% at 50% 78%, rgba(90, 109, 255, 0.18), transparent 70%),
+    linear-gradient(180deg, #07061a 0%, #05040e 55%, #04030c 100%);
+}
+
+.bd-neon-glow {
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.9;
+}
+
+.bd-neon-glow-a {
+  top: 8%;
+  left: 50%;
+  width: min(90vw, 920px);
+  height: min(70vw, 720px);
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(111, 128, 255, 0.38), transparent 72%);
+}
+
+.bd-neon-glow-b {
+  top: 48%;
+  left: 50%;
+  width: min(100vw, 1100px);
+  height: min(50vw, 520px);
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(90, 59, 255, 0.22), transparent 74%);
 }
 
 .bd-glow {
@@ -595,40 +633,46 @@ html.has-cursor textarea {
   animation: ion-fade 2.4s ease-out 0.4s both;
 }
 
-/* Calm hero: light is already there — no crystal flash on reload */
+/* Calm hero: purple neon only — no crystal, grid, or shader mesh */
 .ion-calm {
   --ion-sweep: 180deg;
   animation: none;
 }
 
-.ion-calm .ion-grid,
-.ion-calm .ion-haze,
-.ion-calm .ion-shader {
-  animation: ion-fade 1.6s ease-out both;
-  opacity: 1;
-}
-
 .ion-calm .ion-haze {
-  opacity: 0.9;
-  animation-delay: 0.15s;
+  opacity: 1;
+  animation: ion-fade 1.4s ease-out both;
+  background: radial-gradient(
+    55% 42% at 50% calc(var(--ion-bottom) - 6%),
+    rgba(111, 128, 255, 0.48),
+    rgba(90, 59, 255, 0.18) 48%,
+    transparent 72%
+  );
 }
 
-.ion-calm .ion-shader {
-  opacity: 0.6;
-  animation-delay: 0.1s;
+.ion-neon {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(65% 50% at 50% 58%, rgba(111, 128, 255, 0.22), transparent 70%);
+  pointer-events: none;
 }
 
 .ion-calm .ion-bloom {
-  animation: ion-breathe 7s ease-in-out 0.8s infinite;
-}
-
-.ion-calm .ion-core > i {
-  background: #d8d4ff;
-  opacity: 0.72;
+  animation: ion-breathe 8s ease-in-out 0.6s infinite;
+  opacity: 0.9;
 }
 
 .ion-calm .ion-glow > i {
-  opacity: 0.88;
+  opacity: 0.85;
+  background: radial-gradient(
+    closest-side,
+    #3a28d8 85%,
+    #6f80ff 90%,
+    #b6abff 93.5%,
+    #e8e5ff 95%,
+    #6f80ff 97.5%,
+    #3a28d8 100%
+  );
 }
 
 .ion-calm .ion-word > span {
@@ -1414,17 +1458,14 @@ html.has-cursor textarea {
 
 .page-hero-arc {
   position: absolute;
-  top: -40vw;
-  right: -30vw;
-  width: 80vw;
-  aspect-ratio: 1;
+  top: -10%;
+  left: 50%;
+  width: min(120vw, 1400px);
+  height: min(70vw, 720px);
+  transform: translateX(-50%);
   border-radius: 50%;
-  border: 1px solid rgba(220, 215, 255, 0.35);
-  box-shadow:
-    0 0 80px rgba(90, 59, 255, 0.5),
-    inset 0 0 80px rgba(90, 59, 255, 0.35);
-  -webkit-mask-image: linear-gradient(200deg, #000 20%, transparent 60%);
-  mask-image: linear-gradient(200deg, #000 20%, transparent 60%);
+  background: radial-gradient(closest-side, rgba(111, 128, 255, 0.28), transparent 72%);
+  filter: blur(40px);
   pointer-events: none;
 }
 

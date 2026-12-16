@@ -21,8 +21,8 @@ export function Stage() {
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
         const away = { trigger: root.current, start: 'top top', end: 'bottom top', scrub: 1 };
-        gsap.to('.ion-sky', { yPercent: -14, scale: 1.08, ease: 'none', scrollTrigger: away });
-        gsap.to('.ion-shader', { yPercent: -6, ease: 'none', scrollTrigger: away });
+        gsap.to('.ion-sky', { yPercent: -12, scale: 1.06, ease: 'none', scrollTrigger: away });
+        gsap.to('.ion-neon', { yPercent: -5, ease: 'none', scrollTrigger: away });
         gsap.to('.hero-copy', { yPercent: 18, opacity: 0, ease: 'none', scrollTrigger: away });
       });
       return () => mm.revert();
