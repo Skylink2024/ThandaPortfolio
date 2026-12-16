@@ -16,6 +16,11 @@ export function SkyFooter() {
               </Link>
             </li>
           ))}
+          <li key="faq">
+            <Link href="/faq" className="hover:text-white">
+              FAQ
+            </Link>
+          </li>
           {HOME.socials.map((social) => (
             <li key={social.label}>
               <a href={social.href} target="_blank" rel="noopener noreferrer" className="hover:text-white">

@@ -5,20 +5,8 @@ import Image from 'next/image';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Reveal } from '@/components/ui/Reveal';
 import { LiquidGlass } from '@/components/ui/LiquidGlass';
-import { SkyFrame } from '@/components/home/sky/frame';
 import { Opening } from '@/components/home/Opening';
-import VitraPricing, { type VitraPlan } from '@/components/ui/vitra-pricing';
-import { wa } from '@/lib/home-sky';
-import { packages } from '@data/pricing';
-
-const plans: VitraPlan[] = packages.map((pack) => ({
-  id: pack.id,
-  name: pack.name,
-  monthly: pack.price,
-  yearly: pack.price,
-  popular: pack.popular,
-  features: pack.included.slice(0, 4),
-}));
+import { StudioPricing } from '@/components/home/StudioPricing';
 
 const examples = [
   { src: '/examples/restaurant.jpg', name: 'Harbour Table', kind: 'Restaurant' },
@@ -131,7 +119,7 @@ function ExampleStage() {
 
 export function StudioHome() {
   return (
-    <SkyFrame>
+    <>
       <Opening />
 
       <section id="work" className="scroll-mt-28 pt-16 pb-12">
@@ -151,19 +139,8 @@ export function StudioHome() {
       </section>
 
       <div id="pricing" className="scroll-mt-24">
-        <VitraPricing
-          plans={plans}
-          image="/hero-cinematic.jpg"
-          currency="R"
-          ctaLabel="Request a quote"
-          showBilling={false}
-          defaultSelected="business"
-          tilt={8}
-          onSelect={(plan) => {
-            window.open(wa(`Hi Thanda, I'd like a quote for the ${plan.name} package.`), '_blank', 'noopener,noreferrer');
-          }}
-        />
+        <StudioPricing />
       </div>
-    </SkyFrame>
+    </>
   );
 }

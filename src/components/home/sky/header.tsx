@@ -42,9 +42,11 @@ export function SkyHeader() {
           transition={{ duration: 1, ease: EASE, delay: 0.2 }}
           className="w-full max-w-[1040px]"
         >
-          <Glass className={`flex h-[62px] items-center justify-between gap-3 rounded-full pr-2 pl-5 ${scrolled ? 'glass-strong' : ''}`}>
+          <div
+            className={`flex h-[62px] items-center justify-between gap-3 rounded-full border border-white/20 pr-2 pl-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-xl ${scrolled ? 'bg-black/60' : 'bg-black/35'}`}
+          >
             <Link href="/" aria-label="Brike Web, home" className="rounded-full">
-              <Logo className="text-ink" />
+              <Logo tone="dark" />
             </Link>
             <nav aria-label="Main" className="hidden lg:block" onMouseLeave={() => setHovered(null)}>
               <ul className="flex items-center gap-1">
@@ -53,7 +55,7 @@ export function SkyHeader() {
                     {hovered === item.href ? (
                       <motion.span
                         layoutId="nav-bubble"
-                        className="absolute inset-0 rounded-full bg-white/55 shadow-[inset_0_1px_0_#fff,0_6px_16px_-8px_rgba(8,52,120,.5)]"
+                        className="absolute inset-0 rounded-full bg-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]"
                         transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                       />
                     ) : null}
@@ -62,7 +64,7 @@ export function SkyHeader() {
                       aria-current={pathname === item.href ? 'page' : undefined}
                       onMouseEnter={() => setHovered(item.href)}
                       onFocus={() => setHovered(item.href)}
-                      className="relative block rounded-full px-3.5 py-2 text-[14.5px] font-medium text-ink/80 hover:text-ink aria-[current=page]:text-ink"
+                      className="relative block rounded-full px-3.5 py-2 text-[14.5px] font-medium text-white/75 hover:text-white aria-[current=page]:text-white"
                     >
                       {item.label}
                     </Link>
@@ -75,7 +77,7 @@ export function SkyHeader() {
                 href={wa()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-glass hidden min-h-[46px] bg-ink text-[14.5px] text-white shadow-[inset_0_1px_0_rgba(255,255,255,.25),0_10px_24px_-10px_rgba(10,37,64,.7)] sm:inline-flex"
+                className="btn-glass hidden min-h-[46px] bg-white text-[14.5px] text-[#12141a] sm:inline-flex"
               >
                 <WhatsAppIcon className="size-[18px]" />
                 WhatsApp us
@@ -87,12 +89,12 @@ export function SkyHeader() {
                 aria-expanded={open}
                 aria-controls="mobile-menu"
                 aria-label={open ? 'Close menu' : 'Open menu'}
-                className="grid size-[46px] place-items-center rounded-full bg-white/50 text-ink shadow-[inset_0_1px_0_#fff] lg:hidden"
+                className="grid size-[46px] place-items-center rounded-full bg-white/15 text-white lg:hidden"
               >
                 {open ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
               </button>
             </div>
-          </Glass>
+          </div>
         </motion.div>
       </header>
 
@@ -140,7 +142,7 @@ export function SkyHeader() {
                     </motion.li>
                   ))}
                 </ul>
-                <a href={wa()} target="_blank" rel="noopener noreferrer" className="btn-glass mt-2 min-h-[54px] w-full bg-ink text-white">
+                <a href={wa()} target="_blank" rel="noopener noreferrer" className="btn-glass mt-2 min-h-[54px] w-full bg-white text-[#12141a]">
                   <WhatsAppIcon className="size-5" />
                   Chat on WhatsApp
                   <span className="sr-only">(opens in a new tab)</span>

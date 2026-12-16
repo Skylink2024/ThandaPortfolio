@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { ContactForm } from '@/components/contact/ContactForm';
 import { ContactBand } from '@/components/home/sky/contact';
-import { SkyFrame } from '@/components/home/sky/frame';
 import { Glass } from '@/components/home/sky/glass';
 
 export const metadata: Metadata = {
@@ -20,7 +19,7 @@ export default async function ContactPage({
   const designCode = params.design?.trim() || params.d?.trim() || undefined;
 
   return (
-    <SkyFrame>
+    <>
       <ContactBand className="pt-36 pb-10 md:pt-44 md:pb-12" />
       <section aria-labelledby="message-title" className="px-5 pb-28 md:px-8 md:pb-36">
         <div className="mx-auto max-w-[760px]">
@@ -32,6 +31,6 @@ export default async function ContactPage({
           </Glass>
         </div>
       </section>
-    </SkyFrame>
+    </>
   );
 }

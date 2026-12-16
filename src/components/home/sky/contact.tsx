@@ -37,7 +37,7 @@ export function ContactBand({ className }: { className?: string }) {
             <Glass tilt={4} className="glass-strong rounded-[32px] p-7 md:p-8">
               <ul className="space-y-5">
                 <li className="flex items-start gap-4">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-white/70 text-ink shadow-[inset_0_1px_0_#fff]">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-white/10 text-white">
                     <WhatsAppIcon className="size-5" />
                   </span>
                   <div>
@@ -48,7 +48,7 @@ export function ContactBand({ className }: { className?: string }) {
                   </div>
                 </li>
                 <li className="flex items-start gap-4">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-white/70 text-ink shadow-[inset_0_1px_0_#fff]">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-white/10 text-white">
                     <Mail className="size-5" aria-hidden strokeWidth={1.8} />
                   </span>
                   <div>
@@ -59,7 +59,7 @@ export function ContactBand({ className }: { className?: string }) {
                   </div>
                 </li>
                 <li className="flex items-start gap-4">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-white/70 text-ink shadow-[inset_0_1px_0_#fff]">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-white/10 text-white">
                     <MapPin className="size-5" aria-hidden strokeWidth={1.8} />
                   </span>
                   <div>
@@ -68,7 +68,7 @@ export function ContactBand({ className }: { className?: string }) {
                   </div>
                 </li>
                 <li className="flex items-start gap-4">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-white/70 text-ink shadow-[inset_0_1px_0_#fff]">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-white/10 text-white">
                     <Clock className="size-5" aria-hidden strokeWidth={1.8} />
                   </span>
                   <div className="min-w-0 flex-1">

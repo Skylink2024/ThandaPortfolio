@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
-import { SkyFrame } from '@/components/home/sky/frame';
-import { Packages } from '@/components/home/sky/packages';
+import { StudioPricing } from '@/components/home/StudioPricing';
 
 export const metadata: Metadata = {
   title: 'Packages',
@@ -11,8 +10,8 @@ export const metadata: Metadata = {
 
 export default function PackagesPage() {
   return (
-    <SkyFrame>
-      <Packages className="pt-36 md:pt-44" />
-    </SkyFrame>
+    <div className="pt-8">
+      <StudioPricing />
+    </div>
   );
 }

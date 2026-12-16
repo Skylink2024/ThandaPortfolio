@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { SkyFrame } from '@/components/home/sky/frame';
 import { Glass } from '@/components/home/sky/glass';
 import { getPublicAbout, portraitSrc, socialsFromAbout } from '@/lib/public-content';
 
@@ -27,8 +26,7 @@ export default async function AboutPage() {
   const name = about.name?.trim() || 'Thanda Manuel';
 
   return (
-    <SkyFrame>
-      <article className="px-5 pt-32 pb-24 md:px-8 md:pt-40 md:pb-32">
+    <article className="px-5 pt-32 pb-24 md:px-8 md:pt-40 md:pb-32">
         <div className="mx-auto grid max-w-[1240px] items-center gap-10 lg:grid-cols-12 lg:gap-16">
           {remote ? (
             <Glass className="overflow-hidden rounded-[32px] lg:col-span-5">
@@ -78,6 +76,5 @@ export default async function AboutPage() {
           </Link>
         </p>
       </article>
-    </SkyFrame>
   );
 }

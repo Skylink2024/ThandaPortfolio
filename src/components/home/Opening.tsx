@@ -1,6 +1,5 @@
 import { ArrowDown, ArrowRight } from "lucide-react"
 import Link from "next/link"
-import { ShaderAnimation } from "@/components/ui/shader-animation"
 import { wa } from "@/lib/home-sky"
 
 const facts = [
@@ -25,10 +24,7 @@ export function Opening() {
           .open-line { animation: none !important; }
         }
       `}</style>
-      <div className="pointer-events-none absolute inset-0">
-        <ShaderAnimation />
-        <div className="absolute inset-0 bg-[radial-gradient(90%_70%_at_18%_42%,rgba(0,0,0,0.05),rgba(0,0,0,0.62))]" />
-      </div>
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_70%_at_18%_42%,rgba(0,0,0,0.05),rgba(0,0,0,0.45))]" />
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col px-5 pt-28 pb-8 md:px-10 md:pt-32">
         <div className="grid flex-1 items-center gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(260px,380px)]">

@@ -16,6 +16,14 @@
   --color-ink: #f4f6f8;
   --color-ink-2: rgba(244, 246, 248, 0.72);
   --color-ink-3: rgba(244, 246, 248, 0.48);
+  --gray-900: #f4f6f8;
+  --gray-700: rgba(244, 246, 248, 0.78);
+  --gray-500: rgba(244, 246, 248, 0.55);
+  --bg: rgba(255, 255, 255, 0.06);
+  --surface: rgba(255, 255, 255, 0.08);
+  --surface-2: rgba(255, 255, 255, 0.12);
+  --border: rgba(255, 255, 255, 0.16);
+  --link: #f4f6f8;
   position: relative;
   z-index: 1;
   min-height: 100svh;
@@ -41,25 +49,22 @@
   position: relative;
   isolation: isolate;
   border: 0;
-  --color-ink: #102033;
-  --color-ink-2: #3a5878;
-  --color-ink-3: #6b84a0;
-  color: #102033;
+  --color-ink: #f4f6f8;
+  --color-ink-2: rgba(244, 246, 248, 0.72);
+  --color-ink-3: rgba(244, 246, 248, 0.5);
+  color: #f4f6f8;
   background: linear-gradient(
     165deg,
-    rgba(255, 255, 255, 0.74) 0%,
-    rgba(255, 255, 255, 0.66) 50%,
-    rgba(255, 255, 255, 0.72) 100%
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.05) 46%,
+    rgba(255, 255, 255, 0.1) 100%
   );
-  -webkit-backdrop-filter: blur(22px) saturate(160%) brightness(1.08);
-  backdrop-filter: blur(22px) saturate(160%) brightness(1.08);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.85),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.25),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.28),
-    inset 0 -18px 36px -24px rgba(255, 255, 255, 0.6),
-    0 30px 70px -28px rgba(0, 0, 0, 0.65),
-    0 2px 8px -2px rgba(0, 0, 0, 0.4);
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 24px 60px -28px rgba(0, 0, 0, 0.75);
 }
 
 .home-sky .glass::before {
@@ -105,12 +110,7 @@
 }
 
 .home-sky .glass-strong {
-  background: linear-gradient(
-    160deg,
-    rgba(255, 255, 255, 0.82) 0%,
-    rgba(255, 255, 255, 0.68) 60%,
-    rgba(255, 255, 255, 0.76) 100%
-  );
+  background: rgba(8, 10, 14, 0.72);
 }
 
 .home-sky .glass-dim {
@@ -175,7 +175,7 @@
 }
 
 .home-sky .glass :is(h1, h2, h3, h4) {
-  color: #102033;
+  color: #f4f6f8;
 }
 
 .home-sky .text-ink,
@@ -199,21 +199,29 @@
 
 .home-sky .glass .text-ink,
 .home-sky .glass .hover\:text-ink:hover {
-  color: #102033;
+  color: #f4f6f8;
 }
 
 .home-sky .glass .text-ink\/80,
 .home-sky .glass .text-ink\/85,
 .home-sky .glass .text-ink\/90 {
-  color: rgba(16, 32, 51, 0.78);
+  color: rgba(244, 246, 248, 0.8);
 }
 
 .home-sky .glass .text-ink-2 {
-  color: #3d5874;
+  color: rgba(244, 246, 248, 0.72);
 }
 
 .home-sky .glass .text-ink-3 {
-  color: #5e7690;
+  color: rgba(244, 246, 248, 0.5);
+}
+
+.home-sky input:not([type='checkbox']):not([type='radio']):not([type='hidden']),
+.home-sky textarea,
+.home-sky select {
+  background-color: rgba(8, 10, 14, 0.62);
+  color: #f4f6f8;
+  border-color: rgba(255, 255, 255, 0.22);
 }
 
 .home-sky .eyebrow {
