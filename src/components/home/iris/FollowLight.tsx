@@ -29,8 +29,8 @@ export function FollowLight() {
         }
 
         el.style.visibility = 'visible';
-        // Keep ribbons soft so page copy stays readable.
-        const fade = Math.min(0.38, (y - heroEnd) / (window.innerHeight * 0.45));
+        // Soft studio light only — never compete with glass copy.
+        const fade = Math.min(0.22, (y - heroEnd) / (window.innerHeight * 0.5));
         el.style.opacity = String(fade);
         const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         const p = y / max;
@@ -51,7 +51,7 @@ export function FollowLight() {
 
   return (
     <div ref={root} className="follow-fluid" aria-hidden="true">
-      <FlowRibbon className="follow-flow-canvas" intensity={0.55} />
+      <FlowRibbon className="follow-flow-canvas" intensity={0.4} />
     </div>
   );
 }

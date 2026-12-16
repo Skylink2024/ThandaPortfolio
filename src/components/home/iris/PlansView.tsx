@@ -63,8 +63,9 @@ export function PlansView() {
 
   return (
     <div>
-      <PageHero kicker="Plans" title="Honest prices, clear as glass." accent="glass">
-        Every price is once-off. There is no deposit, and you pay after you approve the design. Tap a card to see everything it includes.
+      <PageHero kicker="Plans" title="Honest prices, clear as glass." accent="glass" primaryHref="/build" primaryLabel="Design my website">
+        Every price is once-off. There is no deposit, and you pay after you approve the design. Tap a card to see
+        everything it includes.
       </PageHero>
 
       <StudioPricing ctaLabel="See what's included" onChoose={choose} />

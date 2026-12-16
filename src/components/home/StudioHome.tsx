@@ -1,19 +1,19 @@
 import {
   HomeAffordable,
   HomeCta,
+  HomeFacts,
   HomeProcess,
-  HomeServices,
   WhatWeDo,
 } from '@/components/home/iris/HomeSections';
 import { Stage } from '@/components/home/iris/Stage';
 
-/** Homepage: promise, services, pay-after, affordability, CTA. */
+/** Homepage: hero → promise → glass facts → process → affordability → CTA. */
 export function StudioHome() {
   return (
     <>
       <Stage />
       <WhatWeDo />
-      <HomeServices />
+      <HomeFacts />
       <HomeProcess />
       <HomeAffordable />
       <HomeCta />

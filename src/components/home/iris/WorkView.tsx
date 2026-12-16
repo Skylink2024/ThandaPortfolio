@@ -14,7 +14,7 @@ export function WorkView({ cmsProjects = [] }: { cmsProjects?: PublicCmsProject[
 
   return (
     <div>
-      <PageHero kicker="Work" title="Selected work." accent="work">
+      <PageHero kicker="Work" title="Selected work." accent="work" primaryHref="/contact" primaryLabel="Start a project">
         Real projects when photography and the case study are ready. Until then, the ones we can show live here.
       </PageHero>
 

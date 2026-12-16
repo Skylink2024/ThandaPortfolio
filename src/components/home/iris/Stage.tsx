@@ -47,17 +47,20 @@ export function Stage() {
           </h1>
 
           <p
-            className="ion-in mt-[clamp(2.2rem,5vw,3.6rem)] max-w-[22ch] text-[clamp(1.15rem,2vw,1.55rem)] font-medium tracking-[-0.02em] text-white/92"
-            style={delay(1.45)}
+            className="ion-in mt-[clamp(2.2rem,5vw,3.6rem)] max-w-[22ch] text-[clamp(1.15rem,2vw,1.55rem)] font-medium tracking-[-0.02em] text-white [text-shadow:0_2px_28px_rgba(0,0,0,0.75),0_0_40px_rgba(3,3,6,0.55)]"
+            style={delay(0.55)}
           >
             Your website first. You pay when you love it.
           </p>
-          <p className="ion-in mt-3 max-w-[36rem] text-[14px] leading-relaxed text-white/55" style={delay(1.6)}>
-            Modern websites for Cape Town small businesses, designed and built in days, not months. No deposit, no
+          <p
+            className="ion-in mt-3 max-w-[36rem] text-[14px] leading-relaxed text-white/70 [text-shadow:0_1px_18px_rgba(0,0,0,0.7)]"
+            style={delay(0.7)}
+          >
+            Modern websites for Cape Town small businesses — designed and built in days, not months. No deposit. No
             risk.
           </p>
 
-          <div className="ion-in mt-7 flex flex-wrap items-center justify-center gap-x-8 gap-y-3" style={delay(1.7)}>
+          <div className="ion-in mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-3" style={delay(0.85)}>
             {HOME_STATS.map((stat) => (
               <div key={stat.label} className="text-center">
                 <p className="text-[10px] tracking-[0.16em] text-white/40 uppercase">{stat.label}</p>
@@ -66,8 +69,8 @@ export function Stage() {
             ))}
           </div>
 
-          <div className="ion-in mt-8 flex flex-wrap items-center justify-center gap-3" style={delay(1.85)}>
-            <Link href="/build" className="pill pill-light">
+          <div className="ion-in mt-9 flex flex-wrap items-center justify-center gap-3" style={delay(1)}>
+            <Link href="/build" className="pill pill-glass">
               Design my website
             </Link>
             <a href={wa()} target="_blank" rel="noopener noreferrer" className="pill pill-volt">
@@ -80,7 +83,7 @@ export function Stage() {
         <a
           href="#promise"
           className="ion-in absolute bottom-7 left-1/2 -translate-x-1/2 text-[11px] tracking-[0.18em] text-white/40 uppercase hover:text-white/70"
-          style={delay(2)}
+          style={delay(1.15)}
         >
           Scroll
         </a>

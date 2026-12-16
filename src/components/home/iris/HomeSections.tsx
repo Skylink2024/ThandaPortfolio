@@ -1,369 +1,252 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
-import { useRef } from 'react';
-import dynamic from 'next/dynamic';
+import { useState } from 'react';
 import { formatZAR } from '@/lib/format';
-import { HOME_SERVICES, wa } from '@/lib/home-sky';
-import { gsap, MOTION_OK, useGSAP } from '@/lib/gsap';
-import { FlowRibbon } from './FlowRibbon';
+import { wa } from '@/lib/home-sky';
+import { Glass } from '@/components/home/sky/glass';
+import { cn } from '@/lib/cn';
 import { Rise } from './fx';
 
-const ShaderAnimation = dynamic(
-  () => import('@/components/ui/shader-animation').then((mod) => mod.ShaderAnimation),
-  { ssr: false },
-);
-
-/** Atmospheric slides — not website screenshots. Clear copy on the image. */
-const PROCESS_SLIDES = [
+const FACTS = [
   {
-    n: '01',
-    kicker: 'Start here',
-    title: 'Tell me about your business',
-    text: 'WhatsApp me or use the builder. Share your logo, photos, hours and what you sell — that’s enough to begin.',
-    img: '/images/process/01.jpg',
-    alt: 'Calm workspace light',
-    label: 'No deposit',
+    k: 'R0',
+    v: 'deposit',
+    detail: 'Nothing upfront. I start building when you’re ready — you don’t pay to begin.',
   },
   {
-    n: '02',
-    kicker: 'I build first',
-    title: 'You get a real preview',
-    text: 'I design and build your site with no money upfront. Usually within days you open a working link on your phone.',
-    img: '/studio-light.jpg',
-    alt: 'Glass and soft studio light',
-    label: 'Days, not months',
+    k: formatZAR(2500),
+    v: 'websites from',
+    detail: 'Once-off packages for Cape Town small businesses. Clear prices. No monthly trap.',
   },
   {
-    n: '03',
-    kicker: 'We polish it',
-    title: 'Ask for every change',
-    text: 'Tell me what to tweak — colours, copy, photos, layout. We refine together until it feels like your brand.',
-    img: '/hero-cinematic.jpg',
-    alt: 'Cinematic glass detail',
-    label: 'Until you love it',
-  },
-  {
-    n: '04',
-    kicker: 'Then you pay',
-    title: 'Approve — then go live',
-    text: 'Happy? You pay once, the site goes live on your domain, and you own it. If it’s not right, you walk away.',
-    img: '/images/process/04.jpg',
-    alt: 'People celebrating a launch',
-    label: 'Pay after approval',
+    k: '3–10',
+    v: 'days',
+    detail: 'A real preview on your phone in days, not months. Then we polish until you love it.',
   },
 ] as const;
 
-/**
- * Promise — living purple light, matched to the hero ion.
- * Ribbons stay soft so the words stay clear.
- */
+const STEPS = [
+  {
+    n: '01',
+    title: 'Tell me about your business',
+    text: 'WhatsApp me or use the builder. Logo, photos, hours and what you sell — that’s enough to begin.',
+  },
+  {
+    n: '02',
+    title: 'You get a real preview',
+    text: 'I design and build with no money upfront. Usually within days you open a working link on your phone.',
+  },
+  {
+    n: '03',
+    title: 'Ask for every change',
+    text: 'Colours, copy, photos, layout — we refine together until it feels like your brand.',
+  },
+  {
+    n: '04',
+    title: 'Approve — then go live',
+    text: 'Happy? You pay once, the site goes live on your domain, and you own it. Not right? You walk away.',
+  },
+] as const;
+
+/** Promise — same dark room as the hero. One line. Soft glass. */
 export function WhatWeDo() {
   return (
-    <section id="promise" className="promise relative z-10 min-h-[100svh] overflow-hidden">
-      <div className="absolute inset-0 opacity-70">
-        <FlowRibbon className="h-full w-full" intensity={0.7} />
-      </div>
-      <div className="absolute inset-0 opacity-45 mix-blend-screen">
-        <ShaderAnimation
-          className="h-full w-full"
-          tint="#6f80ff"
-          tintMix={0.9}
-          intensity={0.95}
-          speed={0.48}
-          maxDpr={1.25}
-        />
-      </div>
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#030306]/70 via-[#030306]/45 to-[#030306]/85" />
-
-      <div className="relative z-10 flex min-h-[100svh] flex-col items-center justify-center px-5 py-28 text-center md:px-10">
-        <p className="text-[12px] font-medium tracking-[0.22em] text-white/55 uppercase">How we work</p>
+    <section id="promise" className="relative z-10 scroll-mt-24 px-5 py-28 md:px-10 md:py-36">
+      <div className="mx-auto max-w-[820px] text-center">
+        <p className="text-[12px] font-medium tracking-[0.22em] text-white/50 uppercase">How we work</p>
         <Rise>
-          <h2 className="mt-6 max-w-[16ch] text-[clamp(2.8rem,8vw,6.2rem)] leading-[0.96] font-semibold tracking-[-0.05em] text-white [text-shadow:0_2px_40px_rgba(0,0,0,0.55)]">
-            We do the work.
+          <h2 className="mt-6 text-[clamp(2.4rem,6.5vw,4.8rem)] leading-[1.02] font-semibold tracking-[-0.045em] text-white">
+            We build it.
             <br />
-            <span className="font-serif font-normal italic tracking-[-0.03em] text-white">You pay when it’s done.</span>
+            <span className="font-serif font-normal italic tracking-[-0.03em] text-white/95">You approve.</span>
+            <br />
+            Then you pay.
           </h2>
-          <p className="mx-auto mt-7 max-w-[36ch] text-[17px] leading-relaxed text-white/80 md:text-[18px] [text-shadow:0_1px_20px_rgba(0,0,0,0.5)]">
+          <p className="mx-auto mt-7 max-w-[38ch] text-[16px] leading-relaxed text-white/65 md:text-[17px]">
             No deposit. No guessing. A finished website in your hands first — then you decide.
           </p>
-          <ul className="mt-10 flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
-            {[
-              { k: 'R0', v: 'upfront' },
-              { k: 'Days', v: 'not months' },
-              { k: 'You', v: 'approve first' },
-            ].map((item) => (
-              <li key={item.k} className="text-center">
-                <p className="text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.04em] text-white">{item.k}</p>
-                <p className="mt-1 text-[12px] tracking-[0.14em] text-white/55 uppercase">{item.v}</p>
-              </li>
-            ))}
-          </ul>
         </Rise>
       </div>
     </section>
   );
 }
 
-/** Services — matches live site. */
-export function HomeServices() {
-  return (
-    <section id="services" className="relative z-10 scroll-mt-24 px-5 py-24 md:px-10 md:py-32">
-      <div className="mx-auto max-w-[1100px] rounded-[28px] bg-[#030306]/55 px-5 py-10 backdrop-blur-[2px] md:px-10 md:py-12">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p className="text-[12px] font-medium tracking-[0.16em] text-white/50 uppercase">Services</p>
-            <h2 className="mt-4 max-w-[16ch] text-[clamp(1.9rem,3.8vw,3rem)] leading-[1.08] font-semibold tracking-[-0.035em] text-white">
-              What I do
-            </h2>
-          </div>
-          <Link href="/services" className="text-[14px] text-white/70 underline-offset-4 hover:text-white hover:underline">
-            All services →
-          </Link>
-        </div>
+/** Three interactive glass facts — hover / tap reveals the quiet detail. */
+export function HomeFacts() {
+  const [open, setOpen] = useState<number | null>(null);
 
-        <ul className="mt-14 divide-y divide-white/15 border-y border-white/15">
-          {HOME_SERVICES.map((service, i) => (
-            <li key={service.id}>
-              <Rise delay={i * 0.04}>
-                <div className="grid gap-3 py-7 md:grid-cols-[72px_1fr_auto] md:items-baseline md:gap-8">
-                  <span className="font-mono text-[12px] text-white/45">0{i + 1}</span>
-                  <div>
-                    <h3 className="text-[18px] font-semibold tracking-[-0.02em] text-white md:text-[20px]">
-                      {service.title}
-                    </h3>
-                    <p className="mt-1.5 max-w-[52ch] text-[15px] leading-relaxed text-white/70">{service.text}</p>
-                  </div>
-                  <span className="text-[13px] text-white/55 md:justify-self-end">
-                    {service.fromPrice != null ? `From ${formatZAR(service.fromPrice)}` : 'Ask'}
-                  </span>
-                </div>
-              </Rise>
-            </li>
-          ))}
+  return (
+    <section id="facts" className="relative z-10 scroll-mt-24 px-5 py-16 md:px-10 md:py-24">
+      <div className="mx-auto max-w-[1100px]">
+        <ul className="grid gap-4 md:grid-cols-3 md:gap-5">
+          {FACTS.map((fact, i) => {
+            const active = open === i;
+            return (
+              <li key={fact.v}>
+                <Rise delay={i * 0.05}>
+                  <button
+                    type="button"
+                    aria-expanded={active}
+                    onClick={() => setOpen(active ? null : i)}
+                    onMouseEnter={() => setOpen(i)}
+                    onMouseLeave={() => setOpen(null)}
+                    className="group w-full text-left"
+                  >
+                    <Glass
+                      tilt={4}
+                      className={cn(
+                        'glass-studio min-h-[168px] rounded-[28px] p-7 transition-[border-color,background] duration-500 md:min-h-[188px] md:p-8',
+                        active && 'glass-studio-on',
+                      )}
+                    >
+                      <p className="text-[11px] tracking-[0.16em] text-white/45 uppercase">{fact.v}</p>
+                      <p className="mt-3 text-[clamp(2rem,4vw,2.75rem)] font-semibold tracking-[-0.04em] text-white">
+                        {fact.k}
+                      </p>
+                      <p
+                        className={cn(
+                          'mt-4 max-w-[28ch] text-[14px] leading-relaxed text-white/70 transition-opacity duration-500',
+                          active ? 'opacity-100' : 'opacity-0 md:opacity-70 md:group-hover:opacity-100',
+                        )}
+                      >
+                        {fact.detail}
+                      </p>
+                    </Glass>
+                  </button>
+                </Rise>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>
   );
 }
 
-/** How pay-after works — auto carousel with atmosphere photos + clear copy on the image. */
+/** How pay-after works — four glass steps, quiet interaction. */
 export function HomeProcess() {
-  const track = useRef<HTMLDivElement>(null);
-
-  useGSAP(() => {
-    const el = track.current;
-    if (!el) return;
-    const mm = gsap.matchMedia();
-    mm.add(MOTION_OK, () => {
-      gsap.from(el.children, {
-        opacity: 0,
-        y: 28,
-        stagger: 0.08,
-        duration: 0.9,
-        ease: 'expo.out',
-        scrollTrigger: { trigger: el, start: 'top 80%', once: true },
-      });
-
-      let down = false;
-      let paused = false;
-      let startX = 0;
-      let startScroll = 0;
-      let resumeTimer = 0;
-
-      const pauseAuto = (ms = 5000) => {
-        paused = true;
-        window.clearTimeout(resumeTimer);
-        resumeTimer = window.setTimeout(() => {
-          paused = false;
-        }, ms);
-      };
-
-      const onDown = (e: PointerEvent) => {
-        if (e.pointerType === 'touch') return;
-        down = true;
-        pauseAuto(8000);
-        startX = e.clientX;
-        startScroll = el.scrollLeft;
-        el.setPointerCapture(e.pointerId);
-        el.classList.add('is-dragging');
-      };
-      const onMove = (e: PointerEvent) => {
-        if (!down) return;
-        el.scrollLeft = startScroll - (e.clientX - startX);
-      };
-      const onUp = () => {
-        down = false;
-        el.classList.remove('is-dragging');
-      };
-      const onWheel = () => pauseAuto(6000);
-      const onEnter = () => {
-        paused = true;
-        window.clearTimeout(resumeTimer);
-      };
-      const onLeave = () => {
-        pauseAuto(2500);
-      };
-
-      let visible = false;
-      const io = new IntersectionObserver(
-        (entries) => {
-          visible = entries[0]?.isIntersecting ?? false;
-        },
-        { threshold: 0.35 },
-      );
-      io.observe(el);
-
-      const tick = window.setInterval(() => {
-        if (!visible || paused || down || document.hidden) return;
-        const slides = Array.from(el.children) as HTMLElement[];
-        if (slides.length < 2) return;
-        const center = el.scrollLeft + el.clientWidth / 2;
-        let index = 0;
-        let best = Infinity;
-        slides.forEach((slide, i) => {
-          const mid = slide.offsetLeft + slide.offsetWidth / 2;
-          const d = Math.abs(mid - center);
-          if (d < best) {
-            best = d;
-            index = i;
-          }
-        });
-        const next = slides[(index + 1) % slides.length]!;
-        el.scrollTo({ left: next.offsetLeft - (el.clientWidth - next.offsetWidth) / 2, behavior: 'smooth' });
-      }, 4200);
-
-      el.addEventListener('pointerdown', onDown);
-      el.addEventListener('pointermove', onMove);
-      el.addEventListener('pointerup', onUp);
-      el.addEventListener('pointercancel', onUp);
-      el.addEventListener('wheel', onWheel, { passive: true });
-      el.addEventListener('pointerenter', onEnter);
-      el.addEventListener('pointerleave', onLeave);
-
-      return () => {
-        window.clearInterval(tick);
-        window.clearTimeout(resumeTimer);
-        io.disconnect();
-        el.removeEventListener('pointerdown', onDown);
-        el.removeEventListener('pointermove', onMove);
-        el.removeEventListener('pointerup', onUp);
-        el.removeEventListener('pointercancel', onUp);
-        el.removeEventListener('wheel', onWheel);
-        el.removeEventListener('pointerenter', onEnter);
-        el.removeEventListener('pointerleave', onLeave);
-      };
-    });
-    return () => mm.revert();
-  });
+  const [active, setActive] = useState(0);
 
   return (
-    <section id="process" className="relative z-10 scroll-mt-24 py-16 md:py-24">
-      <div className="mx-auto max-w-[1100px] px-5 md:px-10">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div className="max-w-[640px]">
-            <p className="text-[12px] font-medium tracking-[0.16em] text-white/50 uppercase">Process</p>
-            <h2 className="mt-4 text-[clamp(2rem,4.4vw,3.6rem)] leading-[1.05] font-semibold tracking-[-0.04em] text-white">
-              How pay-after works
-            </h2>
-            <p className="mt-4 text-[16px] leading-relaxed text-white/70">
-              Four clear steps. You see the site before you spend a cent.
-            </p>
-          </div>
-          <p className="hidden text-[13px] text-white/40 md:block">Auto-plays · drag to explore</p>
+    <section id="process" className="relative z-10 scroll-mt-24 px-5 py-20 md:px-10 md:py-28">
+      <div className="mx-auto max-w-[1100px]">
+        <div className="max-w-[560px]">
+          <p className="text-[12px] font-medium tracking-[0.16em] text-white/50 uppercase">Process</p>
+          <h2 className="mt-4 text-[clamp(2rem,4.4vw,3.4rem)] leading-[1.05] font-semibold tracking-[-0.04em] text-white">
+            How pay-after works
+          </h2>
+          <p className="mt-4 text-[16px] leading-relaxed text-white/65">
+            Four clear steps. You see the site before you spend a cent.
+          </p>
         </div>
-      </div>
 
-      <div ref={track} className="proc-carousel mt-12 md:mt-16" aria-label="Pay-after steps carousel">
-        {PROCESS_SLIDES.map((slide) => (
-          <article key={slide.n} className="proc-slide">
-            <div className="proc-slide-frame">
-              <div className="relative aspect-[16/10]">
-                <Image
-                  src={slide.img}
-                  alt={slide.alt}
-                  fill
-                  sizes="(min-width: 768px) 720px, 85vw"
-                  className="object-cover"
-                  draggable={false}
-                />
-                <div className="proc-slide-veil" />
-                <div className="proc-slide-copy">
-                  <div className="flex items-center justify-between gap-3">
-                    <p className="font-mono text-[12px] tracking-[0.18em] text-white/80">
-                      {slide.n} · {slide.kicker}
-                    </p>
-                    <span className="rounded-full border border-white/25 bg-black/35 px-3 py-1 text-[11px] tracking-[0.12em] text-white uppercase backdrop-blur-md">
-                      {slide.label}
-                    </span>
-                  </div>
-                  <h3 className="mt-4 max-w-[18ch] text-[clamp(1.65rem,3.2vw,2.3rem)] leading-[1.08] font-semibold tracking-[-0.035em] text-white">
-                    {slide.title}
-                  </h3>
-                  <p className="mt-3 max-w-[42ch] text-[15px] leading-relaxed text-white/85 md:text-[16px]">{slide.text}</p>
-                </div>
-              </div>
-            </div>
-          </article>
-        ))}
+        <ol className="mt-12 grid gap-3 md:mt-16 md:grid-cols-2 md:gap-4">
+          {STEPS.map((step, i) => {
+            const on = active === i;
+            return (
+              <li key={step.n}>
+                <Rise delay={i * 0.04}>
+                  <button
+                    type="button"
+                    onClick={() => setActive(i)}
+                    onFocus={() => setActive(i)}
+                    onMouseEnter={() => setActive(i)}
+                    className="w-full text-left"
+                    aria-current={on ? 'step' : undefined}
+                  >
+                    <Glass
+                      tilt={3}
+                      className={cn(
+                        'glass-studio rounded-[28px] p-6 transition duration-500 md:p-7',
+                        on ? 'glass-studio-on' : 'opacity-80 hover:opacity-100',
+                      )}
+                    >
+                      <p className="font-mono text-[12px] tracking-[0.18em] text-[#b6abff]/90">{step.n}</p>
+                      <h3 className="mt-3 text-[18px] font-semibold tracking-[-0.025em] text-white md:text-[20px]">
+                        {step.title}
+                      </h3>
+                      <p
+                        className={cn(
+                          'mt-2.5 max-w-[42ch] text-[14px] leading-relaxed text-white/65 transition-opacity duration-500 md:text-[15px]',
+                          on ? 'opacity-100' : 'opacity-70',
+                        )}
+                      >
+                        {step.text}
+                      </p>
+                    </Glass>
+                  </button>
+                </Rise>
+              </li>
+            );
+          })}
+        </ol>
       </div>
     </section>
   );
 }
 
-/** Soft affordability beat — no price cards. */
+/** Soft affordability — points to plans, no price grid. */
 export function HomeAffordable() {
   return (
-    <section id="affordable" className="relative z-10 scroll-mt-24 px-5 py-28 md:px-10 md:py-36">
-      <div className="mx-auto max-w-[820px] text-center">
-        <p className="text-[12px] font-medium tracking-[0.16em] text-white/50 uppercase">Simple pricing</p>
+    <section id="affordable" className="relative z-10 scroll-mt-24 px-5 py-20 md:px-10 md:py-28">
+      <div className="mx-auto max-w-[720px]">
         <Rise>
-          <h2 className="mt-5 text-[clamp(2.2rem,5vw,4rem)] leading-[1.05] font-semibold tracking-[-0.04em] text-white">
-            A proper website shouldn’t cost a fortune.
-          </h2>
-          <p className="mx-auto mt-6 max-w-[42ch] text-[16px] leading-relaxed text-white/70 md:text-[17px]">
-            Once-off packages from {formatZAR(2500)}. No deposit. No monthly trap. You only pay when you approve the
-            design — and every Rand stays clear before you start.
-          </p>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-            <Link href="/packages" className="pill pill-light">
-              See plans
-            </Link>
-            <a href={wa('Hi Thanda, I’d like a simple quote for my business website.')} target="_blank" rel="noopener noreferrer" className="pill pill-volt">
-              Ask for a quote
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          </div>
+          <Glass tilt={3} className="glass-studio rounded-[32px] px-7 py-10 text-center md:px-12 md:py-12">
+            <p className="text-[12px] font-medium tracking-[0.16em] text-white/50 uppercase">Simple pricing</p>
+            <h2 className="mt-5 text-[clamp(1.85rem,4vw,2.8rem)] leading-[1.08] font-semibold tracking-[-0.04em] text-white">
+              A proper website shouldn’t cost a fortune.
+            </h2>
+            <p className="mx-auto mt-5 max-w-[40ch] text-[15px] leading-relaxed text-white/65 md:text-[16px]">
+              Once-off from {formatZAR(2500)}. No deposit. You only pay when you approve — and every Rand is clear
+              before you start.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <Link href="/packages" className="pill pill-glass">
+                See plans
+              </Link>
+              <a
+                href={wa('Hi Thanda, I’d like a simple quote for my business website.')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="pill pill-volt"
+              >
+                Ask for a quote
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </div>
+          </Glass>
         </Rise>
       </div>
     </section>
   );
 }
 
-/** Closing call to action. */
+/** Closing call — glass panel, same CTA language as the hero. */
 export function HomeCta() {
   return (
-    <section id="start" className="relative z-10 scroll-mt-24 px-5 py-28 md:px-10 md:py-36">
-      <div className="mx-auto max-w-[720px] text-center">
-        <p className="text-[12px] font-medium tracking-[0.16em] text-white/50 uppercase">Start a project</p>
+    <section id="start" className="relative z-10 scroll-mt-24 px-5 py-24 md:px-10 md:py-32">
+      <div className="mx-auto max-w-[720px]">
         <Rise>
-          <h2 className="mt-5 text-[clamp(2.2rem,4.6vw,3.8rem)] leading-[1.05] font-semibold tracking-[-0.04em] text-white">
-            Ready to see your website before you pay?
-          </h2>
-          <p className="mx-auto mt-5 max-w-[40ch] text-[16px] leading-relaxed text-white/70">
-            Design it now or send me a message. I usually reply the same day. Mon–Fri 08:00–17:00, Sat 09:00–13:00
-            SAST.
-          </p>
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-            <Link href="/build" className="pill pill-light">
-              Design my website
-            </Link>
-            <a href={wa()} target="_blank" rel="noopener noreferrer" className="pill pill-volt">
-              WhatsApp me
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          </div>
+          <Glass tilt={3} className="glass-studio glass-studio-on rounded-[32px] px-7 py-12 text-center md:px-12 md:py-14">
+            <p className="text-[12px] font-medium tracking-[0.16em] text-white/50 uppercase">Start a project</p>
+            <h2 className="mt-5 text-[clamp(2rem,4.4vw,3.2rem)] leading-[1.06] font-semibold tracking-[-0.04em] text-white">
+              Ready to see your website before you pay?
+            </h2>
+            <p className="mx-auto mt-5 max-w-[38ch] text-[15px] leading-relaxed text-white/65 md:text-[16px]">
+              Design it now or send a message. I usually reply the same day. Mon–Fri 08:00–17:00, Sat 09:00–13:00
+              SAST.
+            </p>
+            <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+              <Link href="/build" className="pill pill-glass">
+                Design my website
+              </Link>
+              <a href={wa()} target="_blank" rel="noopener noreferrer" className="pill pill-volt">
+                WhatsApp me
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </div>
+          </Glass>
         </Rise>
       </div>
     </section>

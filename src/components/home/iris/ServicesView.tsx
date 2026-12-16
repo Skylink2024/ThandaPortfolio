@@ -59,9 +59,15 @@ export function ServicesView() {
 
   return (
     <div ref={root}>
-      <PageHero kicker="Services" title="Everything your business needs online." accent="online">
-        Websites, shops, Google and care — built so Cape Town customers can find you and get in touch. Ask about any of them on WhatsApp, or
-        pick a plan that bundles them.
+      <PageHero
+        kicker="Services"
+        title="Everything your business needs online."
+        accent="online"
+        primaryHref="/packages"
+        primaryLabel="See plans"
+      >
+        Websites, shops, Google and care — built so Cape Town customers can find you and get in touch. Ask about any of
+        them on WhatsApp, or pick a plan that bundles them.
       </PageHero>
 
       <div className="mx-auto grid max-w-[1240px] gap-10 px-5 pb-24 md:px-10 lg:grid-cols-[230px_1fr]">
