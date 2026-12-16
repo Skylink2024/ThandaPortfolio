@@ -1083,6 +1083,15 @@ html.has-cursor textarea {
     linear-gradient(165deg, rgba(28, 24, 58, 0.97), rgba(9, 9, 22, 0.98));
 }
 
+.stack-dim {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #04040c;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .stack-n {
   font-size: clamp(3.4rem, 7vw, 6rem);
   font-weight: 700;

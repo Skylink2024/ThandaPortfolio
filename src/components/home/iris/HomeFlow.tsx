@@ -320,12 +320,9 @@ export function Process() {
         cards.forEach((card, i) => {
           const next = cards[i + 1];
           if (!next) return;
-          gsap.to(card, {
-            scale: 0.9 + i * 0.015,
-            filter: 'brightness(0.45) blur(2px)',
-            ease: 'none',
-            scrollTrigger: { trigger: next, start: 'top 85%', end: 'top 20%', scrub: true },
-          });
+          const scroll = { trigger: next, start: 'top 85%', end: 'top 20%', scrub: true };
+          gsap.to(card, { scale: 0.9 + i * 0.015, ease: 'none', scrollTrigger: scroll });
+          gsap.to(card.querySelector('.stack-dim'), { opacity: 0.6, ease: 'none', scrollTrigger: scroll });
         });
       });
       return () => mm.revert();
@@ -357,6 +354,7 @@ export function Process() {
                 </div>
                 <h3 className="mt-auto text-[clamp(2rem,4vw,3.4rem)] font-semibold tracking-[-0.04em] text-white">{step.title}</h3>
                 <p className="mt-2 max-w-[40ch] text-[15px] leading-relaxed text-white/65">{step.text}</p>
+                <span className="stack-dim" aria-hidden="true" />
               </Glass>
             </li>
           ))}
