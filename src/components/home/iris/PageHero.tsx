@@ -6,14 +6,9 @@ import { wa } from '@/lib/home-sky';
 import { cn } from '@/lib/cn';
 import { Rise, SplitTitle } from './fx';
 import { NeonHero } from './NeonHero';
+import { SiteCarousel } from './SiteCarousel';
 
-const HERO_IMAGE: Partial<Record<'services' | 'plans' | 'about' | 'default', string>> = {
-  services: '/heroes/services-hero.jpg',
-  plans: '/heroes/plans-hero.jpg',
-  about: '/heroes/about-hero.jpg',
-};
-
-/** Opening of an inner page — clear tech photo + neon field under the header. */
+/** Opening of an inner page — neon field under the header; services get a cycling site gallery. */
 export function PageHero({
   kicker,
   title,
@@ -37,24 +32,24 @@ export function PageHero({
   after?: ReactNode;
   compact?: boolean;
 }) {
-  const image = HERO_IMAGE[tone];
+  const showCarousel = tone === 'services';
 
   return (
     <header
       className={cn(
         'page-hero relative overflow-hidden px-5 md:px-10',
         compact ? 'pb-10 md:pb-14' : 'pb-16 md:pb-24',
-        after ? 'min-h-0' : 'min-h-[min(78svh,760px)]',
+        after ? 'min-h-0' : 'min-h-[min(72svh,700px)]',
       )}
     >
       <NeonHero tone={tone} />
       <div
         className={cn(
-          'relative z-[1] mx-auto grid max-w-[1240px] gap-10 pt-[7.5rem] md:items-center md:gap-12 md:pt-36',
-          image ? 'md:grid-cols-12' : '',
+          'relative z-[1] mx-auto grid max-w-[1240px] gap-10 pt-[7.5rem] md:items-center md:gap-14 md:pt-36',
+          showCarousel && 'md:grid-cols-12',
         )}
       >
-        <div className={cn(image ? 'md:col-span-6 lg:col-span-5' : 'max-w-[48rem]')}>
+        <div className={cn(showCarousel ? 'md:col-span-5 lg:col-span-5' : 'max-w-[42rem]')}>
           <p className="kicker">{kicker}</p>
           <SplitTitle
             as="h1"
@@ -62,10 +57,10 @@ export function PageHero({
             delay={0.12}
             text={title}
             accent={accent}
-            className="mt-5 max-w-[14ch] text-[clamp(2.6rem,7vw,5.8rem)] leading-[0.94] font-semibold tracking-[-0.05em] text-white [text-shadow:0_2px_40px_rgba(5,4,14,0.75)]"
+            className="mt-5 max-w-[14ch] text-[clamp(2.6rem,7vw,5.6rem)] leading-[0.94] font-semibold tracking-[-0.05em] text-white [text-shadow:0_2px_40px_rgba(5,4,14,0.75)]"
           />
           {children ? (
-            <Rise delay={0.35} className="mt-6 max-w-[46ch] text-[16px] leading-relaxed text-white/78 md:text-[17px]">
+            <Rise delay={0.35} className="mt-6 max-w-[42ch] text-[16px] leading-relaxed text-white/78 md:text-[17px]">
               {children}
             </Rise>
           ) : null}
@@ -91,12 +86,9 @@ export function PageHero({
           ) : null}
         </div>
 
-        {image ? (
-          <Rise delay={0.28} className="md:col-span-6 lg:col-span-7">
-            <figure className="hero-shot">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={image} alt="" className="hero-shot__img" />
-            </figure>
+        {showCarousel ? (
+          <Rise delay={0.25} className="md:col-span-7">
+            <SiteCarousel />
           </Rise>
         ) : null}
       </div>

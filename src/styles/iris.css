@@ -2594,32 +2594,143 @@ html.has-cursor textarea {
   }
 }
 
-/* Clear, visible hero photograph — not buried under wash */
-.hero-shot {
+/* Services hero — cycling website screenshots */
+.site-carousel {
   position: relative;
-  margin: 0;
-  aspect-ratio: 5 / 4;
+}
+
+.site-carousel__frame {
+  position: relative;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
-  border: 1px solid rgba(182, 171, 255, 0.28);
+  background: #0a0818;
+  border: 1px solid rgba(182, 171, 255, 0.3);
   box-shadow:
-    0 0 0 1px rgba(111, 128, 255, 0.1),
-    0 24px 60px rgba(0, 0, 0, 0.45),
-    0 0 50px rgba(111, 128, 255, 0.28);
+    0 0 0 1px rgba(111, 128, 255, 0.08),
+    0 28px 70px rgba(0, 0, 0, 0.5),
+    0 0 48px rgba(111, 128, 255, 0.22);
 }
 
-@media (min-width: 768px) {
-  .hero-shot {
-    aspect-ratio: 16 / 11;
-    min-height: 340px;
-  }
-}
-
-.hero-shot__img {
-  display: block;
+.site-carousel__img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: left top;
+}
+
+.site-carousel__chrome {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  background: linear-gradient(180deg, rgba(5, 4, 14, 0.05), transparent 30%, transparent 75%, rgba(5, 4, 14, 0.2));
+}
+
+.site-carousel__dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 1rem;
+}
+
+.site-carousel__dots button {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  transition:
+    background-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.site-carousel__dots button.is-on {
+  background: #cdd8ff;
+  transform: scale(1.25);
+  box-shadow: 0 0 12px rgba(111, 128, 255, 0.7);
+}
+
+/* Plans — simple, clean list */
+.plans-clean-list {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.plans-clean-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.35rem 1.5rem;
+  align-items: baseline;
+  width: 100%;
+  padding: 1.35rem 0;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.5);
+  transition:
+    color 0.3s ease,
+    padding-left 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 640px) {
+  .plans-clean-row {
+    grid-template-columns: 1.4fr 1fr auto;
+    align-items: center;
+  }
+}
+
+.plans-clean-row:hover,
+.plans-clean-row.is-on {
+  color: #fff;
+  padding-left: 0.4rem;
+}
+
+.plans-clean-name {
+  font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.plans-clean-name em {
+  margin-left: 0.65rem;
+  font-family: var(--font-serif, Georgia, serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.78em;
+  color: var(--color-ember);
+  letter-spacing: 0;
+}
+
+.plans-clean-meta {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.plans-clean-row.is-on .plans-clean-meta {
+  color: rgba(205, 216, 255, 0.7);
+}
+
+.plans-clean-price {
+  grid-column: 2;
+  grid-row: 1;
+  font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: rgba(182, 171, 255, 0.75);
+}
+
+@media (min-width: 640px) {
+  .plans-clean-price {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+.plans-clean-row.is-on .plans-clean-price {
+  color: var(--color-ember-soft);
+  text-shadow: 0 0 18px rgba(232, 201, 138, 0.35);
 }
 
 /* Plans — compact folds + visual price panel */
