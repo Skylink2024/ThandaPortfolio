@@ -66,11 +66,11 @@ html.has-cursor textarea {
 .bd-neon-wash {
   inset: 0;
   background:
-    radial-gradient(80% 60% at 50% 28%, rgba(111, 128, 255, 0.42), transparent 70%),
-    radial-gradient(65% 50% at 50% 72%, rgba(90, 109, 255, 0.3), transparent 72%),
-    radial-gradient(50% 40% at 15% 60%, rgba(140, 110, 255, 0.16), transparent 70%),
-    radial-gradient(45% 35% at 88% 40%, rgba(90, 160, 255, 0.12), transparent 68%),
-    linear-gradient(180deg, #0a0820 0%, #07061a 45%, #05040e 100%);
+    radial-gradient(85% 65% at 50% 22%, rgba(111, 128, 255, 0.5), transparent 68%),
+    radial-gradient(70% 55% at 50% 70%, rgba(90, 109, 255, 0.36), transparent 72%),
+    radial-gradient(55% 45% at 12% 55%, rgba(140, 110, 255, 0.2), transparent 70%),
+    radial-gradient(50% 40% at 90% 38%, rgba(90, 160, 255, 0.16), transparent 68%),
+    linear-gradient(180deg, #0c0a28 0%, #08061c 45%, #05040e 100%);
 }
 
 .bd-neon-glow {
@@ -1414,12 +1414,13 @@ html.has-cursor textarea {
   display: flex;
   justify-content: space-between;
   overflow: hidden;
-  margin: 40px -0.02em -0.18em;
+  margin: 48px 0 0;
+  padding-bottom: 0.04em;
   font-size: clamp(5rem, 24vw, 24rem);
   font-weight: 700;
-  line-height: 0.85;
+  line-height: 0.82;
   letter-spacing: -0.04em;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(140, 120, 255, 0.2));
+  background: linear-gradient(180deg, #fff 0%, rgba(205, 216, 255, 0.85) 55%, rgba(111, 128, 255, 0.35) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
