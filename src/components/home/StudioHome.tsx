@@ -1,24 +1,14 @@
-import {
-  HomeCta,
-  HomeMeet,
-  HomePrices,
-  HomeProcess,
-  HomeServices,
-  HomeWork,
-  WhatWeDo,
-} from '@/components/home/iris/HomeSections';
+import { HomeCta, HomePrices, HomeProcess, HomeServices, WhatWeDo } from '@/components/home/iris/HomeSections';
 import { Stage } from '@/components/home/iris/Stage';
 
-/** Homepage mirrored from brikeweb.co.za — work, services, process, Thanda, prices, CTA. */
+/** Homepage: promise, services, pay-after journey, prices, CTA. */
 export function StudioHome() {
   return (
     <>
       <Stage />
       <WhatWeDo />
-      <HomeWork />
       <HomeServices />
       <HomeProcess />
-      <HomeMeet />
       <HomePrices />
       <HomeCta />
     </>

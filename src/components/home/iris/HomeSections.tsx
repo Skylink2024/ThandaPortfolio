@@ -2,126 +2,107 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { useRef } from 'react';
 import { StudioPricing } from '@/components/home/StudioPricing';
-import { DeviceFrame } from '@/components/ui/DeviceFrame';
-import { MiniSite } from '@/components/home/MiniSite';
-import { exampleDesigns } from '@/components/home/exampleDesigns';
 import { formatZAR } from '@/lib/format';
 import { HOME_SERVICES, wa } from '@/lib/home-sky';
 import { homePlans } from '@/lib/studio-plans';
-import { namedProjects } from '@data/projects';
-import { site } from '@data/site';
-import { EXAMPLES, STEPS } from './icons';
+import { gsap, MOTION_OK, useGSAP } from '@/lib/gsap';
+import { STEPS } from './icons';
 import { Rise } from './fx';
 
-const oceanFade = exampleDesigns[0]!;
-const featuredWork = namedProjects().filter((p) => p.featured).slice(0, 3);
+const PROCESS_SCENES = [
+  {
+    ...STEPS[0]!,
+    img: '/images/process/01.jpg',
+    alt: 'A calm workspace — where the conversation begins',
+    kicker: 'Share the story',
+  },
+  {
+    ...STEPS[1]!,
+    img: '/images/process/02.jpg',
+    alt: 'Colour and craft — your site taking shape',
+    kicker: 'Watch it appear',
+  },
+  {
+    ...STEPS[2]!,
+    img: '/images/process/03.jpg',
+    alt: 'Reviewing the details together',
+    kicker: 'Shape it with me',
+  },
+  {
+    ...STEPS[3]!,
+    img: '/images/process/04.jpg',
+    alt: 'A team celebrating the launch',
+    kicker: 'Then it goes live',
+  },
+] as const;
 
-/** What we do — live site statement + visual. */
+/** The promise — full-bleed atmosphere, not a mockup. */
 export function WhatWeDo() {
+  const root = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(MOTION_OK, () => {
+        gsap.fromTo(
+          '.promise-img',
+          { scale: 1.12, yPercent: -4 },
+          {
+            scale: 1,
+            yPercent: 4,
+            ease: 'none',
+            scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: true },
+          },
+        );
+        gsap.fromTo(
+          '.promise-veil',
+          { opacity: 0.35 },
+          {
+            opacity: 0.72,
+            ease: 'none',
+            scrollTrigger: { trigger: root.current, start: 'top 70%', end: 'center center', scrub: true },
+          },
+        );
+      });
+      return () => mm.revert();
+    },
+    { scope: root },
+  );
+
   return (
-    <section id="what" className="relative scroll-mt-24 px-5 py-28 md:px-10 md:py-36">
-      <div className="mx-auto grid max-w-[1100px] items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-        <div>
-          <p className="text-[12px] font-medium tracking-[0.16em] text-white/40 uppercase">What we do</p>
+    <section ref={root} id="promise" className="promise relative z-10 min-h-[100svh] overflow-hidden">
+      <div className="absolute inset-0">
+        <Image
+          src="/images/studio-blue.webp"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="promise-img object-cover"
+        />
+        <div className="promise-veil absolute inset-0 bg-gradient-to-b from-[#030306]/30 via-[#030306]/55 to-[#030306]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(3,3,6,0.55)_70%,#030306_100%)]" />
+      </div>
+
+      <div className="relative z-10 flex min-h-[100svh] flex-col justify-end px-5 pb-20 md:px-10 md:pb-28">
+        <div className="mx-auto w-full max-w-[1100px]">
+          <p className="text-[12px] font-medium tracking-[0.2em] text-white/45 uppercase">The promise</p>
           <Rise>
-            <h2 className="mt-5 text-[clamp(2rem,4.2vw,3.4rem)] leading-[1.08] font-semibold tracking-[-0.035em] text-white">
-              Your website first. You pay when you love it.
+            <h2 className="mt-5 max-w-[14ch] text-[clamp(2.6rem,7vw,5.6rem)] leading-[0.98] font-semibold tracking-[-0.045em] text-white">
+              See it.
+              <br />
+              Love it.
+              <br />
+              <span className="font-serif font-normal italic tracking-[-0.03em] text-white/90">Then pay.</span>
             </h2>
-            <p className="mt-6 max-w-[48ch] text-[16px] leading-relaxed text-white/60">
-              Menus, hours, maps, WhatsApp and booking — on a site that looks right on a phone. You approve the
-              design first. You only pay when you love it.
+            <p className="mt-7 max-w-[38ch] text-[16px] leading-relaxed text-white/65 md:text-[18px]">
+              A website built for your business — on a phone, on a laptop, ready for real customers. No deposit. No
+              guessing. You only spend when it feels right.
             </p>
           </Rise>
         </div>
-
-        <Rise delay={0.08}>
-          <div className="relative">
-            <DeviceFrame device="desktop" url="yourbusiness.co.za" className="border-white/10 bg-[#0a0a12] shadow-[0_30px_80px_-40px_rgba(80,100,255,0.55)]">
-              <MiniSite design={oceanFade} />
-            </DeviceFrame>
-            <p className="mt-3 text-center text-[12px] text-white/40">
-              Ocean Fade Barbers · Example design
-            </p>
-          </div>
-        </Rise>
-      </div>
-    </section>
-  );
-}
-
-/** Selected work from the live site — with real covers. */
-export function HomeWork() {
-  return (
-    <section id="work" className="relative scroll-mt-24 px-5 py-24 md:px-10 md:py-32">
-      <div className="mx-auto max-w-[1100px]">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p className="text-[12px] font-medium tracking-[0.16em] text-white/40 uppercase">Selected work</p>
-            <h2 className="mt-4 text-[clamp(1.9rem,3.8vw,3rem)] leading-[1.08] font-semibold tracking-[-0.035em] text-white">
-              Recent work
-            </h2>
-          </div>
-          <Link href="/work" className="text-[14px] text-white/55 underline-offset-4 hover:text-white hover:underline">
-            All work →
-          </Link>
-        </div>
-
-        <ul className="mt-14 grid gap-8 md:grid-cols-3">
-          {featuredWork.map((project, i) => (
-            <li key={project.slug}>
-              <Rise delay={i * 0.05}>
-                <a
-                  href={project.liveUrl || `/work/${project.slug}`}
-                  target={project.liveUrl ? '_blank' : undefined}
-                  rel={project.liveUrl ? 'noopener noreferrer' : undefined}
-                  className="group block"
-                >
-                  <div className="relative aspect-[4/3] overflow-hidden border border-white/10 bg-white/5">
-                    <Image
-                      src={project.cover}
-                      alt={`${project.name} website`}
-                      fill
-                      sizes="(min-width: 768px) 33vw, 100vw"
-                      className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
-                    />
-                  </div>
-                  <div className="mt-4 flex items-start justify-between gap-3">
-                    <div>
-                      <h3 className="text-[17px] font-semibold tracking-[-0.02em] text-white">{project.name}</h3>
-                      <p className="mt-1 line-clamp-2 text-[13px] leading-relaxed text-white/50">{project.summary}</p>
-                    </div>
-                    <span className="shrink-0 text-[11px] tracking-[0.12em] text-white/35 uppercase">
-                      {project.category || 'Website'}
-                    </span>
-                  </div>
-                </a>
-              </Rise>
-            </li>
-          ))}
-        </ul>
-
-        {/* Atmosphere strip — real images, not letters */}
-        <ul className="mt-16 grid grid-cols-2 gap-3 md:grid-cols-5 md:gap-4">
-          {EXAMPLES.map((ex, i) => (
-            <li key={ex.name} className={i === 4 ? 'hidden md:block' : undefined}>
-              <div className="relative aspect-[3/4] overflow-hidden border border-white/10">
-                <Image
-                  src={ex.img}
-                  alt=""
-                  fill
-                  sizes="20vw"
-                  className="object-cover opacity-80 transition-opacity duration-500 hover:opacity-100"
-                />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-3">
-                  <p className="text-[12px] font-medium text-white">{ex.name}</p>
-                  <p className="text-[11px] text-white/55">{ex.kind}</p>
-                </div>
-              </div>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-3 text-[12px] text-white/35">Example looks — fictional businesses, not client work.</p>
       </div>
     </section>
   );
@@ -169,90 +150,88 @@ export function HomeServices() {
   );
 }
 
-/** How pay-after works — live site process. */
+/** How pay-after works — cinematic image journey. */
 export function HomeProcess() {
+  const root = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(MOTION_OK, () => {
+        gsap.utils.toArray<HTMLElement>('.proc-scene').forEach((scene) => {
+          const img = scene.querySelector('.proc-scene-img');
+          if (!img) return;
+          gsap.fromTo(
+            img,
+            { scale: 1.08 },
+            {
+              scale: 1,
+              ease: 'none',
+              scrollTrigger: { trigger: scene, start: 'top bottom', end: 'bottom top', scrub: true },
+            },
+          );
+          gsap.from(scene.querySelectorAll('.proc-scene-in'), {
+            y: 36,
+            opacity: 0,
+            duration: 1,
+            stagger: 0.08,
+            ease: 'expo.out',
+            scrollTrigger: { trigger: scene, start: 'top 72%', once: true },
+          });
+        });
+      });
+      return () => mm.revert();
+    },
+    { scope: root },
+  );
+
   return (
-    <section id="process" className="relative scroll-mt-24 px-5 py-24 md:px-10 md:py-32">
-      <div className="mx-auto max-w-[1100px]">
+    <section ref={root} id="process" className="relative scroll-mt-24 py-16 md:py-24">
+      <div className="mx-auto max-w-[1100px] px-5 md:px-10">
         <div className="max-w-[640px]">
           <p className="text-[12px] font-medium tracking-[0.16em] text-white/40 uppercase">Process</p>
-          <h2 className="mt-4 text-[clamp(1.9rem,3.8vw,3rem)] leading-[1.08] font-semibold tracking-[-0.035em] text-white">
+          <h2 className="mt-4 text-[clamp(2rem,4.4vw,3.6rem)] leading-[1.05] font-semibold tracking-[-0.04em] text-white">
             How pay-after works
           </h2>
-          <p className="mt-4 text-[15px] leading-relaxed text-white/55">
+          <p className="mt-4 text-[16px] leading-relaxed text-white/55">
             You see your website before you spend a cent.
           </p>
         </div>
+      </div>
 
-        <ol className="mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-          {STEPS.map((step, i) => (
-            <li key={step.n}>
-              <Rise delay={i * 0.05}>
-                <span className="font-mono text-[12px] text-white/35">{step.n}</span>
-                <h3 className="mt-3 text-[18px] leading-snug font-semibold tracking-[-0.02em] text-white">
+      <ol className="mt-14 space-y-8 md:mt-20 md:space-y-12">
+        {PROCESS_SCENES.map((step, i) => (
+          <li key={step.n} className="proc-scene relative mx-auto max-w-[1240px] px-5 md:px-10">
+            <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
+              <div
+                className={`relative aspect-[4/5] overflow-hidden md:aspect-[5/4] ${i % 2 === 1 ? 'lg:order-2' : ''}`}
+              >
+                <Image
+                  src={step.img}
+                  alt={step.alt}
+                  fill
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="proc-scene-img object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#030306]/70 via-transparent to-transparent" />
+                <span className="absolute top-5 left-5 font-mono text-[12px] tracking-[0.16em] text-white/80">
+                  {step.n}
+                </span>
+              </div>
+
+              <div className={`proc-scene-copy max-w-[38ch] lg:py-8 ${i % 2 === 1 ? 'lg:order-1' : ''}`}>
+                <p className="proc-scene-in text-[12px] font-medium tracking-[0.18em] text-white/40 uppercase">
+                  {step.kicker}
+                </p>
+                <h3 className="proc-scene-in mt-4 text-[clamp(1.6rem,3vw,2.4rem)] leading-[1.1] font-semibold tracking-[-0.035em] text-white">
                   {step.title}
                 </h3>
-                <p className="mt-2 text-[14px] leading-relaxed text-white/55">{step.text}</p>
-              </Rise>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
-
-/** Meet Thanda — live about copy + portrait. */
-export function HomeMeet() {
-  const bio =
-    site.about.split(/(?<=[.!?])\s+/).slice(0, 3).join(' ') ||
-    "I'm Thanda Manuel, a web developer with over four years of experience building modern, fast and functional websites.";
-
-  return (
-    <section id="meet" className="relative scroll-mt-24 px-5 py-24 md:px-10 md:py-32">
-      <div className="mx-auto grid max-w-[1100px] items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-        <Rise>
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden border border-white/10 bg-white/5">
-            <Image
-              src="/thanda.jpg"
-              alt={`Portrait of ${site.owner}, founder of Brike Web`}
-              fill
-              sizes="(min-width: 1024px) 420px, 90vw"
-              className="object-cover"
-              priority={false}
-            />
-          </div>
-        </Rise>
-
-        <Rise delay={0.08}>
-          <p className="text-[12px] font-medium tracking-[0.16em] text-white/40 uppercase">
-            The person behind Brike Web
-          </p>
-          <h2 className="mt-4 text-[clamp(1.9rem,3.8vw,3rem)] leading-[1.08] font-semibold tracking-[-0.035em] text-white">
-            Meet {site.owner}
-          </h2>
-          <p className="mt-5 max-w-[48ch] text-[16px] leading-relaxed text-white/60">{bio}</p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            {site.socials.map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="pill pill-volt"
-              >
-                {s.label}
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            ))}
-          </div>
-          <p className="mt-6">
-            <Link href="/about" className="text-[14px] text-white/55 underline-offset-4 hover:text-white hover:underline">
-              Read my story →
-            </Link>
-          </p>
-        </Rise>
-      </div>
+                <p className="proc-scene-in mt-4 text-[15px] leading-relaxed text-white/55 md:text-[16px]">{step.text}</p>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }
@@ -287,7 +266,7 @@ export function HomePrices() {
   );
 }
 
-/** Closing call to action — live site. */
+/** Closing call to action. */
 export function HomeCta() {
   return (
     <section id="start" className="relative scroll-mt-24 px-5 py-28 md:px-10 md:py-36">

@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { useRef } from 'react';
 import { HOME_STATS, wa } from '@/lib/home-sky';
@@ -54,8 +53,8 @@ export function Stage() {
             Your website first. You pay when you love it.
           </p>
           <p className="ion-in mt-3 max-w-[36rem] text-[14px] leading-relaxed text-white/55" style={delay(1.6)}>
-            Modern websites for Cape Town small businesses, designed and built by me in days, not months. No
-            deposit, no risk.
+            Modern websites for Cape Town small businesses, designed and built in days, not months. No deposit, no
+            risk.
           </p>
 
           <div className="ion-in mt-7 flex flex-wrap items-center justify-center gap-x-8 gap-y-3" style={delay(1.7)}>
@@ -76,27 +75,12 @@ export function Stage() {
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </div>
-
-          {/* Visual anchor under the CTAs — not letters-only */}
-          <div className="ion-in relative mt-14 hidden w-full max-w-[720px] sm:block" style={delay(2)}>
-            <div className="relative aspect-[21/9] overflow-hidden border border-white/10">
-              <Image
-                src="/images/cape-town-blue-hour.webp"
-                alt="Cape Town blue hour — Brike Web studio city"
-                fill
-                sizes="720px"
-                className="object-cover opacity-80"
-                priority
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#030306] via-transparent to-transparent" />
-            </div>
-          </div>
         </div>
 
         <a
-          href="#what"
+          href="#promise"
           className="ion-in absolute bottom-7 left-1/2 -translate-x-1/2 text-[11px] tracking-[0.18em] text-white/40 uppercase hover:text-white/70"
-          style={delay(2.1)}
+          style={delay(2)}
         >
           Scroll
         </a>

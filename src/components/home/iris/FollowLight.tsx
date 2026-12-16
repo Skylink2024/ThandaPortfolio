@@ -3,39 +3,56 @@
 import { useRef } from 'react';
 import { gsap, MOTION_OK, useGSAP } from '@/lib/gsap';
 
-const PATH = 'M 22 0 C 34 16, 48 26, 44 40 S 26 56, 52 68 S 82 82, 58 100';
+/** Sweeping aurora ribbon — user-space strokes so dash reveal stays continuous. */
+const PATH = 'M 18 0 C 32 11, 48 21, 42 35 S 20 52, 44 62 S 78 74, 62 86 S 46 94, 52 100';
 
 /**
- * One continuous luminous path that fills in as you scroll —
- * bigger and solid, not a thin floating strip.
+ * A vivid aurora ribbon that blooms as you scroll —
+ * cyan → ice → soft violet, one unbroken path.
  */
 export function FollowLight() {
   const root = useRef<HTMLDivElement>(null);
-  const maskRef = useRef<SVGRectElement>(null);
-  const pathRef = useRef<SVGPathElement>(null);
-  const tipRef = useRef<SVGCircleElement>(null);
+  const wakeRef = useRef<SVGPathElement>(null);
+  const bodyRef = useRef<SVGPathElement>(null);
+  const coreRef = useRef<SVGPathElement>(null);
+  const tipRef = useRef<HTMLSpanElement>(null);
 
   useGSAP(() => {
     const el = root.current;
-    const mask = maskRef.current;
-    const path = pathRef.current;
+    const wake = wakeRef.current;
+    const body = bodyRef.current;
+    const core = coreRef.current;
     const tip = tipRef.current;
-    if (!el || !mask || !path || !tip) return;
+    if (!el || !wake || !body || !core || !tip) return;
 
     const mm = gsap.matchMedia();
     mm.add(MOTION_OK, () => {
-      const length = path.getTotalLength();
+      const length = core.getTotalLength();
+      const paths = [wake, body, core];
+      paths.forEach((path) => {
+        gsap.set(path, { strokeDasharray: length, strokeDashoffset: length });
+      });
       gsap.set(el, { opacity: 1 });
 
       const draw = () => {
         const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         const p = Math.min(1, Math.max(0, window.scrollY / max));
-        mask.setAttribute('height', String(Math.max(2, p * 100)));
+        const offset = length * (1 - p);
+        paths.forEach((path) => {
+          path.style.strokeDashoffset = String(offset);
+        });
 
-        const point = path.getPointAtLength(length * p);
-        tip.setAttribute('cx', String(point.x));
-        tip.setAttribute('cy', String(point.y));
-        tip.style.opacity = p < 0.03 ? '0' : '1';
+        const svg = core.ownerSVGElement;
+        if (!svg) return;
+        const point = core.getPointAtLength(length * p);
+        const ctm = core.getScreenCTM();
+        if (!ctm) return;
+        const screen = svg.createSVGPoint();
+        screen.x = point.x;
+        screen.y = point.y;
+        const mapped = screen.matrixTransform(ctm);
+        tip.style.transform = `translate3d(${mapped.x}px, ${mapped.y}px, 0)`;
+        tip.style.opacity = p < 0.02 ? '0' : '1';
       };
 
       draw();
@@ -54,63 +71,51 @@ export function FollowLight() {
     <div ref={root} className="follow-line" aria-hidden="true">
       <svg className="follow-line-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
         <defs>
-          <linearGradient id="follow-line-grad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="rgba(150,165,255,0.2)" />
-            <stop offset="40%" stopColor="rgba(200,210,255,0.9)" />
-            <stop offset="100%" stopColor="rgba(255,255,255,0.95)" />
+          <linearGradient id="follow-aurora" gradientUnits="userSpaceOnUse" x1="18" y1="0" x2="52" y2="100">
+            <stop offset="0%" stopColor="#3ecfff" />
+            <stop offset="28%" stopColor="#7b9dff" />
+            <stop offset="52%" stopColor="#ffffff" />
+            <stop offset="78%" stopColor="#d4a8ff" />
+            <stop offset="100%" stopColor="#9b7dff" />
           </linearGradient>
-          <filter id="follow-line-glow" x="-60%" y="-8%" width="220%" height="116%">
-            <feGaussianBlur stdDeviation="1.6" result="b" />
-            <feMerge>
-              <feMergeNode in="b" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-          <clipPath id="follow-line-clip">
-            <rect ref={maskRef} x="0" y="0" width="100" height="2" />
-          </clipPath>
+          <linearGradient id="follow-wake" gradientUnits="userSpaceOnUse" x1="18" y1="0" x2="52" y2="100">
+            <stop offset="0%" stopColor="rgba(62, 207, 255, 0.55)" />
+            <stop offset="50%" stopColor="rgba(130, 150, 255, 0.4)" />
+            <stop offset="100%" stopColor="rgba(180, 130, 255, 0.5)" />
+          </linearGradient>
         </defs>
 
-        {/* Dim full track — always continuous */}
+        <path d={PATH} fill="none" stroke="rgba(140, 180, 255, 0.14)" strokeWidth="1.4" strokeLinecap="round" />
+
         <path
+          ref={wakeRef}
+          className="follow-wake"
           d={PATH}
           fill="none"
-          stroke="rgba(120,140,255,0.2)"
-          strokeWidth="2.8"
+          stroke="url(#follow-wake)"
+          strokeWidth="4.8"
           strokeLinecap="round"
-          vectorEffect="non-scaling-stroke"
         />
-
-        {/* Bright reveal — one continuous line growing with scroll */}
-        <g clipPath="url(#follow-line-clip)">
-          <path
-            d={PATH}
-            fill="none"
-            stroke="rgba(100,120,255,0.4)"
-            strokeWidth="16"
-            strokeLinecap="round"
-            vectorEffect="non-scaling-stroke"
-          />
-          <path
-            ref={pathRef}
-            d={PATH}
-            fill="none"
-            stroke="url(#follow-line-grad)"
-            strokeWidth="4"
-            strokeLinecap="round"
-            filter="url(#follow-line-glow)"
-            vectorEffect="non-scaling-stroke"
-          />
-        </g>
-
-        <circle
-          ref={tipRef}
-          r="1.1"
-          fill="#fff"
-          opacity="0"
-          filter="url(#follow-line-glow)"
+        <path
+          ref={bodyRef}
+          d={PATH}
+          fill="none"
+          stroke="url(#follow-aurora)"
+          strokeWidth="1.35"
+          strokeLinecap="round"
+          opacity="0.95"
+        />
+        <path
+          ref={coreRef}
+          d={PATH}
+          fill="none"
+          stroke="rgba(255,255,255,0.95)"
+          strokeWidth="0.35"
+          strokeLinecap="round"
         />
       </svg>
+
+      <span ref={tipRef} className="follow-line-tip" />
     </div>
   );
 }
