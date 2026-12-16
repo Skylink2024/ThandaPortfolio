@@ -18,6 +18,22 @@ function Kicker({ n, children }: { n: string; children: string }) {
   );
 }
 
+/** One quiet line between the hero and the plans. Space is the point. */
+export function Brief() {
+  return (
+    <section className="relative px-5 py-40 md:px-10 md:py-56" aria-label="About Brike Web">
+      <Rise>
+        <p className="mx-auto max-w-[16ch] text-center text-[clamp(2rem,5.2vw,4.4rem)] leading-[1.05] font-medium tracking-[-0.04em] text-white">
+          Websites for Cape Town businesses.
+          <span className="mt-4 block font-serif text-[0.72em] font-normal italic text-white/75">
+            See it first. Pay when you love it.
+          </span>
+        </p>
+      </Rise>
+    </section>
+  );
+}
+
 export function Manifesto() {
   return (
     <section className="px-5 pt-32 pb-24 md:px-10 md:pt-44 md:pb-36">
@@ -336,27 +352,22 @@ export function Facts() {
 
 export function Plans() {
   return (
-    <section id="plans" className="pt-28 pb-10 md:pt-40">
-      <div className="mx-auto grid max-w-[1240px] gap-8 px-5 md:grid-cols-[180px_1fr] md:px-10">
-        <Kicker n="05">Plans</Kicker>
-        <div>
-          <SplitTitle
-            text="Honest prices, clear as glass."
-            accent="glass"
-            className="text-[clamp(2.4rem,5.4vw,5rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-white"
-          />
-          <p className="mt-5 max-w-[48ch] text-[15px] text-white/60">
-            Once-off prices. No deposit. You pay after you approve the design. Tap a card to ask for a quote.
-          </p>
-        </div>
+    <section id="plans" className="pt-20 pb-16 md:pt-28 md:pb-24">
+      <div className="mx-auto max-w-[720px] px-5 text-center md:px-10">
+        <Kicker n="01">Plans</Kicker>
+        <SplitTitle
+          text="Honest prices, clear as glass."
+          accent="glass"
+          className="mt-5 text-[clamp(2.4rem,5.4vw,5rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-white"
+        />
+        <p className="mx-auto mt-5 max-w-[42ch] text-[15px] text-white/60">
+          Once-off. No deposit. You pay after you approve the design.
+        </p>
       </div>
       <StudioPricing />
-      <div className="mx-auto flex max-w-[1240px] flex-wrap gap-3 px-5 md:px-10">
+      <div className="mx-auto flex max-w-[1240px] flex-wrap justify-center gap-3 px-5 md:px-10">
         <Link href="/packages" className="link-pill" data-cursor="Compare">
           Compare what each plan includes <span aria-hidden="true">→</span>
-        </Link>
-        <Link href="/pricing" className="link-pill link-pill-ghost" data-cursor="Build">
-          Build an exact quote
         </Link>
       </div>
     </section>

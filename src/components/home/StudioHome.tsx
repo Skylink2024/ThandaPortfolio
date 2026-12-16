@@ -1,24 +1,16 @@
 import { ContactBand } from '@/components/home/iris/ContactBand';
-import { Examples, Facts, Manifesto, Plans, ServiceRail, Words, Zoom } from '@/components/home/iris/HomeFlow';
-import { FaqBand } from '@/components/home/iris/FaqBand';
+import { Brief, Plans } from '@/components/home/iris/HomeFlow';
 import { ProcessRail } from '@/components/home/iris/ProcessRail';
 import { Stage } from '@/components/home/iris/Stage';
-import { Why } from '@/components/home/iris/Why';
 
+/** Hero, one quiet line, glass plans, process, contact. The galaxy backdrop does the rest. */
 export function StudioHome() {
   return (
     <>
       <Stage />
-      <Manifesto />
-      <Words />
-      <ServiceRail />
-      <Why />
-      <Zoom />
-      <Examples />
-      <ProcessRail />
-      <Facts />
+      <Brief />
       <Plans />
-      <FaqBand />
+      <ProcessRail />
       <ContactBand />
     </>
   );

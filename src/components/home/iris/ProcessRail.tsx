@@ -27,12 +27,11 @@ export function ProcessRail() {
   );
 
   return (
-    <section ref={root} id="process" className="relative scroll-mt-24 overflow-hidden px-5 py-28 md:px-10 md:py-36">
-      <div aria-hidden className="grid-faint absolute inset-0 opacity-50 [mask-image:radial-gradient(60%_60%_at_50%_50%,#000,transparent)]" />
+    <section ref={root} id="process" className="relative scroll-mt-24 overflow-hidden px-5 py-36 md:px-10 md:py-48">
       <div className="relative mx-auto max-w-[1240px]">
         <div className="mx-auto max-w-3xl text-center">
           <p className="kicker justify-center">
-            <span className="text-white/35">( 04 )</span> Process
+            <span className="text-white/35">( 02 )</span> Process
           </p>
           <SplitTitle
             text="See it first. Pay when you love it."

@@ -16,7 +16,7 @@ export function ContactBand() {
         <div className="relative mx-auto max-w-[980px] text-center">
           <Rise>
             <p className="kicker justify-center">
-              <span className="text-white/35">( 07 )</span> Start your project
+              <span className="text-white/35">( 03 )</span> Start your project
             </p>
             <h2 className="mt-6 font-display text-[clamp(34px,6.4vw,92px)] leading-[1.05] tracking-[0.04em] text-white [text-shadow:0_0_40px_rgba(140,155,255,.4)]">
               LET&apos;S TALK
