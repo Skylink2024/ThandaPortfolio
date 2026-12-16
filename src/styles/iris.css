@@ -132,48 +132,54 @@ html.has-cursor textarea {
   will-change: auto;
 }
 
-.follow-light {
+.follow-seam {
   position: fixed;
   top: 0;
   left: 0;
   z-index: 0;
-  width: 42vw;
-  max-width: 520px;
-  aspect-ratio: 1;
-  margin: -21vw 0 0 -21vw;
+  width: min(78vw, 720px);
+  aspect-ratio: 16 / 9;
+  margin: -12% 0 0 -18%;
   pointer-events: none;
   opacity: 0;
   will-change: transform, opacity;
-}
-
-@media (min-width: 900px) {
-  .follow-light {
-    margin: -260px 0 0 -260px;
-    width: 520px;
-  }
-}
-
-.follow-light-core,
-.follow-light-soft {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-}
-
-.follow-light-soft {
-  background: radial-gradient(closest-side, rgba(110, 100, 255, 0.28), rgba(60, 80, 200, 0.1) 45%, transparent 72%);
-  filter: blur(8px);
-}
-
-.follow-light-core {
-  inset: 22%;
-  background: radial-gradient(closest-side, rgba(230, 235, 255, 0.35), rgba(140, 150, 255, 0.12) 40%, transparent 70%);
-  filter: blur(2px);
   mix-blend-mode: screen;
 }
 
+.follow-seam-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.follow-star {
+  position: absolute;
+  width: 2.5px;
+  height: 2.5px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 6px rgba(200, 210, 255, 0.9),
+    0 0 14px rgba(120, 140, 255, 0.55);
+}
+
+.follow-star-sm {
+  width: 1.5px;
+  height: 1.5px;
+  opacity: 0.7;
+}
+
+.follow-star-lg {
+  width: 3.5px;
+  height: 3.5px;
+  box-shadow:
+    0 0 8px rgba(255, 255, 255, 0.95),
+    0 0 20px rgba(140, 150, 255, 0.7);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .follow-light {
+  .follow-seam {
     display: none;
   }
 }
