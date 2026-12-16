@@ -461,3 +461,7 @@ html {
     animation: none;
   }
 }
+
+.hero-ion h1 {
+  color: #f4f7ff;
+}

@@ -52,22 +52,122 @@
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
 }
 
-.iris-glow {
+.ion-field,
+.ion-grid,
+.ion-bloom,
+.ion-ring,
+.ion-core,
+.ion-fade {
   position: absolute;
-  bottom: -20px;
-  left: 50%;
-  z-index: 0;
-  width: min(640px, 70%);
-  height: 120px;
-  transform: translateX(-50%);
-  background: radial-gradient(
-    ellipse at center,
-    rgba(255, 186, 64, 0.9) 0%,
-    rgba(255, 150, 30, 0.35) 42%,
-    transparent 72%
-  );
-  filter: blur(18px);
+  inset: 0;
   pointer-events: none;
+}
+
+.ion-field {
+  background:
+    radial-gradient(60% 50% at 50% 38%, rgba(48, 72, 180, 0.28), transparent 70%),
+    #05060e;
+}
+
+.ion-grid {
+  background-image:
+    linear-gradient(rgba(150, 180, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(150, 180, 255, 0.07) 1px, transparent 1px);
+  background-size: 84px 84px;
+  mask-image: radial-gradient(circle at 50% 40%, #000 0%, transparent 68%);
+}
+
+.ion-bloom,
+.ion-ring,
+.ion-core {
+  inset: auto;
+  left: 50%;
+  top: 36%;
+  width: min(920px, 108vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.ion-bloom {
+  background: conic-gradient(
+    from 210deg,
+    transparent 0deg,
+    rgba(60, 110, 255, 0.15) 40deg,
+    rgba(110, 170, 255, 0.85) 90deg,
+    rgba(190, 120, 255, 0.7) 150deg,
+    rgba(80, 40, 180, 0.15) 200deg,
+    transparent 240deg
+  );
+  filter: blur(36px);
+  opacity: 0.95;
+  animation: ion-turn 36s linear infinite;
+}
+
+.ion-ring {
+  background: conic-gradient(
+    from 200deg,
+    transparent 0deg,
+    rgba(80, 140, 255, 0.2) 28deg,
+    #8ec4ff 78deg,
+    #ffffff 108deg,
+    #6d78ff 142deg,
+    #c56bff 176deg,
+    rgba(70, 30, 160, 0.25) 214deg,
+    transparent 250deg
+  );
+  -webkit-mask: radial-gradient(circle, transparent 56%, #000 61%, #000 68%, transparent 73%);
+  mask: radial-gradient(circle, transparent 56%, #000 61%, #000 68%, transparent 73%);
+  filter: drop-shadow(0 0 22px rgba(110, 160, 255, 0.85));
+  animation: ion-turn 36s linear infinite;
+}
+
+.ion-core {
+  background: conic-gradient(
+    from 206deg,
+    transparent 0deg,
+    transparent 60deg,
+    rgba(255, 255, 255, 0.95) 100deg,
+    rgba(190, 220, 255, 0.4) 130deg,
+    transparent 170deg
+  );
+  -webkit-mask: radial-gradient(circle, transparent 60%, #000 62.5%, #000 64.5%, transparent 67%);
+  mask: radial-gradient(circle, transparent 60%, #000 62.5%, #000 64.5%, transparent 67%);
+  filter: blur(0.5px);
+  animation: ion-turn 36s linear infinite;
+}
+
+.ion-fade {
+  top: auto;
+  height: 72px;
+  background: linear-gradient(to bottom, transparent, #d5d5d5);
+}
+
+@keyframes ion-turn {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@media (max-width: 767px) {
+  .ion-bloom,
+  .ion-ring,
+  .ion-core {
+    top: 24%;
+    width: 150vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ion-bloom,
+  .ion-ring,
+  .ion-core {
+    animation: none;
+  }
+}
+
+.iris-bar.is-light {
+  color: #f4f7ff;
 }
 
 .iris-world .text-ink-2 {

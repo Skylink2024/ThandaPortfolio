@@ -38,8 +38,10 @@ export function Chrome() {
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
 
+  const onDark = pathname === '/' && !solid && !open;
+
   return (
-    <header className={solid || open ? 'iris-bar is-solid' : 'iris-bar'}>
+    <header className={solid || open ? 'iris-bar is-solid' : onDark ? 'iris-bar is-light' : 'iris-bar'}>
       <Link href="/" className="text-[15px] font-medium tracking-[-0.03em]">
         ( BRIKE WEB )
       </Link>
@@ -53,7 +55,7 @@ export function Chrome() {
                 <Link
                   href={item.href}
                   aria-current={on ? 'page' : undefined}
-                  className={on ? 'font-medium' : 'text-[#1a1a1a]/70 hover:text-[#1a1a1a]'}
+                  className={on ? 'font-medium' : 'opacity-70 hover:opacity-100'}
                   onClick={() => setOpen(false)}
                 >
                   {item.label} <span aria-hidden="true">↗</span>
