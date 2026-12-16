@@ -28,8 +28,8 @@ export function FloatWa() {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.6, y: 16 }}
           transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-          className="fixed right-5 bottom-5 z-40 grid size-14 place-items-center rounded-full bg-white text-black shadow-[0_0_0_6px_rgba(90,109,255,.18),0_0_40px_-4px_rgba(90,109,255,.9)] md:right-7 md:bottom-7"
-          data-cursor="Chat"
+          className="fixed right-5 bottom-5 z-40 grid size-12 place-items-center rounded-full bg-white text-black shadow-[0_8px_24px_rgba(0,0,0,.35)] md:right-7 md:bottom-7"
+         
         >
           <WhatsAppIcon className="size-6" />
         </motion.a>

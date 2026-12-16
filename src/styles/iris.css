@@ -18,10 +18,6 @@
   background: #030306;
 }
 
-.hero-frame {
-  box-shadow: 0 40px 120px -40px rgba(59, 75, 255, 0.35);
-}
-
 .iris-page {
   padding-top: 72px;
 }
@@ -54,206 +50,85 @@ html.has-cursor textarea {
 }
 
 .bd-void {
-  inset: -10%;
-  background:
-    radial-gradient(80% 50% at 50% 0%, rgba(40, 30, 110, 0.45), transparent 55%),
-    radial-gradient(70% 60% at 20% 80%, rgba(20, 40, 120, 0.35), transparent 60%),
-    radial-gradient(60% 50% at 90% 40%, rgba(70, 20, 120, 0.28), transparent 55%),
-    #02020a;
+  inset: 0;
+  background: #030306;
   will-change: auto;
 }
 
 .bd-vignette {
   inset: 0;
-  background: radial-gradient(70% 60% at 50% 40%, transparent 40%, rgba(2, 2, 10, 0.72) 100%);
+  background: radial-gradient(75% 55% at 50% 35%, transparent 30%, rgba(3, 3, 6, 0.55) 100%);
   will-change: auto;
 }
 
-.bd-orb {
-  border-radius: 50%;
-  filter: blur(90px);
-}
-
-.bd-orb-a {
-  top: 18%;
-  left: -18%;
-  width: 58vw;
-  height: 58vw;
-  background: radial-gradient(closest-side, rgba(90, 59, 255, 0.55), transparent);
-  animation: bd-float 22s ease-in-out infinite alternate;
-}
-
-.bd-orb-b {
-  top: 95%;
-  right: -20%;
-  width: 62vw;
-  height: 62vw;
-  background: radial-gradient(closest-side, rgba(40, 90, 255, 0.42), transparent);
-  animation: bd-float 28s ease-in-out -6s infinite alternate-reverse;
-}
-
-.bd-orb-c {
-  top: 210%;
-  left: 12%;
-  width: 48vw;
-  height: 48vw;
-  background: radial-gradient(closest-side, rgba(170, 90, 255, 0.4), transparent);
-  animation: bd-float 32s ease-in-out -3s infinite alternate;
-}
-
-.bd-nebula {
+.bd-glow {
   border-radius: 50%;
   filter: blur(100px);
-  opacity: 0.85;
 }
 
-.bd-nebula-a {
-  top: -10%;
-  right: -5%;
-  width: 70vw;
-  height: 50vw;
-  background: radial-gradient(closest-side, rgba(70, 50, 200, 0.35), transparent 70%);
-}
-
-.bd-nebula-b {
-  top: 70%;
-  left: -25%;
-  width: 80vw;
+.bd-glow-a {
+  top: 10%;
+  left: -20%;
+  width: 55vw;
   height: 55vw;
-  background: radial-gradient(closest-side, rgba(30, 70, 180, 0.32), transparent 72%);
+  background: radial-gradient(closest-side, rgba(70, 50, 180, 0.28), transparent);
 }
 
-.bd-nebula-c {
-  top: 160%;
-  right: -15%;
-  width: 75vw;
+.bd-glow-b {
+  top: 90%;
+  right: -25%;
+  width: 60vw;
   height: 60vw;
-  background: radial-gradient(closest-side, rgba(120, 40, 180, 0.3), transparent 70%);
+  background: radial-gradient(closest-side, rgba(40, 50, 140, 0.22), transparent);
 }
 
-.bd-lane {
-  top: -40%;
-  left: -30%;
-  width: 160%;
-  height: 280%;
-  background: linear-gradient(
-    118deg,
-    transparent 36%,
-    rgba(140, 150, 255, 0.04) 44%,
-    rgba(200, 190, 255, 0.1) 50%,
-    rgba(90, 120, 255, 0.05) 56%,
-    transparent 64%
-  );
-  filter: blur(28px);
-  opacity: 0.9;
-}
-
-.bd-ring {
-  border-radius: 50%;
-  border: 1px solid rgba(160, 150, 255, 0.18);
-  box-shadow:
-    0 0 60px rgba(90, 59, 255, 0.18),
-    inset 0 0 60px rgba(90, 59, 255, 0.12);
-}
-
-.bd-ring-a {
-  top: 55%;
-  left: 50%;
-  width: 100vw;
-  height: 100vw;
-  border-top-color: rgba(220, 215, 255, 0.45);
-}
-
-.bd-ring-b {
-  top: 180%;
-  left: -45%;
-  width: 85vw;
-  height: 85vw;
-  border-right-color: rgba(220, 215, 255, 0.4);
+.bd-glow-c {
+  top: 200%;
+  left: 15%;
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(closest-side, rgba(60, 40, 150, 0.2), transparent);
 }
 
 .bd-stars {
-  inset: -20% 0 -280% 0;
-  opacity: 0.75;
+  inset: -20% 0 -260% 0;
 }
 
 .bd-stars-far {
   background-image:
-    radial-gradient(1px 1px at 8% 12%, rgba(255, 255, 255, 0.45), transparent),
-    radial-gradient(1px 1px at 28% 40%, rgba(200, 190, 255, 0.4), transparent),
-    radial-gradient(1px 1px at 62% 22%, rgba(255, 255, 255, 0.35), transparent),
-    radial-gradient(1px 1px at 84% 58%, rgba(200, 190, 255, 0.4), transparent),
-    radial-gradient(1px 1px at 46% 78%, rgba(255, 255, 255, 0.3), transparent),
-    radial-gradient(1px 1px at 16% 92%, rgba(180, 190, 255, 0.35), transparent);
-  background-size: 720px 920px;
-  opacity: 0.55;
+    radial-gradient(1px 1px at 10% 15%, rgba(255, 255, 255, 0.35), transparent),
+    radial-gradient(1px 1px at 40% 48%, rgba(200, 200, 255, 0.3), transparent),
+    radial-gradient(1px 1px at 72% 22%, rgba(255, 255, 255, 0.28), transparent),
+    radial-gradient(1px 1px at 88% 70%, rgba(200, 200, 255, 0.3), transparent);
+  background-size: 700px 900px;
+  opacity: 0.5;
 }
 
 .bd-stars-mid {
   background-image:
-    radial-gradient(1.2px 1.2px at 14% 18%, rgba(255, 255, 255, 0.7), transparent),
-    radial-gradient(1px 1px at 72% 8%, rgba(200, 190, 255, 0.75), transparent),
-    radial-gradient(1.4px 1.4px at 38% 44%, rgba(255, 255, 255, 0.55), transparent),
-    radial-gradient(1px 1px at 88% 52%, rgba(255, 255, 255, 0.6), transparent),
-    radial-gradient(1.6px 1.6px at 22% 76%, rgba(200, 190, 255, 0.7), transparent),
-    radial-gradient(1px 1px at 58% 90%, rgba(255, 255, 255, 0.5), transparent),
-    radial-gradient(1.2px 1.2px at 48% 28%, rgba(180, 200, 255, 0.65), transparent);
-  background-size: 560px 700px;
+    radial-gradient(1.2px 1.2px at 18% 20%, rgba(255, 255, 255, 0.55), transparent),
+    radial-gradient(1px 1px at 55% 40%, rgba(220, 220, 255, 0.5), transparent),
+    radial-gradient(1.3px 1.3px at 80% 65%, rgba(255, 255, 255, 0.45), transparent),
+    radial-gradient(1px 1px at 30% 80%, rgba(200, 200, 255, 0.45), transparent);
+  background-size: 520px 680px;
+  opacity: 0.65;
 }
 
 .bd-stars-near {
   background-image:
-    radial-gradient(1.8px 1.8px at 10% 20%, rgba(255, 255, 255, 0.95), transparent),
-    radial-gradient(1.4px 1.4px at 34% 60%, rgba(230, 225, 255, 0.9), transparent),
-    radial-gradient(2px 2px at 70% 30%, #fff, transparent),
-    radial-gradient(1.5px 1.5px at 90% 70%, rgba(200, 190, 255, 0.95), transparent),
-    radial-gradient(1.3px 1.3px at 50% 85%, rgba(255, 255, 255, 0.85), transparent),
-    radial-gradient(1.6px 1.6px at 22% 45%, rgba(220, 220, 255, 0.9), transparent);
-  background-size: 420px 520px;
-  opacity: 0.9;
-}
-
-.bd-dust {
-  inset: -30% 0 -300% 0;
-  background-image:
-    linear-gradient(180deg, transparent 0%, rgba(200, 210, 255, 0.35) 40%, transparent 70%),
-    linear-gradient(180deg, transparent 10%, rgba(255, 255, 255, 0.25) 50%, transparent 80%),
-    linear-gradient(180deg, transparent 20%, rgba(160, 170, 255, 0.3) 55%, transparent 85%);
-  background-size:
-    1px 140px,
-    1px 200px,
-    1px 160px;
-  background-position:
-    18% 0,
-    47% 40px,
-    79% 80px;
-  background-repeat: repeat-y;
-  opacity: 0.35;
-  filter: blur(0.4px);
-  mix-blend-mode: screen;
+    radial-gradient(1.5px 1.5px at 12% 25%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1.2px 1.2px at 48% 55%, rgba(230, 230, 255, 0.7), transparent),
+    radial-gradient(1.6px 1.6px at 78% 35%, rgba(255, 255, 255, 0.75), transparent),
+    radial-gradient(1.3px 1.3px at 62% 82%, rgba(210, 210, 255, 0.7), transparent);
+  background-size: 400px 500px;
+  opacity: 0.75;
 }
 
 .bd-grain {
   inset: 0;
-  opacity: 0.05;
+  opacity: 0.04;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   will-change: auto;
-}
-
-@keyframes bd-float {
-  to {
-    translate: 5vw -6vw;
-    scale: 1.12;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bd-orb-a,
-  .bd-orb-b,
-  .bd-orb-c,
-  .bd-lane {
-    animation: none !important;
-  }
 }
 
 /* Header: the same mark, pills and grid button as the opening */
@@ -515,10 +390,10 @@ html.has-cursor textarea {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  background: #04040c;
+  background: transparent;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent);
-  mask-image: linear-gradient(180deg, #000 78%, transparent);
+  -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent);
+  mask-image: linear-gradient(180deg, #000 70%, transparent);
   animation: ion-sweep 2s cubic-bezier(0.65, 0, 0.25, 1) 0.2s both;
 }
 
@@ -526,9 +401,10 @@ html.has-cursor textarea {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(120, 130, 255, 0.09) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(120, 130, 255, 0.09) 1px, transparent 1px);
-  background-size: 80px 80px;
+    linear-gradient(rgba(120, 130, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 130, 255, 0.04) 1px, transparent 1px);
+  background-size: 96px 96px;
+  opacity: 0.55;
   mask-image: radial-gradient(70% 70% at 50% 55%, #000, transparent 80%);
   animation: ion-fade 1.4s ease-out both;
 }
@@ -1260,7 +1136,7 @@ html.has-cursor textarea {
 /* Footer */
 
 .ft {
-  background: linear-gradient(180deg, transparent, rgba(30, 20, 90, 0.35) 60%, rgba(70, 40, 255, 0.25));
+  background: linear-gradient(180deg, transparent, rgba(8, 8, 18, 0.6) 70%, #030306);
 }
 
 .ft-link {

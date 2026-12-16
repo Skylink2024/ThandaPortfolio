@@ -9,3 +9,6 @@ export const studioPlans: VitraPlan[] = packages.map((pack) => ({
   popular: pack.popular,
   features: pack.included.slice(0, 4),
 }));
+
+/** Homepage shows three packages: Starter, Business, Online Shop. */
+export const homePlans: VitraPlan[] = studioPlans.filter((plan) => plan.id === 'starter' || plan.id === 'business' || plan.id === 'shop');
