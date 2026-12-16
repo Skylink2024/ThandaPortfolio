@@ -13,6 +13,9 @@
   --color-snow: #f4f6ff;
   --color-haze: #9aa3bd;
   --color-dim: #626a84;
+  /* Warm contrast against cool purple + navy */
+  --color-ember: #e8c98a;
+  --color-ember-soft: #f3e0b5;
   position: relative;
   min-height: 100svh;
   color: #eef0ff;
@@ -2180,4 +2183,88 @@ html.has-cursor textarea {
   .ion-shader {
     animation: none !important;
   }
+}
+
+/* Plans — readable type on neon field, no boxes */
+.plans-page {
+  position: relative;
+  isolation: isolate;
+}
+
+.plans-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(5, 4, 14, 0.28) 0%, rgba(5, 4, 14, 0.55) 28%, rgba(5, 4, 14, 0.62) 100%),
+    radial-gradient(70% 50% at 50% 18%, rgba(232, 201, 138, 0.06), transparent 60%);
+}
+
+.plans-page > * {
+  position: relative;
+  z-index: 1;
+}
+
+.plans-page .page-hero-arc {
+  opacity: 0.55;
+  filter: blur(48px);
+}
+
+.plans-page .price-giant {
+  font-size: clamp(4.2rem, 13vw, 9rem);
+  text-shadow:
+    0 0 1px rgba(5, 4, 14, 0.9),
+    0 0 28px rgba(111, 128, 255, 0.25);
+}
+
+.plans-page .neon-text {
+  text-shadow:
+    0 1px 0 rgba(5, 4, 14, 0.65),
+    0 0 22px rgba(111, 128, 255, 0.28);
+}
+
+.plans-page .facts-index-btn {
+  padding: 1.35rem 0;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.plans-page .facts-index-label {
+  font-size: clamp(15px, 1.5vw, 18px);
+  letter-spacing: 0.06em;
+  font-weight: 500;
+}
+
+.plans-page .facts-index-val {
+  font-size: clamp(16px, 1.6vw, 19px);
+}
+
+.plans-page .facts-index-btn.is-on .facts-index-val {
+  color: var(--color-ember-soft);
+  text-shadow: 0 0 18px rgba(232, 201, 138, 0.35);
+}
+
+.plans-page .facts-index-btn.is-on .facts-index-n {
+  color: var(--color-ember);
+}
+
+.plans-page .sec-kicker {
+  color: rgba(232, 201, 138, 0.8);
+}
+
+.plans-page .compare th,
+.plans-page .compare td {
+  padding: 18px 16px;
+  font-size: 15px;
+}
+
+.plans-page .compare .is-on {
+  background: transparent;
+  color: #fff;
+}
+
+.plans-page .compare th.is-on span:first-child,
+.plans-page .compare .is-on .font-medium {
+  color: var(--color-ember-soft);
 }
