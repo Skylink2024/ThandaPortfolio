@@ -2,40 +2,59 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
 
 const LINKS = [
   { href: '/', label: 'home' },
-  { href: '/packages', label: 'plans' },
   { href: '/services', label: 'services' },
+  { href: '/packages', label: 'plans' },
+  { href: '/work', label: 'work' },
+  { href: '/about', label: 'about' },
   { href: '/contact', label: 'contact us' },
 ] as const;
 
+function current(pathname: string, href: string) {
+  return href === '/' ? pathname === '/' : pathname.startsWith(href);
+}
+
 export function Chrome() {
   const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const [solid, setSolid] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setSolid(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
 
   return (
-    <div className="relative z-10 flex items-start justify-between gap-6 px-5 pt-5 md:px-8 md:pt-7">
-      <div>
-        <Link href="/" className="text-[15px] font-medium tracking-[-0.03em] text-[#1a1a1a]">
-          ( BRIKE WEB )
-        </Link>
-        <Link
-          href="/about"
-          className="mt-1 block font-mono text-[11px] tracking-[0.08em] text-[#1a1a1a]/70"
-        >
-          [ studio ]
-        </Link>
-      </div>
-      <nav aria-label="Pages">
-        <ul className="text-right text-[13px] leading-[1.65] text-[#1a1a1a]">
+    <header className={solid || open ? 'iris-bar is-solid' : 'iris-bar'}>
+      <Link href="/" className="text-[15px] font-medium tracking-[-0.03em]">
+        ( BRIKE WEB )
+      </Link>
+
+      <nav aria-label="Pages" className="hidden md:block">
+        <ul className="flex items-center gap-5 text-[13px]">
           {LINKS.map((item) => {
-            const current = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
+            const on = current(pathname, item.href);
             return (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  aria-current={current ? 'page' : undefined}
-                  className={current ? 'font-medium' : 'text-[#1a1a1a]/75 hover:text-[#1a1a1a]'}
+                  aria-current={on ? 'page' : undefined}
+                  className={on ? 'font-medium' : 'text-[#1a1a1a]/70 hover:text-[#1a1a1a]'}
+                  onClick={() => setOpen(false)}
                 >
                   {item.label} <span aria-hidden="true">↗</span>
                 </Link>
@@ -44,6 +63,26 @@ export function Chrome() {
           })}
         </ul>
       </nav>
-    </div>
+
+      <button
+        type="button"
+        className="text-[13px] md:hidden"
+        aria-expanded={open}
+        aria-controls="iris-menu"
+        onClick={() => setOpen((value) => !value)}
+      >
+        {open ? 'close' : 'menu'} <span aria-hidden="true">↗</span>
+      </button>
+
+      {open ? (
+        <nav id="iris-menu" aria-label="Pages" className="iris-menu md:hidden">
+          {LINKS.map((item) => (
+            <Link key={item.href} href={item.href} aria-current={current(pathname, item.href) ? 'page' : undefined} onClick={() => setOpen(false)}>
+              {item.label} <span aria-hidden="true">↗</span>
+            </Link>
+          ))}
+        </nav>
+      ) : null}
+    </header>
   );
 }

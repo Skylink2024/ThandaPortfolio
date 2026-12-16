@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { wa } from '@/lib/home-sky';
-import { advanceFibers, Fibers, type IrisPhase } from './Fibers';
+import { Fibers, type IrisPhase } from './Fibers';
 
 const COPY = {
   a: {
@@ -22,10 +22,11 @@ export function Stage() {
   const copy = COPY[phase];
 
   return (
-    <div className="relative z-10 min-h-[520px] flex-1">
-      <Fibers className="absolute inset-x-0 top-0 h-[46%] md:inset-0 md:h-full" onPhase={setPhase} />
+    <div className="relative z-10 min-h-[100svh]">
+      <Fibers className="absolute inset-x-0 top-0 h-[42%] md:inset-0 md:h-full" onPhase={setPhase} />
+      <div className="iris-glow" aria-hidden="true" />
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 grid items-end gap-8 px-5 pb-7 md:grid-cols-[minmax(0,1fr)_240px] md:px-8 md:pb-8">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 grid items-end gap-8 px-5 pt-24 pb-16 md:grid-cols-[minmax(0,1fr)_240px] md:px-10 md:pb-16">
         <div>
           <h1 className="text-[#1a1a1a]">
             {phase === 'a' ? (
@@ -88,16 +89,15 @@ export function Stage() {
         </div>
       </div>
 
-      <button
-        type="button"
-        className="absolute bottom-3 left-1/2 z-10 grid size-8 -translate-x-1/2 place-items-center text-[#1a1a1a]/60 hover:text-[#1a1a1a]"
-        aria-label="Next line"
-        onClick={(event) => advanceFibers(event.currentTarget.parentElement?.querySelector('[aria-hidden="true"]') as HTMLElement | null)}
+      <a
+        href="#services"
+        className="absolute bottom-6 left-1/2 z-10 grid size-8 -translate-x-1/2 place-items-center text-[#1a1a1a]/60 hover:text-[#1a1a1a]"
       >
+        <span className="sr-only">Scroll to services</span>
         <span aria-hidden="true" className="text-lg leading-none">
           ↓
         </span>
-      </button>
+      </a>
     </div>
   );
 }
