@@ -38,11 +38,12 @@ export function Chrome() {
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
 
-  const onDark = pathname === '/' && !solid && !open;
-  const tucked = pathname === '/' && !solid && !open;
+  const home = pathname === '/';
+  const tucked = home && !solid && !open;
+  const tone = home ? 'iris-bar is-night' : solid || open ? 'iris-bar is-solid' : 'iris-bar';
 
   return (
-    <header className={tucked ? 'iris-bar is-hidden' : solid || open ? 'iris-bar is-solid' : onDark ? 'iris-bar is-light' : 'iris-bar'}>
+    <header className={tucked ? 'iris-bar is-hidden' : tone}>
       <Link href="/" className="text-[15px] font-medium tracking-[-0.03em]">
         ( BRIKE WEB )
       </Link>

@@ -13,14 +13,14 @@ export function IrisFrame({ children }: { children: ReactNode }) {
   const year = new Date().getFullYear();
 
   return (
-    <div className={home ? 'iris-world' : 'iris-world iris-page'}>
+    <div className={home ? 'iris-world iris-night' : 'iris-world iris-page'}>
       <Chrome />
       {children}
       <footer className="border-t border-black/10 px-5 py-14 md:px-10">
         <div className="mx-auto grid max-w-[1100px] gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <p className="text-[15px] font-medium">( BRIKE WEB )</p>
-            <p className="mt-3 text-[13px] text-[#1a1a1a]/65">{HOME.location}</p>
+            <p className="mt-3 text-[13px] opacity-65">{HOME.location}</p>
             <a href={wa()} className="mt-3 block text-[13px] hover:underline" target="_blank" rel="noopener noreferrer">
               {HOME.whatsappDisplay}
               <span className="sr-only"> (opens in a new tab)</span>
@@ -30,7 +30,7 @@ export function IrisFrame({ children }: { children: ReactNode }) {
             </a>
           </div>
           <div>
-            <p className="font-mono text-[11px] tracking-[0.12em] text-[#1a1a1a]/50">[ pages ]</p>
+            <p className="font-mono text-[11px] tracking-[0.12em] opacity-50">[ pages ]</p>
             <ul className="mt-3 space-y-1.5 text-[13px]">
               <li><Link href="/services" className="hover:underline">Services</Link></li>
               <li><Link href="/packages" className="hover:underline">Plans</Link></li>
@@ -41,8 +41,8 @@ export function IrisFrame({ children }: { children: ReactNode }) {
             </ul>
           </div>
           <div>
-            <p className="font-mono text-[11px] tracking-[0.12em] text-[#1a1a1a]/50">[ hours ]</p>
-            <ul className="mt-3 space-y-1.5 text-[13px] text-[#1a1a1a]/75">
+            <p className="font-mono text-[11px] tracking-[0.12em] opacity-50">[ hours ]</p>
+            <ul className="mt-3 space-y-1.5 text-[13px] opacity-75">
               {HOURS.map((row) => (
                 <li key={row.day} className="flex justify-between gap-4">
                   <span>{row.day}</span>
@@ -52,7 +52,7 @@ export function IrisFrame({ children }: { children: ReactNode }) {
             </ul>
           </div>
           <div>
-            <p className="font-mono text-[11px] tracking-[0.12em] text-[#1a1a1a]/50">[ social ]</p>
+            <p className="font-mono text-[11px] tracking-[0.12em] opacity-50">[ social ]</p>
             <ul className="mt-3 space-y-1.5 text-[13px]">
               {site.socials.map((social) => (
                 <li key={social.label}>
@@ -65,7 +65,7 @@ export function IrisFrame({ children }: { children: ReactNode }) {
             </ul>
           </div>
         </div>
-        <p className="mx-auto mt-12 max-w-[1100px] text-[12px] text-[#1a1a1a]/45">© {year} Brike Web. Cape Town.</p>
+        <p className="mx-auto mt-12 max-w-[1100px] text-[12px] opacity-45">© {year} Brike Web. Cape Town.</p>
       </footer>
     </div>
   );

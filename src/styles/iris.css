@@ -52,118 +52,339 @@
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
 }
 
-.ion-field,
-.ion-grid,
-.ion-bloom,
-.ion-ring,
-.ion-core,
-.ion-fade {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
+@property --ion-sweep {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 180deg;
 }
 
-.ion-field {
-  background: #05060f;
+@property --ion-spin {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 180deg;
+}
+
+.ion {
+  --ion-size: max(150vw, 1500px);
+  --ion-bottom: 58%;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #04040c;
+  pointer-events: none;
+  animation: ion-sweep 2s cubic-bezier(0.65, 0, 0.25, 1) 0.2s both;
 }
 
 .ion-grid {
+  position: absolute;
+  inset: 0;
   background-image:
-    linear-gradient(rgba(130, 160, 255, 0.09) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(130, 160, 255, 0.09) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: radial-gradient(circle at 50% 46%, #000 0%, transparent 72%);
+    linear-gradient(rgba(120, 130, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 130, 255, 0.09) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(70% 70% at 50% 55%, #000, transparent 80%);
+  animation: ion-fade 1.4s ease-out both;
 }
 
-.ion-bloom,
-.ion-ring,
-.ion-core {
-  inset: auto;
+.ion-haze {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(55% 40% at 50% calc(var(--ion-bottom) - 6%), rgba(88, 56, 255, 0.42), transparent 72%);
+  animation: ion-fade 2.2s ease-out 0.9s both;
+}
+
+.ion-arc {
+  position: absolute;
+  top: calc(var(--ion-bottom) - var(--ion-size));
   left: 50%;
-  top: 46%;
-  width: min(980px, 86vw);
+  width: var(--ion-size);
   aspect-ratio: 1;
+  transform: translateX(-50%);
+}
+
+.ion-arc > i {
+  position: absolute;
+  inset: 0;
+  display: block;
   border-radius: 50%;
-  transform: translate(-50%, -50%);
+  -webkit-mask-image:
+    var(--band),
+    conic-gradient(
+      from 180deg,
+      #000 0deg var(--ion-sweep),
+      transparent var(--ion-sweep) calc(360deg - var(--ion-sweep)),
+      #000 calc(360deg - var(--ion-sweep))
+    );
+  mask-image:
+    var(--band),
+    conic-gradient(
+      from 180deg,
+      #000 0deg var(--ion-sweep),
+      transparent var(--ion-sweep) calc(360deg - var(--ion-sweep)),
+      #000 calc(360deg - var(--ion-sweep))
+    );
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
 }
 
 .ion-bloom {
-  background: conic-gradient(
-    from 180deg,
-    #d7e6ff 0deg,
-    #6aa4ff 36deg,
-    #4a46e8 88deg,
-    transparent 140deg,
-    transparent 220deg,
-    #6a3dff 280deg,
-    #9ec4ff 330deg,
-    #ffffff 360deg
-  );
-  filter: blur(28px);
-  opacity: 0.9;
-  -webkit-mask-image:
-    linear-gradient(to bottom, #000 0%, #000 42%, transparent 58%),
-    radial-gradient(circle, transparent 58%, #000 64%, transparent 78%);
-  mask-image:
-    linear-gradient(to bottom, #000 0%, #000 42%, transparent 58%),
-    radial-gradient(circle, transparent 58%, #000 64%, transparent 78%);
+  filter: blur(56px);
+  opacity: 0.95;
+  animation: ion-breathe 6s ease-in-out 2.4s infinite;
 }
 
-.ion-ring {
-  background: conic-gradient(
-    from 180deg,
-    #ffffff 0deg,
-    #b9d6ff 28deg,
-    #4d7dff 70deg,
-    #3a2dff 110deg,
-    transparent 150deg,
-    transparent 210deg,
-    #5b35e6 270deg,
-    #8eb6ff 320deg,
-    #ffffff 360deg
+.ion-bloom > i {
+  --band: radial-gradient(closest-side, transparent 74%, #000 87%, #000 97%, transparent 100%);
+  background: #5a3bff;
+}
+
+.ion-glow {
+  filter: blur(12px);
+}
+
+.ion-glow > i {
+  --band: radial-gradient(closest-side, transparent 85%, #000 90%, #000 98%, transparent 100%);
+  background: radial-gradient(
+    closest-side,
+    #3a28d8 85%,
+    #8a78ff 90%,
+    #e8e5ff 93.4%,
+    #ffffff 94.4%,
+    #e8e5ff 95.6%,
+    #8a78ff 97.8%,
+    #3a28d8 100%
   );
-  filter: drop-shadow(0 0 18px rgba(90, 140, 255, 0.9));
-  -webkit-mask-image:
-    linear-gradient(to bottom, #000 0%, #000 46%, transparent 60%),
-    radial-gradient(circle, transparent 63%, #000 66.5%, #000 71%, transparent 75%);
-  mask-image:
-    linear-gradient(to bottom, #000 0%, #000 46%, transparent 60%),
-    radial-gradient(circle, transparent 63%, #000 66.5%, #000 71%, transparent 75%);
 }
 
 .ion-core {
-  background: conic-gradient(
-    from 188deg,
-    #ffffff 0deg,
-    rgba(255, 255, 255, 0.2) 40deg,
-    transparent 80deg,
-    transparent 280deg,
-    #ffffff 330deg,
-    #ffffff 360deg
-  );
-  -webkit-mask-image:
-    linear-gradient(to bottom, #000 0%, #000 40%, transparent 52%),
-    radial-gradient(circle, transparent 67%, #000 68.2%, #000 69.4%, transparent 71%);
-  mask-image:
-    linear-gradient(to bottom, #000 0%, #000 40%, transparent 52%),
-    radial-gradient(circle, transparent 67%, #000 68.2%, #000 69.4%, transparent 71%);
+  filter: blur(1.2px);
 }
 
-.ion-fade {
-  top: auto;
-  height: 72px;
-  background: linear-gradient(to bottom, transparent, #d5d5d5);
+.ion-core > i {
+  --band: radial-gradient(closest-side, transparent 93.4%, #000 94.1%, #000 94.9%, transparent 95.6%);
+  background: #ffffff;
+}
+
+.ion-spark {
+  filter: blur(5px);
+  mix-blend-mode: screen;
+}
+
+.ion-spark > i {
+  --band: radial-gradient(closest-side, transparent 88%, #000 92%, #000 97%, transparent 100%);
+  background: conic-gradient(
+    from calc(var(--ion-spin) - 10deg),
+    transparent 0deg,
+    #ffffff 10deg,
+    transparent 20deg,
+    transparent 360deg
+  );
+  animation: ion-spin 7s ease-in-out 2.4s infinite alternate;
+}
+
+.ion-flash {
+  position: absolute;
+  top: var(--ion-bottom);
+  left: 50%;
+  width: min(70vw, 900px);
+  aspect-ratio: 2.2;
+  transform: translate(-50%, -62%);
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.85), rgba(140, 120, 255, 0.4) 40%, transparent 72%);
+  opacity: 0;
+  animation: ion-flash 1.8s ease-out 1.1s both;
+}
+
+.ion-dust {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ddd8ff;
+  box-shadow: 0 0 8px #8a78ff;
+  opacity: 0;
+  animation: ion-rise var(--d) linear var(--delay) infinite;
+}
+
+.ion-in {
+  animation: ion-in 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) var(--t, 0s) both;
+}
+
+.ion-play {
+  position: relative;
+  animation: ion-pop 1s cubic-bezier(0.2, 1.4, 0.4, 1) 1.5s both;
+}
+
+.ion-play::before,
+.ion-play::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 1px solid rgba(190, 180, 255, 0.55);
+  animation: ion-ripple 3s ease-out 2.4s infinite;
+}
+
+.ion-play::after {
+  animation-delay: 3.9s;
+}
+
+.ion-word {
+  display: inline-flex;
+  transform: scaleY(0.66);
+}
+
+.ion-word > span {
+  display: inline-block;
+  animation: ion-letter 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.9s + var(--i) * 0.07s) both;
+}
+
+@keyframes ion-sweep {
+  from {
+    --ion-sweep: 0deg;
+  }
+  to {
+    --ion-sweep: 180deg;
+  }
+}
+
+@keyframes ion-spin {
+  from {
+    --ion-spin: 128deg;
+  }
+  to {
+    --ion-spin: 232deg;
+  }
+}
+
+@keyframes ion-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes ion-breathe {
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes ion-flash {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -62%) scale(0.5);
+  }
+  22% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -62%) scale(1.5);
+  }
+}
+
+@keyframes ion-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  15% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-140px);
+  }
+}
+
+@keyframes ion-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(10px);
+  }
+}
+
+@keyframes ion-letter {
+  from {
+    opacity: 0;
+    transform: translateY(40%);
+    filter: blur(14px);
+  }
+}
+
+@keyframes ion-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+@keyframes ion-ripple {
+  from {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.9);
+  }
 }
 
 @media (max-width: 767px) {
-  .ion-bloom,
-  .ion-ring,
-  .ion-core {
-    top: 44%;
-    width: 128vw;
+  .ion {
+    --ion-size: 240vw;
+    --ion-bottom: 50%;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ion,
+  .ion *,
+  .ion-in,
+  .ion-play,
+  .ion-play::before,
+  .ion-play::after,
+  .ion-word > span {
+    animation: none !important;
+  }
+}
+
+.iris-world.iris-night {
+  --navy-900: #eef0ff;
+  --color-ink: #eef0ff;
+  color: #eef0ff;
+  background: #04040c;
+}
+
+.iris-night footer {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.iris-bar.is-night {
+  color: #eef0ff;
+  background: rgba(6, 6, 16, 0.82);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+}
+
+.iris-bar.is-night .iris-menu {
+  background: rgba(6, 6, 16, 0.96);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.night-card {
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.night-card-hot {
+  border-color: rgba(140, 120, 255, 0.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 0 60px -12px rgba(90, 60, 255, 0.55);
 }
 
 .iris-bar.is-hidden {
