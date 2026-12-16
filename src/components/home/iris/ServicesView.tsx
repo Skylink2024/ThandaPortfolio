@@ -66,10 +66,7 @@ export function ServicesView() {
         accent="online"
         primaryHref="/packages"
         primaryLabel="See plans"
-      >
-        Websites, shops, Google and care — built so Cape Town customers can find you and get in touch. Ask about any of
-        them on WhatsApp, or pick a plan that bundles them.
-      </PageHero>
+      />
 
       <Marquee words={['Talk', 'Design', 'Build', 'Launch']} className="my-2" />
 

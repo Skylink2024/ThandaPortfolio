@@ -44,8 +44,13 @@ export function PageHero({
       )}
     >
       {photoHero ? <SiteCarousel /> : <NeonHero tone={tone} />}
-      <div className="relative z-[1] mx-auto grid max-w-[1240px] gap-10 pt-[7.5rem] md:items-end md:gap-14 md:pt-36">
-        <div className="max-w-[42rem]">
+      <div
+        className={cn(
+          'relative z-[1] mx-auto grid w-full max-w-[1240px] gap-10 pt-[7.5rem] md:gap-14 md:pt-36',
+          photoHero ? 'md:items-end' : 'md:items-center',
+        )}
+      >
+        <div className={cn('mr-auto text-left', photoHero ? 'max-w-[22rem] md:max-w-[28rem]' : 'max-w-[42rem]')}>
           <p className="kicker">{kicker}</p>
           <SplitTitle
             as="h1"
@@ -61,7 +66,7 @@ export function PageHero({
             </Rise>
           ) : null}
           {showCtas ? (
-            <Rise delay={0.5} className="mt-8 flex flex-wrap items-center gap-3">
+            <Rise delay={photoHero && !children ? 0.35 : 0.5} className="mt-8 flex flex-wrap items-center gap-3">
               {primaryHref.startsWith('http') || primaryHref.startsWith('mailto:') ? (
                 <a href={primaryHref} target="_blank" rel="noopener noreferrer" className="pill pill-neon">
                   {primaryLabel}

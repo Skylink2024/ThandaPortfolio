@@ -3,18 +3,18 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 
+/** Photos only — no website mockups with headlines that fight the hero title. */
 const SITES = [
-  { src: '/examples/restaurant.jpg', label: 'Restaurant' },
-  { src: '/examples/salon.jpg', label: 'Salon' },
-  { src: '/examples/shop.jpg', label: 'Shop' },
-  { src: '/examples/barber.jpg', label: 'Barber' },
-  { src: '/work/chega-qui/cover.jpg', label: 'Chega Qui' },
-  { src: '/work/fahari-vida/cover.jpg', label: 'Fahari Vida' },
-  { src: '/work/norte-outsourcing/cover.jpg', label: 'Norte' },
-  { src: '/work/vppssa/cover-car.jpg', label: 'VPPSSA' },
+  { src: '/work/vppssa/cover-car.jpg', label: 'Garage' },
+  { src: '/work/fahari-vida/cover.jpg', label: 'Coast' },
+  { src: '/services/shops.jpg', label: 'Shop' },
+  { src: '/services/hosting.jpg', label: 'Hosting' },
+  { src: '/services/maps.jpg', label: 'Maps' },
+  { src: '/services/whatsapp.jpg', label: 'WhatsApp' },
+  { src: '/services/google.jpg', label: 'Google' },
 ] as const;
 
-/** Full-bleed cycling website screens for the Services hero. */
+/** Full-bleed cycling photos for the Services hero. */
 export function SiteCarousel() {
   const [index, setIndex] = useState(0);
   const reduce = useReducedMotion();
