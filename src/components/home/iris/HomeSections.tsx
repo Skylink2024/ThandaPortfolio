@@ -19,8 +19,8 @@ const FACTS = [
     detail: 'Once-off packages for Cape Town small businesses. Clear prices. No monthly trap.',
   },
   {
-    k: '3–10 days',
-    v: 'delivery',
+    k: '3–10',
+    v: 'days',
     detail: 'A real preview on your phone in days, not months. Then we polish until you love it.',
   },
 ] as const;
@@ -96,21 +96,22 @@ const BUSINESS = [
   },
 ] as const;
 
-/** Promise — pure type in the purple field. */
+/** 1 — Centered manifesto. Big poetry. */
 export function WhatWeDo() {
   return (
-    <section id="promise" className="relative z-10 scroll-mt-24 px-5 py-32 md:px-10 md:py-44">
-      <div className="mx-auto max-w-[920px]">
-        <p className="text-[12px] font-medium tracking-[0.22em] text-[#b6abff]/75 uppercase">How we work</p>
+    <section id="promise" className="sec-manifesto relative z-10 scroll-mt-24 px-5 py-32 md:px-10 md:py-48">
+      <div className="mx-auto max-w-[900px] text-center">
         <Rise>
-          <h2 className="mt-8 max-w-[12ch] text-[clamp(3rem,9vw,7rem)] leading-[0.94] font-semibold tracking-[-0.05em] text-white">
+          <p className="sec-kicker justify-center">How we work</p>
+          <h2 className="manifesto-title mt-10">
             We build it.
             <br />
-            <span className="font-serif font-normal italic tracking-[-0.03em] text-white/95">You approve.</span>
+            <em>You approve.</em>
             <br />
             Then you pay.
           </h2>
-          <p className="mt-10 max-w-[34ch] text-[17px] leading-relaxed text-white/60 md:text-[18px]">
+          <span className="manifesto-stroke" aria-hidden="true" />
+          <p className="mx-auto mt-10 max-w-[34ch] text-[17px] leading-relaxed text-white/60 md:text-[18px]">
             No deposit. No guessing. A finished website in your hands first — then you decide.
           </p>
         </Rise>
@@ -119,31 +120,37 @@ export function WhatWeDo() {
   );
 }
 
-/** Facts as giant type — no cards, no rings. */
+/** 2 — Split stage: giant number left, quiet index right. */
 export function HomeFacts() {
   const [open, setOpen] = useState(0);
+  const fact = FACTS[open]!;
 
   return (
-    <section id="facts" className="relative z-10 scroll-mt-24 px-5 py-24 md:px-10 md:py-36">
-      <div className="mx-auto max-w-[1100px]">
-        <p className="text-[12px] font-medium tracking-[0.22em] text-[#b6abff]/75 uppercase">The deal</p>
-        <ul className="mt-10 md:mt-14">
-          {FACTS.map((fact, i) => {
+    <section id="facts" className="sec-facts relative z-10 scroll-mt-24 px-5 py-24 md:px-10 md:py-36">
+      <div className="mx-auto grid max-w-[1200px] items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+        <div className="facts-stage">
+          <p className="sec-kicker">The deal</p>
+          <p key={fact.k} className="facts-giant neon-text">
+            {fact.k}
+          </p>
+          <p className="facts-caption">{fact.detail}</p>
+        </div>
+
+        <ul className="facts-index" role="list">
+          {FACTS.map((item, i) => {
             const on = open === i;
             return (
-              <li key={fact.v}>
+              <li key={item.v}>
                 <button
                   type="button"
                   onClick={() => setOpen(i)}
                   onMouseEnter={() => setOpen(i)}
-                  className={cn('fact-line group w-full text-left', on && 'is-on')}
-                  aria-expanded={on}
+                  className={cn('facts-index-btn', on && 'is-on')}
+                  aria-pressed={on}
                 >
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-                    <span className="fact-k">{fact.k}</span>
-                    <span className="fact-v">{fact.v}</span>
-                  </div>
-                  <p className={cn('fact-detail', on ? 'is-open' : '')}>{fact.detail}</p>
+                  <span className="facts-index-n">0{i + 1}</span>
+                  <span className="facts-index-label">{item.v}</span>
+                  <span className="facts-index-val">{item.k}</span>
                 </button>
               </li>
             );
@@ -154,63 +161,81 @@ export function HomeFacts() {
   );
 }
 
-/** Process as a vertical story — filament + type, not boxes. */
+/** 3 — One chapter at a time. Huge ghost number. */
 export function HomeProcess() {
   const [active, setActive] = useState(0);
+  const step = STEPS[active]!;
 
   return (
-    <section id="process" className="relative z-10 scroll-mt-24 px-5 py-24 md:px-10 md:py-36">
+    <section id="process" className="sec-process relative z-10 scroll-mt-24 overflow-hidden px-5 py-28 md:px-10 md:py-40">
       <div className="mx-auto max-w-[1100px]">
-        <div className="max-w-[520px]">
-          <p className="text-[12px] font-medium tracking-[0.22em] text-[#b6abff]/75 uppercase">Process</p>
-          <h2 className="mt-5 text-[clamp(2.4rem,5.5vw,4.4rem)] leading-[1.02] font-semibold tracking-[-0.045em] text-white">
-            How pay-after works
-          </h2>
-          <p className="mt-5 text-[16px] leading-relaxed text-white/60 md:text-[17px]">
-            Four moments. You see the site before you spend a cent.
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div className="max-w-[420px]">
+            <p className="sec-kicker">Process</p>
+            <h2 className="mt-5 text-[clamp(2rem,4vw,3.2rem)] leading-[1.05] font-semibold tracking-[-0.04em] text-white">
+              How pay-after works
+            </h2>
+          </div>
+          <p className="max-w-[28ch] text-[14px] leading-relaxed text-white/45">
+            One chapter at a time. You see the site before you spend a cent.
           </p>
         </div>
 
-        <div className="process-story mt-16 md:mt-20">
-          <div className="process-filament" aria-hidden="true">
-            <div
-              className="process-filament-fill"
-              style={{ height: `${((active + 1) / STEPS.length) * 100}%` }}
-            />
+        <div className="process-chapter relative mt-16 md:mt-24">
+          <span className="process-ghost" aria-hidden="true">
+            {step.n}
+          </span>
+
+          <div className="relative z-[1] max-w-[560px]">
+            <p className="font-mono text-[12px] tracking-[0.2em] text-[#b6abff]">
+              Chapter {active + 1} / {STEPS.length}
+            </p>
+            <h3 className="mt-5 text-[clamp(2rem,4.5vw,3.4rem)] leading-[1.05] font-semibold tracking-[-0.04em] text-white">
+              {step.title}
+            </h3>
+            <p className="mt-6 max-w-[42ch] text-[16px] leading-relaxed text-white/65 md:text-[17px]">{step.text}</p>
           </div>
 
-          <ol className="process-list">
-            {STEPS.map((step, i) => {
-              const on = active === i;
-              return (
-                <li key={step.n}>
-                  <button
-                    type="button"
-                    onClick={() => setActive(i)}
-                    onFocus={() => setActive(i)}
-                    onMouseEnter={() => setActive(i)}
-                    className={cn('process-beat', on && 'is-on')}
-                    aria-current={on ? 'step' : undefined}
-                  >
-                    <span className="process-n" aria-hidden="true">
-                      {step.n}
-                    </span>
-                    <div>
-                      <h3 className="process-title">{step.title}</h3>
-                      <p className={cn('process-text', on && 'is-open')}>{step.text}</p>
-                    </div>
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
+          <div className="relative z-[1] mt-14 flex flex-wrap items-center gap-3 md:mt-16">
+            {STEPS.map((item, i) => (
+              <button
+                key={item.n}
+                type="button"
+                onClick={() => setActive(i)}
+                className={cn('process-tab', active === i && 'is-on')}
+                aria-current={active === i ? 'step' : undefined}
+              >
+                {item.n}
+              </button>
+            ))}
+            <div className="ml-auto flex gap-2">
+              <button
+                type="button"
+                className="process-nav"
+                aria-label="Previous step"
+                disabled={active === 0}
+                onClick={() => setActive((n) => Math.max(0, n - 1))}
+              >
+                ←
+              </button>
+              <button
+                type="button"
+                className="process-nav"
+                aria-label="Next step"
+                disabled={active === STEPS.length - 1}
+                onClick={() => setActive((n) => Math.min(STEPS.length - 1, n + 1))}
+              >
+                →
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-/** Conversational ask — text choices, no chip tray in a frame. */
+/** 4 — Two-column conversation: question left, choices right. */
 export function BusinessAsk() {
   const [choice, setChoice] = useState<(typeof BUSINESS)[number] | null>(null);
   const [note, setNote] = useState('');
@@ -224,26 +249,36 @@ export function BusinessAsk() {
     : '';
 
   return (
-    <section id="ask" className="relative z-10 scroll-mt-24 px-5 py-28 md:px-10 md:py-40">
-      <div className="mx-auto max-w-[820px]">
-        <Rise>
-          <p className="text-[12px] font-medium tracking-[0.22em] text-[#b6abff]/75 uppercase">Start here</p>
-          <h2 className="mt-6 text-[clamp(2.4rem,6vw,4.6rem)] leading-[1.02] font-semibold tracking-[-0.045em] text-white">
-            What kind of business
-            <br />
-            do you run?
-          </h2>
-          <p className="mt-6 max-w-[40ch] text-[16px] leading-relaxed text-white/60">
-            Choose one. I’ll open a clear next step — plan idea and WhatsApp.
-          </p>
+    <section id="ask" className="sec-ask relative z-10 scroll-mt-24 px-5 py-28 md:px-10 md:py-40">
+      <div className="mx-auto grid max-w-[1200px] gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-5">
+          <Rise>
+            <p className="sec-kicker">Start here</p>
+            <h2 className="mt-6 text-[clamp(2.2rem,4.5vw,3.6rem)] leading-[1.05] font-semibold tracking-[-0.04em] text-white">
+              What kind of business do you run?
+            </h2>
+            <p className="mt-6 max-w-[32ch] text-[15px] leading-relaxed text-white/55 md:text-[16px]">
+              Pick one on the right. I’ll suggest a plan and open WhatsApp with the right message.
+            </p>
+          </Rise>
+        </div>
 
-          <ul className="ask-lines mt-12">
-            {BUSINESS.map((item) => {
+        <div className="lg:col-span-6 lg:col-start-7">
+          <ul className="ask-stack">
+            {BUSINESS.map((item, i) => {
               const on = picked?.id === item.id;
               return (
-                <li key={item.id}>
-                  <button type="button" onClick={() => setChoice(item)} className={cn('ask-line', on && 'is-on')} aria-pressed={on}>
-                    {item.label}
+                <li key={item.id} style={{ '--i': i } as React.CSSProperties}>
+                  <button
+                    type="button"
+                    onClick={() => setChoice(item)}
+                    className={cn('ask-stack-btn', on && 'is-on')}
+                    aria-pressed={on}
+                  >
+                    <span className="ask-stack-label">{item.label}</span>
+                    <span className="ask-stack-arrow" aria-hidden="true">
+                      →
+                    </span>
                   </button>
                 </li>
               );
@@ -251,26 +286,26 @@ export function BusinessAsk() {
           </ul>
 
           {picked ? (
-            <div className="ask-answer mt-14">
-              <p className="text-[12px] tracking-[0.16em] text-[#b6abff]/80 uppercase">Suggested for you</p>
-              <p className="mt-4 text-[clamp(1.8rem,4vw,2.8rem)] font-semibold tracking-[-0.04em] text-white">
+            <div className="ask-ticket mt-10">
+              <p className="text-[11px] tracking-[0.18em] text-[#b6abff]/80 uppercase">Suggested</p>
+              <p className="mt-3 text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.035em] text-white">
                 {picked.plan}
               </p>
-              <p className="mt-2 text-[18px] text-[#b6abff]">from {formatZAR(picked.price)}</p>
-              <p className="mt-4 max-w-[42ch] text-[16px] leading-relaxed text-white/65">{picked.hint}</p>
+              <p className="mt-1 text-[15px] text-[#b6abff]">from {formatZAR(picked.price)}</p>
+              <p className="mt-4 text-[14px] leading-relaxed text-white/60">{picked.hint}</p>
 
-              <label htmlFor={fieldId} className="mt-10 block text-[13px] text-white/45">
+              <label htmlFor={fieldId} className="mt-8 block text-[12px] text-white/40">
                 One line about your business (optional)
               </label>
               <input
                 id={fieldId}
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
-                placeholder="e.g. Café in Observatory, need menu + WhatsApp"
-                className="ask-input mt-3 w-full max-w-[520px]"
+                placeholder="e.g. Café in Observatory…"
+                className="ask-input mt-2 w-full"
               />
 
-              <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <a href={wa(message)} target="_blank" rel="noopener noreferrer" className="pill pill-volt">
                   WhatsApp this
                   <span className="sr-only"> (opens in a new tab)</span>
@@ -278,66 +313,70 @@ export function BusinessAsk() {
                 <Link href={picked.href} className="text-link-neon">
                   See plans
                 </Link>
-                <Link href="/build" className="text-link-soft">
-                  Or design it yourself
-                </Link>
               </div>
             </div>
           ) : null}
-        </Rise>
+        </div>
       </div>
     </section>
   );
 }
 
-/** Affordability — type only. */
+/** 5 — Asymmetric price punch: giant figure + short line. */
 export function HomeAffordable() {
   return (
-    <section id="affordable" className="relative z-10 scroll-mt-24 px-5 py-28 md:px-10 md:py-40">
-      <div className="mx-auto max-w-[760px]">
-        <Rise>
-          <p className="text-[12px] font-medium tracking-[0.22em] text-[#b6abff]/75 uppercase">Simple pricing</p>
-          <h2 className="mt-6 text-[clamp(2.4rem,5.5vw,4.2rem)] leading-[1.04] font-semibold tracking-[-0.045em] text-white">
+    <section id="affordable" className="sec-price relative z-10 scroll-mt-24 px-5 py-28 md:px-10 md:py-40">
+      <div className="mx-auto grid max-w-[1200px] items-end gap-10 md:grid-cols-12 md:gap-8">
+        <div className="md:col-span-7">
+          <p className="sec-kicker">Simple pricing</p>
+          <p className="price-giant mt-6 neon-text">
+            from
+            <br />
+            {formatZAR(2500)}
+          </p>
+        </div>
+        <div className="md:col-span-5 md:pb-4">
+          <h2 className="text-[clamp(1.5rem,2.8vw,2rem)] leading-[1.2] font-semibold tracking-[-0.03em] text-white">
             A proper website shouldn’t cost a fortune.
           </h2>
-          <p className="mt-7 max-w-[40ch] text-[16px] leading-relaxed text-white/60 md:text-[17px]">
-            Once-off from {formatZAR(2500)}. No deposit. You only pay when you approve — and every Rand is clear before
-            you start.
+          <p className="mt-5 max-w-[34ch] text-[15px] leading-relaxed text-white/55">
+            Once-off. No deposit. You only pay when you approve — and every Rand is clear before you start.
           </p>
-          <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <Link href="/packages" className="pill pill-neon">
-              See plans
+          <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3">
+            <Link href="/packages" className="text-link-neon text-[16px]">
+              See all plans →
             </Link>
             <a
               href={wa('Hi Thanda, I’d like a simple quote for my business website.')}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-link-neon"
+              className="text-link-soft"
             >
               Ask for a quote
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </div>
-        </Rise>
+        </div>
       </div>
     </section>
   );
 }
 
-/** Closing — type + CTAs in open space. */
+/** 6 — Full-bleed centered close. */
 export function HomeCta() {
   return (
-    <section id="start" className="relative z-10 scroll-mt-24 px-5 py-32 md:px-10 md:py-48">
-      <div className="mx-auto max-w-[760px]">
+    <section id="start" className="sec-close relative z-10 scroll-mt-24 px-5 py-36 md:px-10 md:py-52">
+      <div className="close-glow" aria-hidden="true" />
+      <div className="relative mx-auto max-w-[720px] text-center">
         <Rise>
-          <p className="text-[12px] font-medium tracking-[0.22em] text-[#b6abff]/75 uppercase">Start a project</p>
-          <h2 className="mt-6 text-[clamp(2.6rem,6vw,4.8rem)] leading-[1.02] font-semibold tracking-[-0.05em] text-white">
+          <p className="sec-kicker justify-center">Start a project</p>
+          <h2 className="mt-8 text-[clamp(2.4rem,6.5vw,5rem)] leading-[1.02] font-semibold tracking-[-0.05em] text-white">
             Ready to see your website before you pay?
           </h2>
-          <p className="mt-7 max-w-[38ch] text-[16px] leading-relaxed text-white/60 md:text-[17px]">
+          <p className="mx-auto mt-7 max-w-[36ch] text-[16px] leading-relaxed text-white/55">
             Design it now or send a message. I usually reply the same day. Mon–Fri 08:00–17:00, Sat 09:00–13:00 SAST.
           </p>
-          <div className="mt-12 flex flex-wrap items-center gap-x-5 gap-y-4">
+          <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
             <Link href="/build" className="pill pill-neon">
               Design my website
             </Link>
