@@ -1765,190 +1765,250 @@ html.has-cursor textarea {
   text-shadow: 0 0 24px rgba(111, 128, 255, 0.45);
 }
 
-/* Neon orbit facts */
-.orbit-ring {
-  position: absolute;
-  inset: 8%;
-  border-radius: 50%;
-  border: 1px solid rgba(182, 171, 255, 0.22);
-  box-shadow:
-    0 0 40px rgba(111, 128, 255, 0.12),
-    inset 0 0 40px rgba(111, 128, 255, 0.06);
-  animation: orbit-spin 28s linear infinite;
-}
-
-.orbit-ring-b {
-  inset: 18%;
-  border-color: rgba(111, 128, 255, 0.16);
-  animation-duration: 40s;
-  animation-direction: reverse;
-}
-
-.orbit-ring.is-paused {
-  animation-play-state: paused;
-}
-
-.orbit-node {
-  position: absolute;
-  z-index: 2;
-  transform: translate(-50%, -50%);
-  transition:
-    filter 0.35s ease,
-    opacity 0.35s ease;
-}
-
-.orbit-node-0 {
-  top: 12%;
-  left: 50%;
-}
-
-.orbit-node-1 {
-  top: 68%;
-  left: 12%;
-}
-
-.orbit-node-2 {
-  top: 68%;
-  left: 88%;
-}
-
-.orbit-node.is-on {
-  filter: drop-shadow(0 0 18px rgba(111, 128, 255, 0.55));
-}
-
-@media (max-width: 767px) {
-  .orbit {
-    display: none;
-  }
-}
-
-@keyframes orbit-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .orbit-ring {
-    animation: none;
-  }
-}
-
-/* Constellation process */
-.constellation-track {
-  position: absolute;
-  top: 14px;
-  left: 12%;
-  right: 12%;
-  height: 2px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
-  overflow: hidden;
-  pointer-events: none;
-}
-
-@media (max-width: 767px) {
-  .constellation-track {
-    display: none;
-  }
-}
-
-.constellation-path {
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, #5a6dff, #b6abff, #fff);
-  box-shadow: 0 0 16px rgba(111, 128, 255, 0.8);
-  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.constellation-dot {
+/* Editorial facts — giant type rows, no cards */
+.fact-line {
   display: block;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  background: rgba(10, 12, 28, 0.6);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  padding: 1.6rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 0.4s ease;
+}
+
+.fact-line:first-child {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.fact-line.is-on {
+  border-bottom-color: rgba(182, 171, 255, 0.45);
+}
+
+.fact-k {
+  font-size: clamp(2.8rem, 8vw, 6.5rem);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+  color: rgba(255, 255, 255, 0.38);
   transition:
-    background 0.35s,
-    box-shadow 0.35s,
-    transform 0.35s;
+    color 0.45s ease,
+    text-shadow 0.45s ease;
 }
 
-.constellation-dot.is-lit {
-  background: rgba(111, 128, 255, 0.55);
-  border-color: rgba(182, 171, 255, 0.7);
-}
-
-.constellation-dot.is-on {
-  transform: scale(1.25);
-  background: #cdd8ff;
-  box-shadow:
-    0 0 0 6px rgba(111, 128, 255, 0.2),
-    0 0 24px rgba(111, 128, 255, 0.75);
-}
-
-/* Business ask — neon chips */
-.ask-chip {
-  display: inline-flex;
-  align-items: center;
-  min-height: 42px;
-  padding: 0 1rem;
-  border-radius: 999px;
-  border: 1px solid rgba(111, 128, 255, 0.4);
-  background: rgba(8, 6, 22, 0.9);
+.fact-line.is-on .fact-k,
+.fact-line:hover .fact-k {
   color: #fff;
-  font-size: 14px;
+  text-shadow: 0 0 40px rgba(111, 128, 255, 0.45);
+}
+
+.fact-v {
+  font-size: 12px;
   font-weight: 500;
-  box-shadow: 0 0 16px rgba(111, 128, 255, 0.15);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(182, 171, 255, 0.55);
+  transition: color 0.35s ease;
+}
+
+.fact-line.is-on .fact-v {
+  color: #b6abff;
+}
+
+.fact-detail {
+  max-width: 42ch;
+  margin-top: 0;
+  max-height: 0;
+  overflow: hidden;
+  font-size: 15px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.62);
+  opacity: 0;
   transition:
-    border-color 0.3s,
-    box-shadow 0.3s,
-    background 0.3s;
+    max-height 0.45s ease,
+    opacity 0.35s ease,
+    margin-top 0.35s ease;
 }
 
-.ask-chip:hover {
-  border-color: rgba(182, 171, 255, 0.7);
-  box-shadow: 0 0 22px rgba(111, 128, 255, 0.35);
+.fact-detail.is-open {
+  margin-top: 1rem;
+  max-height: 6rem;
+  opacity: 1;
 }
 
-.ask-chip.is-on {
-  border-color: rgba(205, 216, 255, 0.9);
-  box-shadow:
-    0 0 0 1px rgba(182, 171, 255, 0.25),
-    0 0 28px rgba(111, 128, 255, 0.5);
-  background: rgba(20, 18, 52, 0.95);
+/* Process story — vertical filament + type */
+.process-story {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2px 1fr;
+  gap: 1.75rem;
+}
+
+@media (min-width: 768px) {
+  .process-story {
+    gap: 3rem;
+  }
+}
+
+.process-filament {
+  position: relative;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.process-filament-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, #6f80ff, #b6abff, #fff);
+  box-shadow: 0 0 18px rgba(111, 128, 255, 0.75);
+  transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.process-list {
+  display: grid;
+  gap: 0;
+}
+
+.process-beat {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.25rem;
+  width: 100%;
+  padding: 1.5rem 0;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  transition: opacity 0.35s ease;
+  opacity: 0.45;
+}
+
+.process-beat:hover,
+.process-beat.is-on {
+  opacity: 1;
+}
+
+.process-n {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: rgba(182, 171, 255, 0.55);
+  padding-top: 0.45rem;
+}
+
+.process-beat.is-on .process-n {
+  color: #cdd8ff;
+  text-shadow: 0 0 16px rgba(111, 128, 255, 0.6);
+}
+
+.process-title {
+  font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+
+.process-text {
+  max-width: 48ch;
+  margin-top: 0;
+  max-height: 0;
+  overflow: hidden;
+  font-size: 15px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.62);
+  opacity: 0;
+  transition:
+    max-height 0.45s ease,
+    opacity 0.35s ease,
+    margin-top 0.35s ease;
+}
+
+.process-text.is-open {
+  margin-top: 0.75rem;
+  max-height: 8rem;
+  opacity: 1;
+}
+
+/* Business ask — text lines, not chips */
+.ask-lines {
+  display: grid;
+  gap: 0;
+}
+
+.ask-line {
+  display: block;
+  width: 100%;
+  padding: 1.1rem 0;
+  text-align: left;
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: rgba(255, 255, 255, 0.4);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition:
+    color 0.35s ease,
+    background-size 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ask-line:hover,
+.ask-line.is-on {
+  color: #fff;
+  background-size: 100% 1px;
+}
+
+.ask-line.is-on {
+  color: #cdd8ff;
+  text-shadow: 0 0 28px rgba(111, 128, 255, 0.4);
+}
+
+.ask-answer {
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(182, 171, 255, 0.25);
 }
 
 .ask-input {
   min-height: 48px;
-  padding: 0 1rem;
-  border-radius: 14px;
-  border: 1px solid rgba(111, 128, 255, 0.35);
-  background: rgba(4, 3, 14, 0.85);
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid rgba(111, 128, 255, 0.35);
+  border-radius: 0;
+  background: transparent;
   color: #fff;
-  font-size: 15px;
+  font-size: 16px;
   outline: none;
   transition: border-color 0.25s, box-shadow 0.25s;
 }
 
 .ask-input::placeholder {
-  color: rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.3);
 }
 
 .ask-input:focus {
-  border-color: rgba(182, 171, 255, 0.75);
-  box-shadow: 0 0 0 3px rgba(111, 128, 255, 0.22), 0 0 24px rgba(111, 128, 255, 0.3);
+  border-bottom-color: rgba(182, 171, 255, 0.85);
+  box-shadow: 0 1px 0 rgba(111, 128, 255, 0.45);
 }
 
-.ask-reveal {
-  border: 1px solid rgba(111, 128, 255, 0.35);
-  background:
-    radial-gradient(80% 80% at 50% 0%, rgba(111, 128, 255, 0.16), transparent 60%),
-    rgba(4, 3, 14, 0.9);
-  box-shadow:
-    0 0 28px rgba(111, 128, 255, 0.22),
-    inset 0 0 20px rgba(111, 128, 255, 0.08);
+.text-link-neon {
+  font-size: 15px;
+  font-weight: 500;
+  color: #cdd8ff;
+  text-shadow: 0 0 18px rgba(111, 128, 255, 0.35);
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.35s ease, color 0.25s ease;
+}
+
+.text-link-neon:hover {
+  color: #fff;
+  background-size: 100% 1px;
+}
+
+.text-link-soft {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.55);
+  transition: color 0.25s ease;
+}
+
+.text-link-soft:hover {
+  color: #fff;
 }
 
 .grid-faint {

@@ -1,12 +1,11 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useId, useState } from 'react';
+import { useId, useState } from 'react';
 import { formatZAR } from '@/lib/format';
 import { wa } from '@/lib/home-sky';
 import { cn } from '@/lib/cn';
 import { Rise } from './fx';
-import { Neon } from './Neon';
 
 const FACTS = [
   {
@@ -16,12 +15,12 @@ const FACTS = [
   },
   {
     k: formatZAR(2500),
-    v: 'from',
+    v: 'websites from',
     detail: 'Once-off packages for Cape Town small businesses. Clear prices. No monthly trap.',
   },
   {
-    k: '3–10',
-    v: 'days',
+    k: '3–10 days',
+    v: 'delivery',
     detail: 'A real preview on your phone in days, not months. Then we polish until you love it.',
   },
 ] as const;
@@ -97,21 +96,21 @@ const BUSINESS = [
   },
 ] as const;
 
-/** Promise — same dark room as the hero. */
+/** Promise — pure type in the purple field. */
 export function WhatWeDo() {
   return (
-    <section id="promise" className="relative z-10 scroll-mt-24 px-5 py-28 md:px-10 md:py-36">
-      <div className="mx-auto max-w-[820px] text-center">
-        <p className="text-[12px] font-medium tracking-[0.22em] text-white/50 uppercase">How we work</p>
+    <section id="promise" className="relative z-10 scroll-mt-24 px-5 py-32 md:px-10 md:py-44">
+      <div className="mx-auto max-w-[920px]">
+        <p className="text-[12px] font-medium tracking-[0.22em] text-[#b6abff]/75 uppercase">How we work</p>
         <Rise>
-          <h2 className="mt-6 text-[clamp(2.4rem,6.5vw,4.8rem)] leading-[1.02] font-semibold tracking-[-0.045em] text-white">
+          <h2 className="mt-8 max-w-[12ch] text-[clamp(3rem,9vw,7rem)] leading-[0.94] font-semibold tracking-[-0.05em] text-white">
             We build it.
             <br />
             <span className="font-serif font-normal italic tracking-[-0.03em] text-white/95">You approve.</span>
             <br />
             Then you pay.
           </h2>
-          <p className="mx-auto mt-7 max-w-[38ch] text-[16px] leading-relaxed text-white/65 md:text-[17px]">
+          <p className="mt-10 max-w-[34ch] text-[17px] leading-relaxed text-white/60 md:text-[18px]">
             No deposit. No guessing. A finished website in your hands first — then you decide.
           </p>
         </Rise>
@@ -120,163 +119,98 @@ export function WhatWeDo() {
   );
 }
 
-/** Neon orbit — facts that circle the deal. */
+/** Facts as giant type — no cards, no rings. */
 export function HomeFacts() {
   const [open, setOpen] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const fact = FACTS[open]!;
-
-  useEffect(() => {
-    if (paused) return;
-    const tick = window.setInterval(() => {
-      setOpen((i) => (i + 1) % FACTS.length);
-    }, 3800);
-    return () => window.clearInterval(tick);
-  }, [paused]);
 
   return (
-    <section id="facts" className="relative z-10 scroll-mt-24 px-5 py-16 md:px-10 md:py-28">
+    <section id="facts" className="relative z-10 scroll-mt-24 px-5 py-24 md:px-10 md:py-36">
       <div className="mx-auto max-w-[1100px]">
-        <div className="text-center">
-          <p className="text-[12px] font-medium tracking-[0.16em] text-[#b6abff]/80 uppercase">The deal</p>
-          <h2 className="mt-4 text-[clamp(1.9rem,4vw,3rem)] font-semibold tracking-[-0.04em] text-white">
-            Three facts. Touch one.
-          </h2>
-        </div>
-
-        <div
-          className="orbit relative mx-auto mt-12 aspect-square w-full max-w-[560px] md:mt-16"
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
-        >
-          <div className={cn('orbit-ring', paused && 'is-paused')} aria-hidden="true" />
-          <div className={cn('orbit-ring orbit-ring-b', paused && 'is-paused')} aria-hidden="true" />
-
-          <div className="absolute inset-0 grid place-items-center">
-            <Neon active className="relative z-10 w-[min(72%,280px)] rounded-[28px] p-7 text-center md:p-8">
-              <p className="text-[11px] tracking-[0.16em] text-[#b6abff] uppercase">{fact.v}</p>
-              <p className="mt-2 text-[clamp(2.4rem,6vw,3.4rem)] font-semibold tracking-[-0.045em] text-white neon-text">
-                {fact.k}
-              </p>
-              <p className="mx-auto mt-3 max-w-[26ch] text-[14px] leading-relaxed text-white/70">{fact.detail}</p>
-            </Neon>
-          </div>
-
-          {FACTS.map((item, i) => {
+        <p className="text-[12px] font-medium tracking-[0.22em] text-[#b6abff]/75 uppercase">The deal</p>
+        <ul className="mt-10 md:mt-14">
+          {FACTS.map((fact, i) => {
             const on = open === i;
             return (
-              <button
-                key={item.v}
-                type="button"
-                aria-pressed={on}
-                aria-label={`${item.v}: ${item.k}`}
-                className={cn('orbit-node', `orbit-node-${i}`, on && 'is-on')}
-                onClick={() => {
-                  setOpen(i);
-                  setPaused(true);
-                }}
-                onFocus={() => {
-                  setOpen(i);
-                  setPaused(true);
-                }}
-              >
-                <Neon active={on} className="rounded-full px-4 py-3 md:px-5 md:py-3.5">
-                  <span className="block text-[10px] tracking-[0.14em] text-[#b6abff]/80 uppercase">{item.v}</span>
-                  <span className="mt-0.5 block whitespace-nowrap text-[15px] font-semibold tracking-[-0.02em] text-white md:text-[16px]">
-                    {item.k}
-                  </span>
-                </Neon>
-              </button>
+              <li key={fact.v}>
+                <button
+                  type="button"
+                  onClick={() => setOpen(i)}
+                  onMouseEnter={() => setOpen(i)}
+                  className={cn('fact-line group w-full text-left', on && 'is-on')}
+                  aria-expanded={on}
+                >
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+                    <span className="fact-k">{fact.k}</span>
+                    <span className="fact-v">{fact.v}</span>
+                  </div>
+                  <p className={cn('fact-detail', on ? 'is-open' : '')}>{fact.detail}</p>
+                </button>
+              </li>
             );
           })}
-        </div>
-
-        <ul className="mt-10 grid gap-3 md:hidden">
-          {FACTS.map((item, i) => (
-            <li key={item.v}>
-              <button type="button" className="w-full text-left" onClick={() => setOpen(i)}>
-                <Neon active={open === i} className="rounded-[22px] p-5">
-                  <p className="text-[11px] tracking-[0.14em] text-[#b6abff]/80 uppercase">{item.v}</p>
-                  <p className="mt-1 text-[22px] font-semibold text-white neon-text">{item.k}</p>
-                  <p className="mt-2 text-[14px] text-white/65">{item.detail}</p>
-                </Neon>
-              </button>
-            </li>
-          ))}
         </ul>
       </div>
     </section>
   );
 }
 
-/** Constellation process — neon nodes linked by a lit path. */
+/** Process as a vertical story — filament + type, not boxes. */
 export function HomeProcess() {
   const [active, setActive] = useState(0);
-  const step = STEPS[active]!;
-  const progress = (active / (STEPS.length - 1)) * 100;
 
   return (
-    <section id="process" className="relative z-10 scroll-mt-24 px-5 py-20 md:px-10 md:py-28">
+    <section id="process" className="relative z-10 scroll-mt-24 px-5 py-24 md:px-10 md:py-36">
       <div className="mx-auto max-w-[1100px]">
-        <div className="max-w-[560px]">
-          <p className="text-[12px] font-medium tracking-[0.16em] text-[#b6abff]/80 uppercase">Process</p>
-          <h2 className="mt-4 text-[clamp(2rem,4.4vw,3.4rem)] leading-[1.05] font-semibold tracking-[-0.04em] text-white">
+        <div className="max-w-[520px]">
+          <p className="text-[12px] font-medium tracking-[0.22em] text-[#b6abff]/75 uppercase">Process</p>
+          <h2 className="mt-5 text-[clamp(2.4rem,5.5vw,4.4rem)] leading-[1.02] font-semibold tracking-[-0.045em] text-white">
             How pay-after works
           </h2>
-          <p className="mt-4 text-[16px] leading-relaxed text-white/65">
-            Four neon steps. Tap a star — the path lights up.
+          <p className="mt-5 text-[16px] leading-relaxed text-white/60 md:text-[17px]">
+            Four moments. You see the site before you spend a cent.
           </p>
         </div>
 
-        <div className="constellation relative mt-14 md:mt-16">
-          <div className="constellation-track" aria-hidden="true">
-            <div className="constellation-path" style={{ width: `${progress}%` }} />
+        <div className="process-story mt-16 md:mt-20">
+          <div className="process-filament" aria-hidden="true">
+            <div
+              className="process-filament-fill"
+              style={{ height: `${((active + 1) / STEPS.length) * 100}%` }}
+            />
           </div>
 
-          <ol className="relative z-[1] grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-5">
-            {STEPS.map((item, i) => {
+          <ol className="process-list">
+            {STEPS.map((step, i) => {
               const on = active === i;
-              const lit = i <= active;
               return (
-                <li key={item.n}>
+                <li key={step.n}>
                   <button
                     type="button"
                     onClick={() => setActive(i)}
                     onFocus={() => setActive(i)}
-                    className="group w-full text-left"
+                    onMouseEnter={() => setActive(i)}
+                    className={cn('process-beat', on && 'is-on')}
                     aria-current={on ? 'step' : undefined}
                   >
-                    <span className={cn('constellation-dot mx-auto mb-4', lit && 'is-lit', on && 'is-on')} aria-hidden="true" />
-                    <Neon active={on} className="rounded-[22px] p-5 md:p-6">
-                      <p className="font-mono text-[11px] tracking-[0.18em] text-[#b6abff]">{item.n}</p>
-                      <h3 className="mt-2 text-[15px] font-semibold tracking-[-0.02em] text-white md:text-[16px]">
-                        {item.title}
-                      </h3>
-                    </Neon>
+                    <span className="process-n" aria-hidden="true">
+                      {step.n}
+                    </span>
+                    <div>
+                      <h3 className="process-title">{step.title}</h3>
+                      <p className={cn('process-text', on && 'is-open')}>{step.text}</p>
+                    </div>
                   </button>
                 </li>
               );
             })}
           </ol>
         </div>
-
-        <Rise key={step.n}>
-          <Neon active className="mt-8 rounded-[26px] p-7 md:mt-10 md:p-9">
-            <p className="font-mono text-[12px] tracking-[0.18em] text-[#b6abff]">
-              {step.n} · Step {active + 1} of {STEPS.length}
-            </p>
-            <h3 className="mt-3 text-[clamp(1.5rem,3vw,2.1rem)] font-semibold tracking-[-0.035em] text-white">
-              {step.title}
-            </h3>
-            <p className="mt-3 max-w-[52ch] text-[15px] leading-relaxed text-white/70 md:text-[16px]">{step.text}</p>
-          </Neon>
-        </Rise>
       </div>
     </section>
   );
 }
 
-/** Ask about their business — neon gate that opens a plan + WhatsApp. */
+/** Conversational ask — text choices, no chip tray in a frame. */
 export function BusinessAsk() {
   const [choice, setChoice] = useState<(typeof BUSINESS)[number] | null>(null);
   const [note, setNote] = useState('');
@@ -290,151 +224,128 @@ export function BusinessAsk() {
     : '';
 
   return (
-    <section id="ask" className="relative z-10 scroll-mt-24 px-5 py-20 md:px-10 md:py-28">
-      <div className="mx-auto max-w-[920px]">
+    <section id="ask" className="relative z-10 scroll-mt-24 px-5 py-28 md:px-10 md:py-40">
+      <div className="mx-auto max-w-[820px]">
         <Rise>
-          <Neon active className="overflow-hidden rounded-[28px] p-7 md:p-10">
-            <p className="text-[12px] font-medium tracking-[0.16em] text-[#b6abff]/80 uppercase">Start here</p>
-            <h2 className="mt-4 text-[clamp(1.9rem,4.2vw,3rem)] leading-[1.08] font-semibold tracking-[-0.04em] text-white">
-              What kind of business do you run?
-            </h2>
-            <p className="mt-4 max-w-[44ch] text-[15px] leading-relaxed text-white/65 md:text-[16px]">
-              Tap one. I’ll open a clear next step — plan idea + WhatsApp.
-            </p>
+          <p className="text-[12px] font-medium tracking-[0.22em] text-[#b6abff]/75 uppercase">Start here</p>
+          <h2 className="mt-6 text-[clamp(2.4rem,6vw,4.6rem)] leading-[1.02] font-semibold tracking-[-0.045em] text-white">
+            What kind of business
+            <br />
+            do you run?
+          </h2>
+          <p className="mt-6 max-w-[40ch] text-[16px] leading-relaxed text-white/60">
+            Choose one. I’ll open a clear next step — plan idea and WhatsApp.
+          </p>
 
-            <ul className="mt-8 flex flex-wrap gap-2.5">
-              {BUSINESS.map((item) => {
-                const on = picked?.id === item.id;
-                return (
-                  <li key={item.id}>
-                    <button
-                      type="button"
-                      onClick={() => setChoice(item)}
-                      className={cn('ask-chip', on && 'is-on')}
-                      aria-pressed={on}
-                    >
-                      {item.label}
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
+          <ul className="ask-lines mt-12">
+            {BUSINESS.map((item) => {
+              const on = picked?.id === item.id;
+              return (
+                <li key={item.id}>
+                  <button type="button" onClick={() => setChoice(item)} className={cn('ask-line', on && 'is-on')} aria-pressed={on}>
+                    {item.label}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
 
-            <div
-              className={cn(
-                'grid transition-[grid-template-rows,opacity] duration-500 ease-out',
-                picked ? 'mt-8 grid-rows-[1fr] opacity-100' : 'mt-0 grid-rows-[0fr] opacity-0',
-              )}
-            >
-              <div className="overflow-hidden">
-                {picked ? (
-                  <div className="ask-reveal rounded-[22px] p-6 md:p-7">
-                    <p className="text-[12px] tracking-[0.14em] text-[#b6abff]/80 uppercase">Suggested for you</p>
-                    <p className="mt-2 text-[clamp(1.4rem,3vw,1.9rem)] font-semibold tracking-[-0.03em] text-white">
-                      {picked.plan}
-                      {picked.price ? (
-                        <span className="ml-2 text-[16px] font-medium text-[#b6abff]">
-                          from {formatZAR(picked.price)}
-                        </span>
-                      ) : null}
-                    </p>
-                    <p className="mt-2 max-w-[48ch] text-[15px] leading-relaxed text-white/70">{picked.hint}</p>
+          {picked ? (
+            <div className="ask-answer mt-14">
+              <p className="text-[12px] tracking-[0.16em] text-[#b6abff]/80 uppercase">Suggested for you</p>
+              <p className="mt-4 text-[clamp(1.8rem,4vw,2.8rem)] font-semibold tracking-[-0.04em] text-white">
+                {picked.plan}
+              </p>
+              <p className="mt-2 text-[18px] text-[#b6abff]">from {formatZAR(picked.price)}</p>
+              <p className="mt-4 max-w-[42ch] text-[16px] leading-relaxed text-white/65">{picked.hint}</p>
 
-                    <label htmlFor={fieldId} className="mt-6 block text-[13px] text-white/50">
-                      One line about your business (optional)
-                    </label>
-                    <input
-                      id={fieldId}
-                      value={note}
-                      onChange={(e) => setNote(e.target.value)}
-                      placeholder="e.g. Café in Observatory, need menu + WhatsApp"
-                      className="ask-input mt-2 w-full"
-                    />
+              <label htmlFor={fieldId} className="mt-10 block text-[13px] text-white/45">
+                One line about your business (optional)
+              </label>
+              <input
+                id={fieldId}
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
+                placeholder="e.g. Café in Observatory, need menu + WhatsApp"
+                className="ask-input mt-3 w-full max-w-[520px]"
+              />
 
-                    <div className="mt-7 flex flex-wrap items-center gap-3">
-                      <a href={wa(message)} target="_blank" rel="noopener noreferrer" className="pill pill-volt">
-                        WhatsApp this
-                        <span className="sr-only"> (opens in a new tab)</span>
-                      </a>
-                      <Link href={picked.href} className="pill pill-neon">
-                        See plans
-                      </Link>
-                      <Link href="/build" className="text-[14px] text-white/65 underline-offset-4 hover:text-white hover:underline">
-                        Or design it yourself →
-                      </Link>
-                    </div>
-                  </div>
-                ) : null}
+              <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+                <a href={wa(message)} target="_blank" rel="noopener noreferrer" className="pill pill-volt">
+                  WhatsApp this
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+                <Link href={picked.href} className="text-link-neon">
+                  See plans
+                </Link>
+                <Link href="/build" className="text-link-soft">
+                  Or design it yourself
+                </Link>
               </div>
             </div>
-          </Neon>
+          ) : null}
         </Rise>
       </div>
     </section>
   );
 }
 
-/** Soft affordability — neon panel. */
+/** Affordability — type only. */
 export function HomeAffordable() {
   return (
-    <section id="affordable" className="relative z-10 scroll-mt-24 px-5 py-20 md:px-10 md:py-28">
-      <div className="mx-auto max-w-[720px]">
+    <section id="affordable" className="relative z-10 scroll-mt-24 px-5 py-28 md:px-10 md:py-40">
+      <div className="mx-auto max-w-[760px]">
         <Rise>
-          <Neon className="rounded-[28px] px-7 py-10 text-center md:px-12 md:py-12">
-            <p className="text-[12px] font-medium tracking-[0.16em] text-[#b6abff]/80 uppercase">Simple pricing</p>
-            <h2 className="mt-5 text-[clamp(1.85rem,4vw,2.8rem)] leading-[1.08] font-semibold tracking-[-0.04em] text-white">
-              A proper website shouldn’t cost a fortune.
-            </h2>
-            <p className="mx-auto mt-5 max-w-[40ch] text-[15px] leading-relaxed text-white/65 md:text-[16px]">
-              Once-off from {formatZAR(2500)}. No deposit. You only pay when you approve — and every Rand is clear
-              before you start.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <Link href="/packages" className="pill pill-neon">
-                See plans
-              </Link>
-              <a
-                href={wa('Hi Thanda, I’d like a simple quote for my business website.')}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="pill pill-volt"
-              >
-                Ask for a quote
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            </div>
-          </Neon>
+          <p className="text-[12px] font-medium tracking-[0.22em] text-[#b6abff]/75 uppercase">Simple pricing</p>
+          <h2 className="mt-6 text-[clamp(2.4rem,5.5vw,4.2rem)] leading-[1.04] font-semibold tracking-[-0.045em] text-white">
+            A proper website shouldn’t cost a fortune.
+          </h2>
+          <p className="mt-7 max-w-[40ch] text-[16px] leading-relaxed text-white/60 md:text-[17px]">
+            Once-off from {formatZAR(2500)}. No deposit. You only pay when you approve — and every Rand is clear before
+            you start.
+          </p>
+          <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <Link href="/packages" className="pill pill-neon">
+              See plans
+            </Link>
+            <a
+              href={wa('Hi Thanda, I’d like a simple quote for my business website.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-link-neon"
+            >
+              Ask for a quote
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
         </Rise>
       </div>
     </section>
   );
 }
 
-/** Closing call — neon panel. */
+/** Closing — type + CTAs in open space. */
 export function HomeCta() {
   return (
-    <section id="start" className="relative z-10 scroll-mt-24 px-5 py-24 md:px-10 md:py-32">
-      <div className="mx-auto max-w-[720px]">
+    <section id="start" className="relative z-10 scroll-mt-24 px-5 py-32 md:px-10 md:py-48">
+      <div className="mx-auto max-w-[760px]">
         <Rise>
-          <Neon active className="rounded-[28px] px-7 py-12 text-center md:px-12 md:py-14">
-            <p className="text-[12px] font-medium tracking-[0.16em] text-[#b6abff]/80 uppercase">Start a project</p>
-            <h2 className="mt-5 text-[clamp(2rem,4.4vw,3.2rem)] leading-[1.06] font-semibold tracking-[-0.04em] text-white">
-              Ready to see your website before you pay?
-            </h2>
-            <p className="mx-auto mt-5 max-w-[38ch] text-[15px] leading-relaxed text-white/65 md:text-[16px]">
-              Design it now or send a message. I usually reply the same day. Mon–Fri 08:00–17:00, Sat 09:00–13:00
-              SAST.
-            </p>
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-              <Link href="/build" className="pill pill-neon">
-                Design my website
-              </Link>
-              <a href={wa()} target="_blank" rel="noopener noreferrer" className="pill pill-volt">
-                WhatsApp me
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            </div>
-          </Neon>
+          <p className="text-[12px] font-medium tracking-[0.22em] text-[#b6abff]/75 uppercase">Start a project</p>
+          <h2 className="mt-6 text-[clamp(2.6rem,6vw,4.8rem)] leading-[1.02] font-semibold tracking-[-0.05em] text-white">
+            Ready to see your website before you pay?
+          </h2>
+          <p className="mt-7 max-w-[38ch] text-[16px] leading-relaxed text-white/60 md:text-[17px]">
+            Design it now or send a message. I usually reply the same day. Mon–Fri 08:00–17:00, Sat 09:00–13:00 SAST.
+          </p>
+          <div className="mt-12 flex flex-wrap items-center gap-x-5 gap-y-4">
+            <Link href="/build" className="pill pill-neon">
+              Design my website
+            </Link>
+            <a href={wa()} target="_blank" rel="noopener noreferrer" className="pill pill-volt">
+              WhatsApp me
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
         </Rise>
       </div>
     </section>

@@ -8,7 +8,7 @@ import {
 } from '@/components/home/iris/HomeSections';
 import { Stage } from '@/components/home/iris/Stage';
 
-/** Homepage: hero → promise → orbit facts → constellation → ask → afford → CTA. */
+/** Homepage: hero → promise → typographic facts → process story → ask → close. */
 export function StudioHome() {
   return (
     <>
