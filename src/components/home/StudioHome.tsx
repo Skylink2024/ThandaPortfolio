@@ -2,22 +2,23 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Reveal } from '@/components/ui/Reveal';
 import { LiquidGlass } from '@/components/ui/LiquidGlass';
 import { SkyFrame } from '@/components/home/sky/frame';
-import { Glass } from '@/components/home/sky/glass';
-import { HOURS, HOME, NAV } from '@/lib/home-sky';
-import { site } from '@data/site';
-import { ease } from '@/lib/motion';
+import { Opening } from '@/components/home/Opening';
+import VitraPricing, { type VitraPlan } from '@/components/ui/vitra-pricing';
+import { wa } from '@/lib/home-sky';
+import { packages } from '@data/pricing';
 
-const STUDIO: Record<string, string> = {
-  '/services': 'Websites, menus, maps, WhatsApp, booking and social media.',
-  '/packages': 'Starter, Business, Get Found on Google, Edit It Yourself and Online Shop.',
-  '/about': `${site.owner}, Cape Town. ${site.tagline}`,
-  '/contact': 'Tell us about your business. We usually reply the same day.',
-};
+const plans: VitraPlan[] = packages.map((pack) => ({
+  id: pack.id,
+  name: pack.name,
+  monthly: pack.price,
+  yearly: pack.price,
+  popular: pack.popular,
+  features: pack.included.slice(0, 4),
+}));
 
 const examples = [
   { src: '/examples/restaurant.jpg', name: 'Harbour Table', kind: 'Restaurant' },
@@ -129,55 +130,9 @@ function ExampleStage() {
 }
 
 export function StudioHome() {
-  const reduced = useReducedMotion();
-
   return (
     <SkyFrame>
-      <section id="hero" className="relative min-h-[100svh]">
-        <Image
-          src="/hero-cinematic.jpg"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[center_42%]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
-        <div className="relative mx-auto flex min-h-[100svh] w-full max-w-[1440px] items-end px-5 pb-16 md:px-10 md:pb-24">
-          <motion.div
-            className="max-w-2xl text-white"
-            initial={reduced ? false : { opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: ease.out }}
-          >
-            <p className="text-micro flex items-center gap-3 text-white/75">
-              <span aria-hidden="true" className="size-1.5 bg-orange" />
-              Cape Town
-            </p>
-            <h1 className="mt-6 text-[clamp(3rem,6.2vw,6rem)] leading-[0.92] font-medium tracking-[-0.05em] text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.35)]">
-              Digital experiences.
-              <br />
-              Built to move businesses forward.
-            </h1>
-            <p className="mt-6 max-w-md text-[1.05rem] leading-relaxed text-white/78">
-              We design and develop exceptional websites that bring brands to life, connect with
-              customers and help businesses grow.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <LiquidGlass firm className="rounded-full transition-transform duration-300 hover:scale-[1.03]">
-                <Link href="/#work" className="inline-flex h-12 items-center px-5 text-sm font-medium">
-                  See example sites
-                </Link>
-              </LiquidGlass>
-              <LiquidGlass firm className="rounded-full transition-transform duration-300 hover:scale-[1.03]">
-                <Link href="/contact" className="inline-flex h-12 items-center px-5 text-sm font-medium">
-                  Let&apos;s Talk
-                </Link>
-              </LiquidGlass>
-            </div>
-          </motion.div>
-        </div>
-      </section>
+      <Opening />
 
       <section id="work" className="scroll-mt-28 pt-16 pb-12">
         <div className="mx-auto w-full max-w-[1440px] px-5 pb-16 md:px-10 md:pb-24">
@@ -195,41 +150,20 @@ export function StudioHome() {
         <ExampleStage />
       </section>
 
-      <section aria-label="The studio" className="px-5 py-20 md:px-8 md:py-28">
-        <div className="mx-auto max-w-[1240px]">
-          <p className="eyebrow">The studio</p>
-          <h2 className="mt-3 max-w-[16ch] text-[clamp(36px,4.6vw,60px)] leading-[1.02] font-semibold tracking-[-0.045em]">
-            Websites for small businesses in Cape Town.
-          </h2>
-          <p className="mt-5 max-w-[48ch] text-[18px] leading-relaxed text-white/75">{site.description}</p>
-          <ul className="mt-12 grid gap-4 sm:grid-cols-2">
-            {NAV.map((item) => (
-              <li key={item.href}>
-                <Glass as="a" href={item.href} className="flex h-full flex-col rounded-[28px] px-7 py-7">
-                  <span className="flex items-center justify-between">
-                    <span className="text-[26px] font-semibold tracking-[-0.035em] text-ink">{item.label}</span>
-                    <span aria-hidden="true" className="text-ink-3">
-                      →
-                    </span>
-                  </span>
-                  <span className="mt-3 max-w-[36ch] text-[15.5px] leading-relaxed text-ink-2">{STUDIO[item.href]}</span>
-                </Glass>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-8 text-[15px] text-white/60">
-            {HOME.whatsappDisplay}
-            <span className="mx-2 text-white/30">·</span>
-            {HOME.email}
-            <span className="mx-2 text-white/30">·</span>
-            {HOME.location}
-            <span className="mx-2 text-white/30">·</span>
-            Mon–Fri {HOURS[0]?.time}
-            <span className="mx-2 text-white/30">·</span>
-            Sat {HOURS[1]?.time}
-          </p>
-        </div>
-      </section>
+      <div id="pricing" className="scroll-mt-24">
+        <VitraPricing
+          plans={plans}
+          image="/hero-cinematic.jpg"
+          currency="R"
+          ctaLabel="Request a quote"
+          showBilling={false}
+          defaultSelected="business"
+          tilt={8}
+          onSelect={(plan) => {
+            window.open(wa(`Hi Thanda, I'd like a quote for the ${plan.name} package.`), '_blank', 'noopener,noreferrer');
+          }}
+        />
+      </div>
     </SkyFrame>
   );
 }
