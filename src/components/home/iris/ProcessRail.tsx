@@ -34,12 +34,12 @@ export function ProcessRail() {
             <span className="text-white/35">( 02 )</span> Process
           </p>
           <SplitTitle
-            text="See it first. Pay when you love it."
-            accent="love"
+            text="How pay-after works"
+            accent="works"
             className="mt-5 text-[clamp(2.2rem,4.6vw,4rem)] leading-[0.98] font-semibold tracking-[-0.045em] text-white"
           />
           <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-white/60">
-            Four clear steps, handled over WhatsApp, so you always know what happens next.
+            You see your website before you spend a cent.
           </p>
         </div>
 

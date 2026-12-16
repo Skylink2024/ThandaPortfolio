@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import { StudioHome } from '@/components/home/StudioHome';
 
-const title = 'Digital experiences built to move businesses forward';
+const title = 'Websites for Small Businesses in Cape Town, Pay When You Love It';
 const description =
-  'We design and develop exceptional websites that bring brands to life, connect with customers and help businesses grow.';
+  'Modern websites for Cape Town small businesses, designed and built in days, not months. No deposit. You pay only when you love it. From R2,500.';
 
 export const metadata: Metadata = {
   title: { absolute: `Brike Web | ${title}` },
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `Brike Web | ${title}`,
     description,
-    images: [{ url: '/hero-studio.jpg', alt: 'Glass meeting a concrete edge, in black and white.' }],
+    images: [{ url: '/og-image.png', alt: 'Brike Web — websites for Cape Town small businesses.' }],
   },
 };
 

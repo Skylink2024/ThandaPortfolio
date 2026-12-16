@@ -36,7 +36,7 @@ export const NAV = [
   { label: 'Contact', href: '/contact' },
 ] as const;
 
-export type ServiceIcon = 'site' | 'menu' | 'map' | 'chat' | 'booking' | 'social';
+export type ServiceIcon = 'site' | 'menu' | 'map' | 'chat' | 'booking' | 'social' | 'shop' | 'seo';
 
 export type Service = {
   id: string;
@@ -44,29 +44,46 @@ export type Service = {
   text: string;
   includes: string[];
   icon: ServiceIcon;
+  fromPrice?: number;
 };
 
-export const SERVICES: Service[] = [
+/** Homepage services — matches live brikeweb.co.za. */
+export const HOME_SERVICES: Service[] = [
   {
     id: 'websites',
     title: 'Business websites',
-    text: 'A clean, fast website that presents your business properly on every screen, starting with the phone.',
-    includes: ['Custom design', 'Mobile-first', 'Your domain'],
+    text: 'One-page sites to full websites with services, gallery, Google Maps and a contact form.',
+    includes: ['Custom design', 'Mobile-first', 'Contact form'],
     icon: 'site',
+    fromPrice: 2500,
   },
   {
-    id: 'menus',
-    title: 'Menus & opening hours',
-    text: 'Menus, services and price lists laid out clearly, with hours customers can find in seconds.',
-    includes: ['Menus', 'Services', 'Hours'],
-    icon: 'menu',
+    id: 'shops',
+    title: 'Online shops',
+    text: 'Product pages, PayFast or Yoco payments and an editor so you can update stock yourself.',
+    includes: ['Products', 'Payments', 'Editor'],
+    icon: 'shop',
+    fromPrice: 12900,
   },
   {
-    id: 'maps',
-    title: 'Maps & directions',
-    text: 'An embedded Google Map and one-tap directions, so new customers arrive without needing to call.',
-    includes: ['Google Maps', 'Directions'],
-    icon: 'map',
+    id: 'google',
+    title: 'Get found on Google',
+    text: 'Google Business Profile, SEO setup and local SEO so nearby customers find you first.',
+    includes: ['GBP', 'SEO', 'Local SEO'],
+    icon: 'seo',
+  },
+];
+
+/** Full services list for /services — detail plus live offerings. */
+export const SERVICES: Service[] = [
+  ...HOME_SERVICES,
+  {
+    id: 'care',
+    title: 'Hosting & care',
+    text: 'Hosting, backups, updates and small edits, so your site stays fast and safe.',
+    includes: ['Hosting', 'Backups', 'Edits'],
+    icon: 'chat',
+    fromPrice: 199,
   },
   {
     id: 'whatsapp',
@@ -76,17 +93,16 @@ export const SERVICES: Service[] = [
     icon: 'chat',
   },
   {
-    id: 'booking',
-    title: 'Booking links',
-    text: 'Connect your booking tool so clients can reserve a table, a cut or an appointment from your site.',
-    includes: ['Appointments', 'Reservations'],
-    icon: 'booking',
-  },
-  {
-    id: 'social',
-    title: 'Social media',
-    text: 'Profiles and posts that match your website, so your business looks the same wherever people find it.',
-    includes: ['Profile setup', 'Post design'],
-    icon: 'social',
+    id: 'maps',
+    title: 'Maps & directions',
+    text: 'An embedded Google Map and one-tap directions, so new customers arrive without needing to call.',
+    includes: ['Google Maps', 'Directions'],
+    icon: 'map',
   },
 ];
+
+export const HOME_STATS = [
+  { label: 'Deposit', value: 'R0' },
+  { label: 'Websites from', value: 'R2,500' },
+  { label: 'Delivery', value: '3–10 days' },
+] as const;
