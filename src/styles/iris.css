@@ -1588,33 +1588,6 @@ html.has-cursor textarea {
   background: #05040e;
 }
 
-.neon-hero__photo {
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 30%;
-  opacity: 0.42;
-  filter: saturate(0.85) contrast(1.05);
-}
-
-.neon-hero--photo .neon-hero__wash {
-  background:
-    linear-gradient(105deg, rgba(5, 4, 14, 0.94) 0%, rgba(5, 4, 14, 0.78) 38%, rgba(5, 4, 14, 0.5) 68%, rgba(5, 4, 14, 0.72) 100%),
-    linear-gradient(180deg, transparent 55%, rgba(5, 4, 14, 0.85) 100%),
-    radial-gradient(55% 50% at 80% 20%, rgba(111, 128, 255, 0.4), transparent 68%),
-    radial-gradient(40% 40% at 20% 80%, rgba(232, 201, 138, 0.12), transparent 70%);
-}
-
-.neon-hero--photo .neon-hero__ribbon-a,
-.neon-hero--photo .neon-hero__ribbon-b {
-  opacity: 0.55;
-}
-
-.neon-hero--photo .neon-hero__beam-a {
-  opacity: 0.65;
-}
-
 .neon-hero__wash {
   inset: -10% -5% 15%;
   background:
@@ -1702,17 +1675,12 @@ html.has-cursor textarea {
 }
 
 /* Plans — cooler columns when no photo */
-.neon-hero--plans:not(.neon-hero--photo) .neon-hero__wash {
+.neon-hero--plans .neon-hero__wash {
   background:
     radial-gradient(40% 70% at 22% 40%, rgba(111, 128, 255, 0.42), transparent 70%),
     radial-gradient(35% 65% at 55% 35%, rgba(90, 109, 255, 0.35), transparent 68%),
     radial-gradient(30% 55% at 82% 50%, rgba(232, 201, 138, 0.18), transparent 70%),
     linear-gradient(180deg, #0a0822 0%, #05040e 100%);
-}
-
-.neon-hero--plans.neon-hero--photo .neon-hero__photo {
-  object-position: center 40%;
-  opacity: 0.38;
 }
 
 .neon-hero--plans .neon-hero__ribbon-a {
@@ -2626,31 +2594,32 @@ html.has-cursor textarea {
   }
 }
 
-.hero-tech-frame {
+/* Clear, visible hero photograph — not buried under wash */
+.hero-shot {
   position: relative;
-  aspect-ratio: 4 / 5;
+  margin: 0;
+  aspect-ratio: 5 / 4;
   overflow: hidden;
-  border: 1px solid rgba(111, 128, 255, 0.28);
+  border: 1px solid rgba(182, 171, 255, 0.28);
   box-shadow:
-    0 0 0 1px rgba(111, 128, 255, 0.08),
-    0 0 48px rgba(111, 128, 255, 0.25);
+    0 0 0 1px rgba(111, 128, 255, 0.1),
+    0 24px 60px rgba(0, 0, 0, 0.45),
+    0 0 50px rgba(111, 128, 255, 0.28);
 }
 
-.hero-tech-frame::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, transparent 40%, rgba(5, 4, 14, 0.55)),
-    radial-gradient(80% 60% at 70% 20%, rgba(111, 128, 255, 0.2), transparent 65%);
-  pointer-events: none;
+@media (min-width: 768px) {
+  .hero-shot {
+    aspect-ratio: 16 / 11;
+    min-height: 340px;
+  }
 }
 
-.hero-tech-img {
+.hero-shot__img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.04);
+  object-position: center;
 }
 
 /* Plans — compact folds + visual price panel */

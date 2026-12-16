@@ -105,7 +105,7 @@ export function PlansView() {
         <div className="mx-auto grid max-w-[1200px] items-end gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
           <div className="plans-visual relative aspect-[4/3] overflow-hidden lg:aspect-auto lg:min-h-[320px]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/heroes/tech-code.jpg" alt="" className="absolute inset-0 size-full object-cover" />
+            <img src="/heroes/plans-hero.jpg" alt="" className="absolute inset-0 size-full object-cover" />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05040e] via-[#05040e]/35 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
               <p className="sec-kicker">From</p>
