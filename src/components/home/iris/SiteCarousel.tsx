@@ -5,8 +5,8 @@ import { useEffect, useState } from 'react';
 
 /** Photos only — no website mockups with headlines that fight the hero title. */
 const SITES = [
-  { src: '/work/vppssa/cover-car.jpg', label: 'Garage' },
-  { src: '/work/fahari-vida/cover.jpg', label: 'Coast' },
+  { src: '/heroes/garage.jpg', label: 'Garage' },
+  { src: '/heroes/coast.jpg', label: 'Coast' },
   { src: '/services/shops.jpg', label: 'Shop' },
   { src: '/services/hosting.jpg', label: 'Hosting' },
   { src: '/services/maps.jpg', label: 'Maps' },
