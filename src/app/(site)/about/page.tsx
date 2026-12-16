@@ -28,20 +28,18 @@ export default async function AboutPage() {
   return (
     <article className="px-5 pt-8 pb-16 text-white md:px-8 md:pt-10 md:pb-20">
         <div className="mx-auto grid max-w-[1240px] items-center gap-10 lg:grid-cols-12 lg:gap-16">
-          {remote ? (
-            <Glass className="overflow-hidden rounded-[32px] lg:col-span-5">
-              <Image
-                src={photoSrc}
-                alt={name}
-                width={900}
-                height={1120}
-                className="aspect-[4/5] w-full object-cover"
-                priority
-                unoptimized
-              />
-            </Glass>
-          ) : null}
-          <div className={remote ? 'lg:col-span-7' : 'lg:col-span-10'}>
+          <Glass className="overflow-hidden rounded-[32px] lg:col-span-5">
+            <Image
+              src={photoSrc}
+              alt={name}
+              width={900}
+              height={1120}
+              className="aspect-[4/5] w-full object-cover"
+              priority
+              unoptimized={remote}
+            />
+          </Glass>
+          <div className="lg:col-span-7">
             <p className="eyebrow">About</p>
             <h1 className="mt-3 text-[clamp(40px,5.4vw,72px)] leading-[0.98] font-semibold tracking-[-0.045em]">
               Meet {name}

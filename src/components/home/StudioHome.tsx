@@ -1,7 +1,13 @@
-import { HomeCta, HomePrices, HomeProcess, HomeServices, WhatWeDo } from '@/components/home/iris/HomeSections';
+import {
+  HomeAffordable,
+  HomeCta,
+  HomeProcess,
+  HomeServices,
+  WhatWeDo,
+} from '@/components/home/iris/HomeSections';
 import { Stage } from '@/components/home/iris/Stage';
 
-/** Homepage: promise, services, pay-after journey, prices, CTA. */
+/** Homepage: promise, services, pay-after, affordability, CTA. */
 export function StudioHome() {
   return (
     <>
@@ -9,7 +15,7 @@ export function StudioHome() {
       <WhatWeDo />
       <HomeServices />
       <HomeProcess />
-      <HomePrices />
+      <HomeAffordable />
       <HomeCta />
     </>
   );

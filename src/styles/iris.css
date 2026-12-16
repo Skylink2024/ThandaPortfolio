@@ -276,8 +276,8 @@ html.has-cursor textarea {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(3, 3, 6, 0.15) 0%, rgba(3, 3, 6, 0.25) 35%, rgba(3, 3, 6, 0.88) 100%),
-    linear-gradient(90deg, rgba(3, 3, 6, 0.55) 0%, transparent 55%);
+    linear-gradient(180deg, rgba(3, 3, 6, 0.35) 0%, rgba(3, 3, 6, 0.2) 28%, rgba(3, 3, 6, 0.92) 100%),
+    linear-gradient(90deg, rgba(3, 3, 6, 0.7) 0%, rgba(3, 3, 6, 0.25) 55%, transparent 100%);
 }
 
 .proc-slide-copy {

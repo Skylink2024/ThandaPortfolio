@@ -4,10 +4,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRef } from 'react';
 import dynamic from 'next/dynamic';
-import { StudioPricing } from '@/components/home/StudioPricing';
 import { formatZAR } from '@/lib/format';
 import { HOME_SERVICES, wa } from '@/lib/home-sky';
-import { homePlans } from '@/lib/studio-plans';
 import { gsap, MOTION_OK, useGSAP } from '@/lib/gsap';
 import { FlowRibbon } from './FlowRibbon';
 import { Rise } from './fx';
@@ -17,14 +15,15 @@ const ShaderAnimation = dynamic(
   { ssr: false },
 );
 
-const SITE_SLIDES = [
+/** Atmospheric slides — not website screenshots. Clear copy on the image. */
+const PROCESS_SLIDES = [
   {
     n: '01',
     kicker: 'Start here',
     title: 'Tell me about your business',
     text: 'WhatsApp me or use the builder. Share your logo, photos, hours and what you sell — that’s enough to begin.',
-    img: '/images/sites/restaurant.jpg',
-    alt: 'Example restaurant website preview',
+    img: '/images/process/01.jpg',
+    alt: 'Calm workspace light',
     label: 'No deposit',
   },
   {
@@ -32,8 +31,8 @@ const SITE_SLIDES = [
     kicker: 'I build first',
     title: 'You get a real preview',
     text: 'I design and build your site with no money upfront. Usually within days you open a working link on your phone.',
-    img: '/images/sites/salon.jpg',
-    alt: 'Example salon website preview',
+    img: '/studio-light.jpg',
+    alt: 'Glass and soft studio light',
     label: 'Days, not months',
   },
   {
@@ -41,8 +40,8 @@ const SITE_SLIDES = [
     kicker: 'We polish it',
     title: 'Ask for every change',
     text: 'Tell me what to tweak — colours, copy, photos, layout. We refine together until it feels like your brand.',
-    img: '/images/sites/barber.jpg',
-    alt: 'Example barbershop website preview',
+    img: '/hero-cinematic.jpg',
+    alt: 'Cinematic glass detail',
     label: 'Until you love it',
   },
   {
@@ -50,42 +49,43 @@ const SITE_SLIDES = [
     kicker: 'Then you pay',
     title: 'Approve — then go live',
     text: 'Happy? You pay once, the site goes live on your domain, and you own it. If it’s not right, you walk away.',
-    img: '/images/sites/shop.jpg',
-    alt: 'Example shop website preview',
+    img: '/images/process/04.jpg',
+    alt: 'People celebrating a launch',
     label: 'Pay after approval',
   },
 ] as const;
 
 /**
  * Promise — living purple light, matched to the hero ion.
+ * Ribbons stay soft so the words stay clear.
  */
 export function WhatWeDo() {
   return (
     <section id="promise" className="promise relative z-10 min-h-[100svh] overflow-hidden">
-      <div className="absolute inset-0">
-        <FlowRibbon className="h-full w-full" intensity={1.05} />
+      <div className="absolute inset-0 opacity-70">
+        <FlowRibbon className="h-full w-full" intensity={0.7} />
       </div>
-      <div className="absolute inset-0 opacity-65 mix-blend-screen">
+      <div className="absolute inset-0 opacity-45 mix-blend-screen">
         <ShaderAnimation
           className="h-full w-full"
           tint="#6f80ff"
           tintMix={0.9}
-          intensity={1.15}
+          intensity={0.95}
           speed={0.48}
           maxDpr={1.25}
         />
       </div>
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#030306]/45 via-[#030306]/12 to-[#030306]/65" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#030306]/70 via-[#030306]/45 to-[#030306]/85" />
 
       <div className="relative z-10 flex min-h-[100svh] flex-col items-center justify-center px-5 py-28 text-center md:px-10">
-        <p className="text-[12px] font-medium tracking-[0.22em] text-white/45 uppercase">How we work</p>
+        <p className="text-[12px] font-medium tracking-[0.22em] text-white/55 uppercase">How we work</p>
         <Rise>
-          <h2 className="mt-6 max-w-[16ch] text-[clamp(2.8rem,8vw,6.2rem)] leading-[0.96] font-semibold tracking-[-0.05em] text-white">
+          <h2 className="mt-6 max-w-[16ch] text-[clamp(2.8rem,8vw,6.2rem)] leading-[0.96] font-semibold tracking-[-0.05em] text-white [text-shadow:0_2px_40px_rgba(0,0,0,0.55)]">
             We do the work.
             <br />
-            <span className="font-serif font-normal italic tracking-[-0.03em] text-white/88">You pay when it’s done.</span>
+            <span className="font-serif font-normal italic tracking-[-0.03em] text-white">You pay when it’s done.</span>
           </h2>
-          <p className="mx-auto mt-7 max-w-[36ch] text-[16px] leading-relaxed text-white/60 md:text-[18px]">
+          <p className="mx-auto mt-7 max-w-[36ch] text-[17px] leading-relaxed text-white/80 md:text-[18px] [text-shadow:0_1px_20px_rgba(0,0,0,0.5)]">
             No deposit. No guessing. A finished website in your hands first — then you decide.
           </p>
           <ul className="mt-10 flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
@@ -96,7 +96,7 @@ export function WhatWeDo() {
             ].map((item) => (
               <li key={item.k} className="text-center">
                 <p className="text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.04em] text-white">{item.k}</p>
-                <p className="mt-1 text-[12px] tracking-[0.14em] text-white/40 uppercase">{item.v}</p>
+                <p className="mt-1 text-[12px] tracking-[0.14em] text-white/55 uppercase">{item.v}</p>
               </li>
             ))}
           </ul>
@@ -109,33 +109,33 @@ export function WhatWeDo() {
 /** Services — matches live site. */
 export function HomeServices() {
   return (
-    <section id="services" className="relative scroll-mt-24 px-5 py-24 md:px-10 md:py-32">
-      <div className="mx-auto max-w-[1100px]">
+    <section id="services" className="relative z-10 scroll-mt-24 px-5 py-24 md:px-10 md:py-32">
+      <div className="mx-auto max-w-[1100px] rounded-[28px] bg-[#030306]/55 px-5 py-10 backdrop-blur-[2px] md:px-10 md:py-12">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="text-[12px] font-medium tracking-[0.16em] text-white/40 uppercase">Services</p>
+            <p className="text-[12px] font-medium tracking-[0.16em] text-white/50 uppercase">Services</p>
             <h2 className="mt-4 max-w-[16ch] text-[clamp(1.9rem,3.8vw,3rem)] leading-[1.08] font-semibold tracking-[-0.035em] text-white">
               What I do
             </h2>
           </div>
-          <Link href="/pricing" className="text-[14px] text-white/55 underline-offset-4 hover:text-white hover:underline">
-            Full pricing →
+          <Link href="/services" className="text-[14px] text-white/70 underline-offset-4 hover:text-white hover:underline">
+            All services →
           </Link>
         </div>
 
-        <ul className="mt-14 divide-y divide-white/10 border-y border-white/10">
+        <ul className="mt-14 divide-y divide-white/15 border-y border-white/15">
           {HOME_SERVICES.map((service, i) => (
             <li key={service.id}>
               <Rise delay={i * 0.04}>
                 <div className="grid gap-3 py-7 md:grid-cols-[72px_1fr_auto] md:items-baseline md:gap-8">
-                  <span className="font-mono text-[12px] text-white/35">0{i + 1}</span>
+                  <span className="font-mono text-[12px] text-white/45">0{i + 1}</span>
                   <div>
                     <h3 className="text-[18px] font-semibold tracking-[-0.02em] text-white md:text-[20px]">
                       {service.title}
                     </h3>
-                    <p className="mt-1.5 max-w-[52ch] text-[15px] leading-relaxed text-white/55">{service.text}</p>
+                    <p className="mt-1.5 max-w-[52ch] text-[15px] leading-relaxed text-white/70">{service.text}</p>
                   </div>
-                  <span className="text-[13px] text-white/45 md:justify-self-end">
+                  <span className="text-[13px] text-white/55 md:justify-self-end">
                     {service.fromPrice != null ? `From ${formatZAR(service.fromPrice)}` : 'Ask'}
                   </span>
                 </div>
@@ -148,7 +148,7 @@ export function HomeServices() {
   );
 }
 
-/** How pay-after works — auto-moving carousel with info on the images. */
+/** How pay-after works — auto carousel with atmosphere photos + clear copy on the image. */
 export function HomeProcess() {
   const track = useRef<HTMLDivElement>(null);
 
@@ -206,7 +206,6 @@ export function HomeProcess() {
         pauseAuto(2500);
       };
 
-      // Auto-advance while in view.
       let visible = false;
       const io = new IntersectionObserver(
         (entries) => {
@@ -260,24 +259,24 @@ export function HomeProcess() {
   });
 
   return (
-    <section id="process" className="relative scroll-mt-24 py-16 md:py-24">
+    <section id="process" className="relative z-10 scroll-mt-24 py-16 md:py-24">
       <div className="mx-auto max-w-[1100px] px-5 md:px-10">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-[640px]">
-            <p className="text-[12px] font-medium tracking-[0.16em] text-white/40 uppercase">Process</p>
+            <p className="text-[12px] font-medium tracking-[0.16em] text-white/50 uppercase">Process</p>
             <h2 className="mt-4 text-[clamp(2rem,4.4vw,3.6rem)] leading-[1.05] font-semibold tracking-[-0.04em] text-white">
               How pay-after works
             </h2>
-            <p className="mt-4 text-[16px] leading-relaxed text-white/55">
+            <p className="mt-4 text-[16px] leading-relaxed text-white/70">
               Four clear steps. You see the site before you spend a cent.
             </p>
           </div>
-          <p className="hidden text-[13px] text-white/35 md:block">Auto-plays · drag to explore</p>
+          <p className="hidden text-[13px] text-white/40 md:block">Auto-plays · drag to explore</p>
         </div>
       </div>
 
       <div ref={track} className="proc-carousel mt-12 md:mt-16" aria-label="Pay-after steps carousel">
-        {SITE_SLIDES.map((slide) => (
+        {PROCESS_SLIDES.map((slide) => (
           <article key={slide.n} className="proc-slide">
             <div className="proc-slide-frame">
               <div className="relative aspect-[16/10]">
@@ -286,61 +285,57 @@ export function HomeProcess() {
                   alt={slide.alt}
                   fill
                   sizes="(min-width: 768px) 720px, 85vw"
-                  className="object-cover object-top"
+                  className="object-cover"
                   draggable={false}
                 />
                 <div className="proc-slide-veil" />
                 <div className="proc-slide-copy">
                   <div className="flex items-center justify-between gap-3">
-                    <p className="font-mono text-[12px] tracking-[0.18em] text-white/70">
+                    <p className="font-mono text-[12px] tracking-[0.18em] text-white/80">
                       {slide.n} · {slide.kicker}
                     </p>
-                    <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] tracking-[0.12em] text-white/85 uppercase backdrop-blur-md">
+                    <span className="rounded-full border border-white/25 bg-black/35 px-3 py-1 text-[11px] tracking-[0.12em] text-white uppercase backdrop-blur-md">
                       {slide.label}
                     </span>
                   </div>
-                  <h3 className="mt-4 max-w-[18ch] text-[clamp(1.55rem,3vw,2.15rem)] leading-[1.08] font-semibold tracking-[-0.035em] text-white">
+                  <h3 className="mt-4 max-w-[18ch] text-[clamp(1.65rem,3.2vw,2.3rem)] leading-[1.08] font-semibold tracking-[-0.035em] text-white">
                     {slide.title}
                   </h3>
-                  <p className="mt-3 max-w-[42ch] text-[14px] leading-relaxed text-white/75 md:text-[15px]">{slide.text}</p>
+                  <p className="mt-3 max-w-[42ch] text-[15px] leading-relaxed text-white/85 md:text-[16px]">{slide.text}</p>
                 </div>
               </div>
             </div>
           </article>
         ))}
       </div>
-      <p className="mt-4 px-5 text-center text-[12px] text-white/30 md:px-10">
-        Example website looks on the cards — fictional businesses, not client work.
-      </p>
     </section>
   );
 }
 
-/** Three once-off prices. */
-export function HomePrices() {
+/** Soft affordability beat — no price cards. */
+export function HomeAffordable() {
   return (
-    <section id="plans" className="relative scroll-mt-24 pt-20 pb-12 md:pt-28 md:pb-16">
-      <div className="mx-auto max-w-[720px] px-5 text-center md:px-10">
-        <p className="text-[12px] font-medium tracking-[0.16em] text-white/40 uppercase">Prices</p>
-        <h2 className="mt-4 text-[clamp(1.9rem,3.8vw,3rem)] leading-[1.08] font-semibold tracking-[-0.035em] text-white">
-          Honest prices. Pay only when you love it.
-        </h2>
-        <p className="mx-auto mt-4 max-w-[40ch] text-[15px] leading-relaxed text-white/55">
-          Once-off in Rand. No deposit. Nothing to pay until you approve your website.
-        </p>
-        <ul className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-1 text-[13px] text-white/45">
-          {homePlans.map((plan) => (
-            <li key={plan.id}>
-              {plan.name} {formatZAR(plan.monthly)}
-            </li>
-          ))}
-        </ul>
-      </div>
-      <StudioPricing plans={homePlans} />
-      <div className="mx-auto flex justify-center px-5 md:px-10">
-        <Link href="/pricing" className="text-[14px] text-white/55 underline-offset-4 hover:text-white hover:underline">
-          See every plan and what’s included →
-        </Link>
+    <section id="affordable" className="relative z-10 scroll-mt-24 px-5 py-28 md:px-10 md:py-36">
+      <div className="mx-auto max-w-[820px] text-center">
+        <p className="text-[12px] font-medium tracking-[0.16em] text-white/50 uppercase">Simple pricing</p>
+        <Rise>
+          <h2 className="mt-5 text-[clamp(2.2rem,5vw,4rem)] leading-[1.05] font-semibold tracking-[-0.04em] text-white">
+            A proper website shouldn’t cost a fortune.
+          </h2>
+          <p className="mx-auto mt-6 max-w-[42ch] text-[16px] leading-relaxed text-white/70 md:text-[17px]">
+            Once-off packages from {formatZAR(2500)}. No deposit. No monthly trap. You only pay when you approve the
+            design — and every Rand stays clear before you start.
+          </p>
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+            <Link href="/packages" className="pill pill-light">
+              See plans
+            </Link>
+            <a href={wa('Hi Thanda, I’d like a simple quote for my business website.')} target="_blank" rel="noopener noreferrer" className="pill pill-volt">
+              Ask for a quote
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
+        </Rise>
       </div>
     </section>
   );
@@ -349,14 +344,14 @@ export function HomePrices() {
 /** Closing call to action. */
 export function HomeCta() {
   return (
-    <section id="start" className="relative scroll-mt-24 px-5 py-28 md:px-10 md:py-36">
+    <section id="start" className="relative z-10 scroll-mt-24 px-5 py-28 md:px-10 md:py-36">
       <div className="mx-auto max-w-[720px] text-center">
-        <p className="text-[12px] font-medium tracking-[0.16em] text-white/40 uppercase">Start a project</p>
+        <p className="text-[12px] font-medium tracking-[0.16em] text-white/50 uppercase">Start a project</p>
         <Rise>
           <h2 className="mt-5 text-[clamp(2.2rem,4.6vw,3.8rem)] leading-[1.05] font-semibold tracking-[-0.04em] text-white">
             Ready to see your website before you pay?
           </h2>
-          <p className="mx-auto mt-5 max-w-[40ch] text-[16px] leading-relaxed text-white/55">
+          <p className="mx-auto mt-5 max-w-[40ch] text-[16px] leading-relaxed text-white/70">
             Design it now or send me a message. I usually reply the same day. Mon–Fri 08:00–17:00, Sat 09:00–13:00
             SAST.
           </p>
