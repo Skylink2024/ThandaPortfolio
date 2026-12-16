@@ -60,13 +60,14 @@ export function Chrome() {
 
   const close = () => setOpen(false);
   const home = pathname === '/';
+  const photoHero = pathname.startsWith('/services');
 
   return (
     <>
       <header
         className={[
           'bar',
-          solid ? 'is-solid' : '',
+          solid || photoHero ? 'is-solid' : '',
           hidden && !open ? 'is-away' : '',
           home ? 'bar-intro' : '',
         ].join(' ')}

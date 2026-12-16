@@ -14,7 +14,7 @@ const SITES = [
   { src: '/work/vppssa/cover-car.jpg', label: 'VPPSSA' },
 ] as const;
 
-/** Soft crossfade of real website screens — sits beside the services hero copy. */
+/** Full-bleed cycling website screens for the Services hero. */
 export function SiteCarousel() {
   const [index, setIndex] = useState(0);
   const reduce = useReducedMotion();
@@ -29,22 +29,20 @@ export function SiteCarousel() {
   }, [reduce]);
 
   return (
-    <div className="site-carousel" aria-hidden="true">
-      <div className="site-carousel__frame">
-        <AnimatePresence mode="wait">
-          <motion.img
-            key={current.src}
-            src={current.src}
-            alt=""
-            className="site-carousel__img"
-            initial={reduce ? false : { opacity: 0, scale: 1.04 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={reduce ? undefined : { opacity: 0, scale: 0.98 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          />
-        </AnimatePresence>
-        <div className="site-carousel__chrome" />
-      </div>
+    <div className="site-carousel site-carousel--hero" aria-hidden="true">
+      <AnimatePresence mode="sync">
+        <motion.img
+          key={current.src}
+          src={current.src}
+          alt=""
+          className="site-carousel__img"
+          initial={reduce ? false : { opacity: 0, scale: 1.06 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={reduce ? undefined : { opacity: 0 }}
+          transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+        />
+      </AnimatePresence>
+      <div className="site-carousel__veil" />
       <div className="site-carousel__dots" role="presentation">
         {SITES.map((site, i) => (
           <button
