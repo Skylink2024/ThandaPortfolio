@@ -1,15 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { wa } from '@/lib/home-sky';
+import { gsap, MOTION_OK, useGSAP } from '@/lib/gsap';
 import { Ion } from './Ion';
-
-const PILLS = [
-  { href: '/', label: 'Home' },
-  { href: '/services', label: 'Services' },
-  { href: '/packages', label: 'Plans' },
-] as const;
 
 const WORD = ['B', 'R', 'I', 'K', 'E'] as const;
 
@@ -19,44 +14,40 @@ function delay(seconds: number) {
 
 export function Stage() {
   const [run, setRun] = useState(0);
+  const root = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(MOTION_OK, () => {
+        const away = { trigger: root.current, start: 'top top', end: 'bottom top', scrub: 1 };
+        gsap.to('.ion-sky', { yPercent: -18, scale: 1.12, ease: 'none', scrollTrigger: away });
+        gsap.to('.hero-copy', { yPercent: 30, opacity: 0, filter: 'blur(10px)', ease: 'none', scrollTrigger: away });
+        gsap.to('.hero-ion h1', { scale: 1.25, letterSpacing: '0.6em', ease: 'none', scrollTrigger: away });
+
+        const sky = root.current?.querySelector('.ion-sky');
+        if (!sky) return;
+        const x = gsap.quickTo(sky, 'x', { duration: 1.6, ease: 'power3.out' });
+        const r = gsap.quickTo(sky, 'rotate', { duration: 1.6, ease: 'power3.out' });
+        const move = (event: PointerEvent) => {
+          const n = event.clientX / window.innerWidth - 0.5;
+          x(n * -50);
+          r(n * 3);
+        };
+        window.addEventListener('pointermove', move, { passive: true });
+        return () => window.removeEventListener('pointermove', move);
+      });
+      return () => mm.revert();
+    },
+    { scope: root, dependencies: [run], revertOnUpdate: true },
+  );
 
   return (
-    <section key={run} className="hero-ion relative z-10 min-h-[100svh] overflow-hidden text-white">
+    <section ref={root} key={run} className="hero-ion relative z-10 min-h-[100svh] overflow-hidden text-white">
       <Ion />
 
       <div className="relative z-10 flex min-h-[100svh] flex-col">
-        <div className="ion-in flex items-center justify-between gap-3 px-4 pt-4 md:px-8 md:pt-5" style={delay(0.4)}>
-          <Link href="/" className="text-[13px] font-semibold tracking-[0.3em]">
-            BRIKE
-          </Link>
-          <nav aria-label="Opening" className="flex items-center gap-1 rounded-full p-1 text-[12px]">
-            {PILLS.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={item.href === '/' ? 'page' : undefined}
-                className={
-                  item.href === '/'
-                    ? 'rounded-full bg-white px-3.5 py-1 font-medium text-[#0b0b18]'
-                    : 'rounded-full px-3.5 py-1 text-white/75 hover:text-white'
-                }
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-          <Link
-            href="/contact"
-            aria-label="Contact"
-            className="grid size-8 place-items-center rounded-lg bg-white/10 text-white/85 hover:bg-white/20 hover:text-white"
-          >
-            <svg viewBox="0 0 16 16" className="size-3.5" aria-hidden="true">
-              <path fill="currentColor" d="M2 2h5v5H2V2zm7 0h5v5H9V2zM2 9h5v5H2V9zm7 0h5v5H9V9z" />
-            </svg>
-          </Link>
-        </div>
-
-        <div className="flex flex-1 flex-col items-center justify-center px-5 pt-6 pb-20 text-center">
+        <div className="hero-copy flex flex-1 flex-col items-center justify-center px-5 pt-24 pb-20 text-center">
           <span
             aria-hidden="true"
             className="ion-in mb-4 grid size-10 place-items-center rounded-full border border-white/15 bg-white/10 text-white/85 backdrop-blur-md"
@@ -88,6 +79,7 @@ export function Stage() {
               type="button"
               onClick={() => setRun((value) => value + 1)}
               aria-label="Replay the opening"
+              data-cursor="Replay"
               className="ion-play absolute top-[62%] left-1/2 grid size-[clamp(3.6rem,7vw,5.4rem)] -translate-x-1/2 place-items-center rounded-full border border-white/25 bg-[rgba(98,78,255,0.38)] shadow-[0_0_40px_rgba(110,90,255,0.65),inset_0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-xl"
             >
               <svg viewBox="0 0 24 24" className="ml-1 size-[38%]" aria-hidden="true">
@@ -115,6 +107,7 @@ export function Stage() {
             </a>
             <Link
               href="#plans"
+              data-cursor="Prices"
               className="inline-flex h-10 items-center rounded-full border border-[#5b4bff] bg-[#0d0b2e] px-5 text-[13px] font-medium text-white shadow-[0_0_24px_rgba(91,75,255,0.45)] hover:bg-[#171352]"
             >
               See plans

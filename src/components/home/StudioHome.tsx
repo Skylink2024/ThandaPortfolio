@@ -1,15 +1,18 @@
+import { Examples, Facts, Manifesto, Plans, Process, ServiceRail, Words, Zoom } from '@/components/home/iris/HomeFlow';
 import { Stage } from '@/components/home/iris/Stage';
-import { NightCall, NightFacts, NightPlans, NightProcess, NightServices } from '@/components/home/iris/Sections';
 
 export function StudioHome() {
   return (
     <>
       <Stage />
-      <NightFacts />
-      <NightServices />
-      <NightProcess />
-      <NightPlans />
-      <NightCall />
+      <Manifesto />
+      <Words />
+      <ServiceRail />
+      <Zoom />
+      <Examples />
+      <Process />
+      <Facts />
+      <Plans />
     </>
   );
 }

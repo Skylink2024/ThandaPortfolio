@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { SkyServices } from '@/components/home/sky/services';
+import { ServicesView } from '@/components/home/iris/ServicesView';
 
 export const metadata: Metadata = {
   title: 'Services',
@@ -9,7 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function ServicesPage() {
-  return (
-    <SkyServices className="py-10 md:py-14" />
-  );
+  return <ServicesView />;
 }

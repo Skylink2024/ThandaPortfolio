@@ -19,6 +19,7 @@ export function Ion() {
     <div className="ion" aria-hidden="true">
       <div className="ion-grid" />
       <div className="ion-haze" />
+      <div className="ion-sky">
       <div className="ion-arc ion-bloom">
         <i />
       </div>
@@ -32,6 +33,7 @@ export function Ion() {
         <i />
       </div>
       <div className="ion-flash" />
+      </div>
       {DUST.map((dot) => (
         <span
           key={`${dot.x}-${dot.y}`}

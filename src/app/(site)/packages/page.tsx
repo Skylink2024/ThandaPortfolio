@@ -1,15 +1,13 @@
 import type { Metadata } from 'next';
-import { Packages } from '@/components/home/sky/packages';
+import { PlansView } from '@/components/home/iris/PlansView';
 
 export const metadata: Metadata = {
-  title: 'Packages',
+  title: 'Plans',
   description:
     'Starter, Business, Get Found on Google, Edit It Yourself and Online Shop. Brike Web, Cape Town. You see the site before you pay.',
   alternates: { canonical: '/packages' },
 };
 
 export default function PackagesPage() {
-  return (
-    <Packages className="py-10 md:py-14" />
-  );
+  return <PlansView />;
 }

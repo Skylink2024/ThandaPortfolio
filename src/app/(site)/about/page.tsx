@@ -26,7 +26,7 @@ export default async function AboutPage() {
   const name = about.name?.trim() || 'Thanda Manuel';
 
   return (
-    <article className="px-5 pt-8 pb-16 text-[#1a1a1a] md:px-8 md:pt-10 md:pb-20">
+    <article className="px-5 pt-8 pb-16 text-white md:px-8 md:pt-10 md:pb-20">
         <div className="mx-auto grid max-w-[1240px] items-center gap-10 lg:grid-cols-12 lg:gap-16">
           {remote ? (
             <Glass className="overflow-hidden rounded-[32px] lg:col-span-5">
@@ -46,12 +46,12 @@ export default async function AboutPage() {
             <h1 className="mt-3 text-[clamp(40px,5.4vw,72px)] leading-[0.98] font-semibold tracking-[-0.045em]">
               Meet {name}
             </h1>
-            <p className="mt-4 text-[18px] text-[#1a1a1a]/70">{about.headline?.trim()}</p>
-            <p className="mt-8 max-w-[58ch] text-[17px] leading-relaxed whitespace-pre-wrap text-[#1a1a1a]/80">{bio}</p>
+            <p className="mt-4 text-[18px] text-white/70">{about.headline?.trim()}</p>
+            <p className="mt-8 max-w-[58ch] text-[17px] leading-relaxed whitespace-pre-wrap text-white/80">{bio}</p>
             <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-[15px]">
               {socials.map((social) => (
                 <li key={social.label}>
-                  <a href={social.href} target="_blank" rel="noopener noreferrer" className="text-[#1a1a1a]/75 hover:text-[#1a1a1a]">
+                  <a href={social.href} target="_blank" rel="noopener noreferrer" className="text-white/75 hover:text-white">
                     {social.label}
                     <span className="sr-only"> (opens in a new tab)</span>
                   </a>
@@ -71,7 +71,7 @@ export default async function AboutPage() {
           ))}
         </ul>
         <p className="mx-auto mt-12 max-w-[1240px]">
-          <Link href="/contact" className="text-[16px] text-[#1a1a1a]/80 underline decoration-black/30 underline-offset-4 hover:text-[#1a1a1a]">
+          <Link href="/contact" className="text-[16px] text-white/80 underline decoration-white/30 underline-offset-4 hover:text-white">
             Start a project
           </Link>
         </p>

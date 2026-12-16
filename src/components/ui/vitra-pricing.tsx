@@ -44,6 +44,8 @@ export type VitraPricingProps = {
   water?: boolean;
   /** Hide the monthly / yearly switch. Prices are shown once. */
   showBilling?: boolean;
+  /** Draw the backdrop photograph. Off lets the page show through the glass. */
+  photo?: boolean;
   onSelect?: (plan: VitraPlan, billing: VitraBilling) => void;
   onBillingChange?: (billing: VitraBilling) => void;
   className?: string;
@@ -434,6 +436,7 @@ export default function VitraPricing({
   tilt = 11,
   water = true,
   showBilling = true,
+  photo = true,
   onSelect,
   onBillingChange,
   className = "",
@@ -506,15 +509,23 @@ export default function VitraPricing({
   );
 
   return (
-    <section className={`vt-stage${reduce ? " vt-still" : ""} ${className}`} aria-label="Pricing" onPointerMove={lean}>
+    <section
+      className={`vt-stage${reduce ? " vt-still" : ""}${photo ? "" : " vt-bare"} ${className}`}
+      aria-label="Pricing"
+      onPointerMove={lean}
+    >
       <style>{css(water ? filterId : null)}</style>
 
-      <div className="vt-photo" aria-hidden="true">
-        <div className="vt-drift">
-          <motion.img className="vt-photo-img" src={image} alt="" style={{ x: sx, y: sy }} draggable={false} />
-        </div>
-      </div>
-      <div className="vt-shade" aria-hidden="true" />
+      {photo ? (
+        <>
+          <div className="vt-photo" aria-hidden="true">
+            <div className="vt-drift">
+              <motion.img className="vt-photo-img" src={image} alt="" style={{ x: sx, y: sy }} draggable={false} />
+            </div>
+          </div>
+          <div className="vt-shade" aria-hidden="true" />
+        </>
+      ) : null}
 
       {water && (
         <svg className="vt-defs" aria-hidden="true" width="0" height="0">
@@ -588,6 +599,7 @@ const css = (filterId: string | null) => `
   font:400 14px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   -webkit-font-smoothing:antialiased; color-scheme:dark;
 }
+.vt-stage.vt-bare{background:transparent;min-height:0;padding:24px 16px 32px;overflow:visible}
 .vt-stage *,.vt-stage *::before,.vt-stage *::after{box-sizing:border-box}
 .vt-stage button{font:inherit;color:inherit}
 .vt-sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
