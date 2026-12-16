@@ -4,9 +4,9 @@ import Link from 'next/link';
 import { useEffect, useId, useState } from 'react';
 import { formatZAR } from '@/lib/format';
 import { wa } from '@/lib/home-sky';
-import { Glass } from '@/components/home/sky/glass';
 import { cn } from '@/lib/cn';
 import { Rise } from './fx';
+import { Neon } from './Neon';
 
 const FACTS = [
   {
@@ -120,7 +120,7 @@ export function WhatWeDo() {
   );
 }
 
-/** Neon orbit — glass facts that circle the deal. */
+/** Neon orbit — facts that circle the deal. */
 export function HomeFacts() {
   const [open, setOpen] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -138,7 +138,7 @@ export function HomeFacts() {
     <section id="facts" className="relative z-10 scroll-mt-24 px-5 py-16 md:px-10 md:py-28">
       <div className="mx-auto max-w-[1100px]">
         <div className="text-center">
-          <p className="text-[12px] font-medium tracking-[0.16em] text-white/50 uppercase">The deal</p>
+          <p className="text-[12px] font-medium tracking-[0.16em] text-[#b6abff]/80 uppercase">The deal</p>
           <h2 className="mt-4 text-[clamp(1.9rem,4vw,3rem)] font-semibold tracking-[-0.04em] text-white">
             Three facts. Touch one.
           </h2>
@@ -153,11 +153,13 @@ export function HomeFacts() {
           <div className={cn('orbit-ring orbit-ring-b', paused && 'is-paused')} aria-hidden="true" />
 
           <div className="absolute inset-0 grid place-items-center">
-            <Glass tilt={5} className="glass-literal glass-literal-on relative z-10 w-[min(72%,280px)] rounded-[32px] p-7 text-center md:p-8">
-              <p className="text-[11px] tracking-[0.16em] text-white/50 uppercase">{fact.v}</p>
-              <p className="mt-2 text-[clamp(2.4rem,6vw,3.4rem)] font-semibold tracking-[-0.045em] text-white">{fact.k}</p>
+            <Neon active className="relative z-10 w-[min(72%,280px)] rounded-[28px] p-7 text-center md:p-8">
+              <p className="text-[11px] tracking-[0.16em] text-[#b6abff] uppercase">{fact.v}</p>
+              <p className="mt-2 text-[clamp(2.4rem,6vw,3.4rem)] font-semibold tracking-[-0.045em] text-white neon-text">
+                {fact.k}
+              </p>
               <p className="mx-auto mt-3 max-w-[26ch] text-[14px] leading-relaxed text-white/70">{fact.detail}</p>
-            </Glass>
+            </Neon>
           </div>
 
           {FACTS.map((item, i) => {
@@ -178,12 +180,12 @@ export function HomeFacts() {
                   setPaused(true);
                 }}
               >
-                <Glass tilt={4} className={cn('glass-literal rounded-full px-4 py-3 md:px-5 md:py-3.5', on && 'glass-literal-on')}>
-                  <span className="block text-[10px] tracking-[0.14em] text-white/50 uppercase">{item.v}</span>
+                <Neon active={on} className="rounded-full px-4 py-3 md:px-5 md:py-3.5">
+                  <span className="block text-[10px] tracking-[0.14em] text-[#b6abff]/80 uppercase">{item.v}</span>
                   <span className="mt-0.5 block whitespace-nowrap text-[15px] font-semibold tracking-[-0.02em] text-white md:text-[16px]">
                     {item.k}
                   </span>
-                </Glass>
+                </Neon>
               </button>
             );
           })}
@@ -193,11 +195,11 @@ export function HomeFacts() {
           {FACTS.map((item, i) => (
             <li key={item.v}>
               <button type="button" className="w-full text-left" onClick={() => setOpen(i)}>
-                <Glass tilt={3} className={cn('glass-literal rounded-[24px] p-5', open === i && 'glass-literal-on')}>
-                  <p className="text-[11px] tracking-[0.14em] text-white/45 uppercase">{item.v}</p>
-                  <p className="mt-1 text-[22px] font-semibold text-white">{item.k}</p>
+                <Neon active={open === i} className="rounded-[22px] p-5">
+                  <p className="text-[11px] tracking-[0.14em] text-[#b6abff]/80 uppercase">{item.v}</p>
+                  <p className="mt-1 text-[22px] font-semibold text-white neon-text">{item.k}</p>
                   <p className="mt-2 text-[14px] text-white/65">{item.detail}</p>
-                </Glass>
+                </Neon>
               </button>
             </li>
           ))}
@@ -207,7 +209,7 @@ export function HomeFacts() {
   );
 }
 
-/** Constellation process — glass nodes linked by neon path. */
+/** Constellation process — neon nodes linked by a lit path. */
 export function HomeProcess() {
   const [active, setActive] = useState(0);
   const step = STEPS[active]!;
@@ -217,12 +219,12 @@ export function HomeProcess() {
     <section id="process" className="relative z-10 scroll-mt-24 px-5 py-20 md:px-10 md:py-28">
       <div className="mx-auto max-w-[1100px]">
         <div className="max-w-[560px]">
-          <p className="text-[12px] font-medium tracking-[0.16em] text-white/50 uppercase">Process</p>
+          <p className="text-[12px] font-medium tracking-[0.16em] text-[#b6abff]/80 uppercase">Process</p>
           <h2 className="mt-4 text-[clamp(2rem,4.4vw,3.4rem)] leading-[1.05] font-semibold tracking-[-0.04em] text-white">
             How pay-after works
           </h2>
           <p className="mt-4 text-[16px] leading-relaxed text-white/65">
-            Four glass steps. Tap a star — the path lights up.
+            Four neon steps. Tap a star — the path lights up.
           </p>
         </div>
 
@@ -245,12 +247,12 @@ export function HomeProcess() {
                     aria-current={on ? 'step' : undefined}
                   >
                     <span className={cn('constellation-dot mx-auto mb-4', lit && 'is-lit', on && 'is-on')} aria-hidden="true" />
-                    <Glass tilt={3} className={cn('glass-literal rounded-[24px] p-5 md:p-6', on && 'glass-literal-on')}>
+                    <Neon active={on} className="rounded-[22px] p-5 md:p-6">
                       <p className="font-mono text-[11px] tracking-[0.18em] text-[#b6abff]">{item.n}</p>
                       <h3 className="mt-2 text-[15px] font-semibold tracking-[-0.02em] text-white md:text-[16px]">
                         {item.title}
                       </h3>
-                    </Glass>
+                    </Neon>
                   </button>
                 </li>
               );
@@ -259,7 +261,7 @@ export function HomeProcess() {
         </div>
 
         <Rise key={step.n}>
-          <Glass tilt={4} className="glass-literal glass-literal-on mt-8 rounded-[28px] p-7 md:mt-10 md:p-9">
+          <Neon active className="mt-8 rounded-[26px] p-7 md:mt-10 md:p-9">
             <p className="font-mono text-[12px] tracking-[0.18em] text-[#b6abff]">
               {step.n} · Step {active + 1} of {STEPS.length}
             </p>
@@ -267,14 +269,14 @@ export function HomeProcess() {
               {step.title}
             </h3>
             <p className="mt-3 max-w-[52ch] text-[15px] leading-relaxed text-white/70 md:text-[16px]">{step.text}</p>
-          </Glass>
+          </Neon>
         </Rise>
       </div>
     </section>
   );
 }
 
-/** Ask about their business — glass gate that opens a plan + WhatsApp. */
+/** Ask about their business — neon gate that opens a plan + WhatsApp. */
 export function BusinessAsk() {
   const [choice, setChoice] = useState<(typeof BUSINESS)[number] | null>(null);
   const [note, setNote] = useState('');
@@ -291,13 +293,13 @@ export function BusinessAsk() {
     <section id="ask" className="relative z-10 scroll-mt-24 px-5 py-20 md:px-10 md:py-28">
       <div className="mx-auto max-w-[920px]">
         <Rise>
-          <Glass tilt={4} className="glass-literal glass-literal-on overflow-hidden rounded-[32px] p-7 md:p-10">
-            <p className="text-[12px] font-medium tracking-[0.16em] text-white/50 uppercase">Start here</p>
+          <Neon active className="overflow-hidden rounded-[28px] p-7 md:p-10">
+            <p className="text-[12px] font-medium tracking-[0.16em] text-[#b6abff]/80 uppercase">Start here</p>
             <h2 className="mt-4 text-[clamp(1.9rem,4.2vw,3rem)] leading-[1.08] font-semibold tracking-[-0.04em] text-white">
               What kind of business do you run?
             </h2>
             <p className="mt-4 max-w-[44ch] text-[15px] leading-relaxed text-white/65 md:text-[16px]">
-              Tap one. I’ll open a clear next step — plan idea + WhatsApp — in glass.
+              Tap one. I’ll open a clear next step — plan idea + WhatsApp.
             </p>
 
             <ul className="mt-8 flex flex-wrap gap-2.5">
@@ -326,12 +328,12 @@ export function BusinessAsk() {
             >
               <div className="overflow-hidden">
                 {picked ? (
-                  <div className="ask-reveal rounded-[24px] border border-white/15 bg-white/[0.06] p-6 backdrop-blur-xl md:p-7">
-                    <p className="text-[12px] tracking-[0.14em] text-white/45 uppercase">Suggested for you</p>
+                  <div className="ask-reveal rounded-[22px] p-6 md:p-7">
+                    <p className="text-[12px] tracking-[0.14em] text-[#b6abff]/80 uppercase">Suggested for you</p>
                     <p className="mt-2 text-[clamp(1.4rem,3vw,1.9rem)] font-semibold tracking-[-0.03em] text-white">
                       {picked.plan}
                       {picked.price ? (
-                        <span className="ml-2 text-[16px] font-medium text-white/60">
+                        <span className="ml-2 text-[16px] font-medium text-[#b6abff]">
                           from {formatZAR(picked.price)}
                         </span>
                       ) : null}
@@ -354,7 +356,7 @@ export function BusinessAsk() {
                         WhatsApp this
                         <span className="sr-only"> (opens in a new tab)</span>
                       </a>
-                      <Link href={picked.href} className="pill pill-glass">
+                      <Link href={picked.href} className="pill pill-neon">
                         See plans
                       </Link>
                       <Link href="/build" className="text-[14px] text-white/65 underline-offset-4 hover:text-white hover:underline">
@@ -365,21 +367,21 @@ export function BusinessAsk() {
                 ) : null}
               </div>
             </div>
-          </Glass>
+          </Neon>
         </Rise>
       </div>
     </section>
   );
 }
 
-/** Soft affordability — literal glass panel. */
+/** Soft affordability — neon panel. */
 export function HomeAffordable() {
   return (
     <section id="affordable" className="relative z-10 scroll-mt-24 px-5 py-20 md:px-10 md:py-28">
       <div className="mx-auto max-w-[720px]">
         <Rise>
-          <Glass tilt={3} className="glass-literal rounded-[32px] px-7 py-10 text-center md:px-12 md:py-12">
-            <p className="text-[12px] font-medium tracking-[0.16em] text-white/50 uppercase">Simple pricing</p>
+          <Neon className="rounded-[28px] px-7 py-10 text-center md:px-12 md:py-12">
+            <p className="text-[12px] font-medium tracking-[0.16em] text-[#b6abff]/80 uppercase">Simple pricing</p>
             <h2 className="mt-5 text-[clamp(1.85rem,4vw,2.8rem)] leading-[1.08] font-semibold tracking-[-0.04em] text-white">
               A proper website shouldn’t cost a fortune.
             </h2>
@@ -388,7 +390,7 @@ export function HomeAffordable() {
               before you start.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <Link href="/packages" className="pill pill-glass">
+              <Link href="/packages" className="pill pill-neon">
                 See plans
               </Link>
               <a
@@ -401,21 +403,21 @@ export function HomeAffordable() {
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
             </div>
-          </Glass>
+          </Neon>
         </Rise>
       </div>
     </section>
   );
 }
 
-/** Closing call — literal glass. */
+/** Closing call — neon panel. */
 export function HomeCta() {
   return (
     <section id="start" className="relative z-10 scroll-mt-24 px-5 py-24 md:px-10 md:py-32">
       <div className="mx-auto max-w-[720px]">
         <Rise>
-          <Glass tilt={3} className="glass-literal glass-literal-on rounded-[32px] px-7 py-12 text-center md:px-12 md:py-14">
-            <p className="text-[12px] font-medium tracking-[0.16em] text-white/50 uppercase">Start a project</p>
+          <Neon active className="rounded-[28px] px-7 py-12 text-center md:px-12 md:py-14">
+            <p className="text-[12px] font-medium tracking-[0.16em] text-[#b6abff]/80 uppercase">Start a project</p>
             <h2 className="mt-5 text-[clamp(2rem,4.4vw,3.2rem)] leading-[1.06] font-semibold tracking-[-0.04em] text-white">
               Ready to see your website before you pay?
             </h2>
@@ -424,7 +426,7 @@ export function HomeCta() {
               SAST.
             </p>
             <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-              <Link href="/build" className="pill pill-glass">
+              <Link href="/build" className="pill pill-neon">
                 Design my website
               </Link>
               <a href={wa()} target="_blank" rel="noopener noreferrer" className="pill pill-volt">
@@ -432,7 +434,7 @@ export function HomeCta() {
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
             </div>
-          </Glass>
+          </Neon>
         </Rise>
       </div>
     </section>

@@ -44,12 +44,12 @@ export function PageHero({
         {showCtas ? (
           <Rise delay={0.55} className="mt-9 flex flex-wrap items-center gap-3">
             {primaryHref.startsWith('http') || primaryHref.startsWith('mailto:') ? (
-              <a href={primaryHref} target="_blank" rel="noopener noreferrer" className="pill pill-glass">
+              <a href={primaryHref} target="_blank" rel="noopener noreferrer" className="pill pill-neon">
                 {primaryLabel}
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
             ) : (
-              <Link href={primaryHref} className="pill pill-glass">
+              <Link href={primaryHref} className="pill pill-neon">
                 {primaryLabel}
               </Link>
             )}

@@ -70,7 +70,7 @@ export function Stage() {
           </div>
 
           <div className="ion-in mt-9 flex flex-wrap items-center justify-center gap-3" style={delay(1)}>
-            <Link href="/build" className="pill pill-glass">
+            <Link href="/build" className="pill pill-neon">
               Design my website
             </Link>
             <a href={wa()} target="_blank" rel="noopener noreferrer" className="pill pill-volt">

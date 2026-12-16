@@ -1646,84 +1646,123 @@ html.has-cursor textarea {
     0 16px 44px -8px rgba(59, 75, 255, 1);
 }
 
-/* Frosted glass CTA — matches the studio panels */
+/* Neon CTA — tube edge, no frost */
+.pill-neon {
+  color: #fff;
+  background: rgba(8, 6, 22, 0.85);
+  border: 1px solid rgba(111, 128, 255, 0.55);
+  box-shadow:
+    0 0 0 1px rgba(111, 128, 255, 0.15),
+    0 0 22px rgba(111, 128, 255, 0.35),
+    inset 0 0 18px rgba(111, 128, 255, 0.12);
+}
+
+.pill-neon:hover {
+  border-color: rgba(182, 171, 255, 0.85);
+  box-shadow:
+    0 0 0 1px rgba(182, 171, 255, 0.25),
+    0 0 34px rgba(111, 128, 255, 0.55),
+    inset 0 0 22px rgba(111, 128, 255, 0.2);
+}
+
+/* Keep old class name as alias so leftover markup still works */
 .pill-glass {
   color: #fff;
-  background:
-    linear-gradient(160deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04) 50%, rgba(111, 128, 255, 0.12)),
-    rgba(12, 14, 28, 0.35);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
-  backdrop-filter: blur(16px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(8, 6, 22, 0.85);
+  border: 1px solid rgba(111, 128, 255, 0.55);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    0 12px 36px -16px rgba(0, 0, 0, 0.75);
+    0 0 0 1px rgba(111, 128, 255, 0.15),
+    0 0 22px rgba(111, 128, 255, 0.35),
+    inset 0 0 18px rgba(111, 128, 255, 0.12);
 }
 
 .pill-glass:hover {
-  border-color: rgba(182, 171, 255, 0.45);
+  border-color: rgba(182, 171, 255, 0.85);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    0 16px 44px -14px rgba(90, 109, 255, 0.55);
+    0 0 0 1px rgba(182, 171, 255, 0.25),
+    0 0 34px rgba(111, 128, 255, 0.55),
+    inset 0 0 22px rgba(111, 128, 255, 0.2);
 }
 
-/* Interactive glass tiles on the homepage */
 .glass-studio {
-  border-color: rgba(255, 255, 255, 0.1) !important;
-  transition:
-    border-color 0.45s ease,
-    box-shadow 0.45s ease,
-    background 0.45s ease;
+  border-color: rgba(111, 128, 255, 0.35) !important;
+  background: rgba(6, 5, 18, 0.72) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow:
+    0 0 0 1px rgba(111, 128, 255, 0.12),
+    0 0 28px rgba(111, 128, 255, 0.22) !important;
 }
 
 .glass-studio-on {
-  border-color: rgba(182, 171, 255, 0.38) !important;
+  border-color: rgba(182, 171, 255, 0.65) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    0 0 0 1px rgba(111, 128, 255, 0.12),
-    0 28px 60px -28px rgba(59, 75, 255, 0.55) !important;
+    0 0 0 1px rgba(182, 171, 255, 0.2),
+    0 0 40px rgba(111, 128, 255, 0.4) !important;
 }
 
-/* Literal glass — thick edge, frost, refraction highlight */
-.home-sky .glass.glass-literal {
+/* Neon panels — dark void + glowing violet edge (not glass) */
+.neon-panel {
+  --nx: 50%;
+  --ny: 0%;
+  position: relative;
+  isolation: isolate;
+  color: #eef0ff;
   background:
-    linear-gradient(
-      155deg,
-      rgba(255, 255, 255, 0.22) 0%,
-      rgba(255, 255, 255, 0.06) 38%,
-      rgba(111, 128, 255, 0.08) 72%,
-      rgba(255, 255, 255, 0.12) 100%
-    ),
-    rgba(8, 10, 24, 0.28);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-  backdrop-filter: blur(28px) saturate(180%);
+    radial-gradient(120% 90% at var(--nx) var(--ny), rgba(111, 128, 255, 0.18), transparent 55%),
+    linear-gradient(180deg, rgba(18, 16, 40, 0.92), rgba(6, 5, 16, 0.96));
+  border: 1px solid rgba(111, 128, 255, 0.38);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
-    inset 1px 0 0 rgba(255, 255, 255, 0.12),
-    0 1px 0 rgba(255, 255, 255, 0.08),
-    0 28px 70px -30px rgba(0, 0, 0, 0.85),
-    0 0 40px -16px rgba(111, 128, 255, 0.35);
+    0 0 0 1px rgba(90, 109, 255, 0.08),
+    0 0 28px rgba(111, 128, 255, 0.22),
+    inset 0 0 24px rgba(111, 128, 255, 0.08);
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    background 0.35s ease;
 }
 
-.home-sky .glass.glass-literal::before {
-  padding: 1.6px;
+.neon-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 1px;
   background: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.95),
-    rgba(182, 171, 255, 0.35) 28%,
-    rgba(255, 255, 255, 0.06) 55%,
-    rgba(255, 255, 255, 0.75)
+    rgba(182, 171, 255, 0.85),
+    rgba(111, 128, 255, 0.15) 40%,
+    rgba(90, 59, 255, 0.35) 70%,
+    rgba(205, 216, 255, 0.7)
   );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.7;
 }
 
-.home-sky .glass.glass-literal-on {
+.neon-panel.is-on {
+  border-color: rgba(182, 171, 255, 0.7);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.65),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
-    0 0 0 1px rgba(182, 171, 255, 0.28),
-    0 32px 80px -28px rgba(59, 75, 255, 0.55),
-    0 0 60px -12px rgba(111, 128, 255, 0.45);
+    0 0 0 1px rgba(182, 171, 255, 0.22),
+    0 0 42px rgba(111, 128, 255, 0.45),
+    0 0 80px -20px rgba(90, 109, 255, 0.55),
+    inset 0 0 32px rgba(111, 128, 255, 0.14);
+}
+
+.neon-panel.is-on::before {
+  opacity: 1;
+}
+
+.neon-text {
+  text-shadow: 0 0 24px rgba(111, 128, 255, 0.45);
 }
 
 /* Neon orbit facts */
@@ -1849,22 +1888,19 @@ html.has-cursor textarea {
     0 0 24px rgba(111, 128, 255, 0.75);
 }
 
-/* Business ask */
+/* Business ask — neon chips */
 .ask-chip {
   display: inline-flex;
   align-items: center;
   min-height: 42px;
   padding: 0 1rem;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background:
-    linear-gradient(160deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04)),
-    rgba(8, 10, 24, 0.35);
-  -webkit-backdrop-filter: blur(14px) saturate(160%);
-  backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(111, 128, 255, 0.4);
+  background: rgba(8, 6, 22, 0.9);
   color: #fff;
   font-size: 14px;
   font-weight: 500;
+  box-shadow: 0 0 16px rgba(111, 128, 255, 0.15);
   transition:
     border-color 0.3s,
     box-shadow 0.3s,
@@ -1872,25 +1908,24 @@ html.has-cursor textarea {
 }
 
 .ask-chip:hover {
-  border-color: rgba(182, 171, 255, 0.45);
+  border-color: rgba(182, 171, 255, 0.7);
+  box-shadow: 0 0 22px rgba(111, 128, 255, 0.35);
 }
 
 .ask-chip.is-on {
-  border-color: rgba(182, 171, 255, 0.65);
+  border-color: rgba(205, 216, 255, 0.9);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    0 0 24px rgba(111, 128, 255, 0.35);
-  background:
-    linear-gradient(160deg, rgba(182, 171, 255, 0.28), rgba(90, 109, 255, 0.12)),
-    rgba(12, 14, 36, 0.45);
+    0 0 0 1px rgba(182, 171, 255, 0.25),
+    0 0 28px rgba(111, 128, 255, 0.5);
+  background: rgba(20, 18, 52, 0.95);
 }
 
 .ask-input {
   min-height: 48px;
   padding: 0 1rem;
-  border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  border: 1px solid rgba(111, 128, 255, 0.35);
+  background: rgba(4, 3, 14, 0.85);
   color: #fff;
   font-size: 15px;
   outline: none;
@@ -1902,14 +1937,18 @@ html.has-cursor textarea {
 }
 
 .ask-input:focus {
-  border-color: rgba(182, 171, 255, 0.55);
-  box-shadow: 0 0 0 3px rgba(111, 128, 255, 0.2);
+  border-color: rgba(182, 171, 255, 0.75);
+  box-shadow: 0 0 0 3px rgba(111, 128, 255, 0.22), 0 0 24px rgba(111, 128, 255, 0.3);
 }
 
 .ask-reveal {
+  border: 1px solid rgba(111, 128, 255, 0.35);
+  background:
+    radial-gradient(80% 80% at 50% 0%, rgba(111, 128, 255, 0.16), transparent 60%),
+    rgba(4, 3, 14, 0.9);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    0 20px 50px -30px rgba(0, 0, 0, 0.7);
+    0 0 28px rgba(111, 128, 255, 0.22),
+    inset 0 0 20px rgba(111, 128, 255, 0.08);
 }
 
 .grid-faint {
