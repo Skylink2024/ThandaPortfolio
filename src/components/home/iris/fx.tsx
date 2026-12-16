@@ -140,8 +140,16 @@ export function Magnetic({ children, strength = 0.35, className }: { children: R
   );
 }
 
-/** Two rows of words that run in opposite directions. Fast scrolling speeds them up and leans them. */
-export function Marquee({ words, className }: { words: string[]; className?: string }) {
+/** A quiet strip of words that run sideways. Small by default. */
+export function Marquee({
+  words,
+  className,
+  size = 'sm',
+}: {
+  words: string[];
+  className?: string;
+  size?: 'sm' | 'md';
+}) {
   const root = useRef<HTMLDivElement>(null);
 
   useGSAP(
@@ -149,14 +157,9 @@ export function Marquee({ words, className }: { words: string[]; className?: str
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
         const rows = gsap.utils.toArray<HTMLElement>('.mq-track');
-        const tweens = rows.map((row, i) =>
-          gsap.fromTo(
-            row,
-            { xPercent: i % 2 ? -50 : 0 },
-            { xPercent: i % 2 ? 0 : -50, duration: 34, ease: 'none', repeat: -1 },
-          ),
+        const tweens = rows.map((row) =>
+          gsap.fromTo(row, { xPercent: 0 }, { xPercent: -50, duration: 42, ease: 'none', repeat: -1 }),
         );
-        const skew = gsap.quickTo(rows, 'skewX', { duration: 0.5, ease: 'power3.out' });
         let boost = 0;
         let dir = 1;
         const st = ScrollTrigger.create({
@@ -165,13 +168,12 @@ export function Marquee({ words, className }: { words: string[]; className?: str
           end: 'bottom top',
           onUpdate: (self) => {
             dir = self.direction;
-            boost = Math.min(6, Math.abs(self.getVelocity()) / 350);
+            boost = Math.min(4, Math.abs(self.getVelocity()) / 400);
           },
         });
         const tick = () => {
           boost *= 0.93;
           tweens.forEach((t) => t.timeScale(dir * (1 + boost)));
-          skew(-dir * boost * 2.2);
         };
         gsap.ticker.add(tick);
         return () => {
@@ -184,21 +186,19 @@ export function Marquee({ words, className }: { words: string[]; className?: str
     { scope: root },
   );
 
-  const run = [...words, ...words];
+  const run = [...words, ...words, ...words];
   return (
-    <div ref={root} className={cn('mq', className)} aria-hidden="true">
-      {[0, 1].map((row) => (
-        <div key={row} className="mq-row">
-          <div className="mq-track">
-            {run.map((word, i) => (
-              <span key={`${row}-${i}`} className={row === 1 ? 'mq-word mq-outline' : 'mq-word'}>
-                {word}
-                <i className="mq-star">✦</i>
-              </span>
-            ))}
-          </div>
+    <div ref={root} className={cn('mq', size === 'sm' && 'mq-sm', className)} aria-hidden="true">
+      <div className="mq-row">
+        <div className="mq-track">
+          {run.map((word, i) => (
+            <span key={i} className="mq-word">
+              {word}
+              <i className="mq-dot" />
+            </span>
+          ))}
         </div>
-      ))}
+      </div>
     </div>
   );
 }

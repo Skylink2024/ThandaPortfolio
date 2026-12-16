@@ -3,10 +3,11 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { wa } from '@/lib/home-sky';
+import { cn } from '@/lib/cn';
 import { Rise, SplitTitle } from './fx';
 import { NeonHero } from './NeonHero';
 
-/** Opening of an inner page — big title over a neon / gradient field. */
+/** Opening of an inner page — neon field runs under the header so it reads as one piece. */
 export function PageHero({
   kicker,
   title,
@@ -16,6 +17,8 @@ export function PageHero({
   primaryLabel = 'Design my website',
   showCtas = true,
   tone = 'default',
+  after,
+  compact = false,
 }: {
   kicker: string;
   title: string;
@@ -25,11 +28,20 @@ export function PageHero({
   primaryLabel?: string;
   showCtas?: boolean;
   tone?: 'services' | 'plans' | 'about' | 'default';
+  /** Extra content inside the same neon field (e.g. plan picker). */
+  after?: ReactNode;
+  compact?: boolean;
 }) {
   return (
-    <header className="page-hero relative min-h-[min(78svh,780px)] overflow-hidden px-5 pt-28 pb-24 md:px-10 md:pt-36 md:pb-32">
+    <header
+      className={cn(
+        'page-hero relative overflow-hidden px-5 md:px-10',
+        compact ? 'pb-10 md:pb-14' : 'pb-20 md:pb-28',
+        after ? 'min-h-[min(92svh,920px)]' : 'min-h-[min(78svh,780px)]',
+      )}
+    >
       <NeonHero tone={tone} />
-      <div className="relative z-[1] mx-auto flex max-w-[1240px] flex-col justify-center">
+      <div className="relative z-[1] mx-auto flex max-w-[1240px] flex-col justify-center pt-[7.5rem] md:pt-40">
         <p className="kicker">{kicker}</p>
         <SplitTitle
           as="h1"
@@ -64,6 +76,7 @@ export function PageHero({
             )}
           </Rise>
         ) : null}
+        {after ? <div className="mt-16 md:mt-20">{after}</div> : null}
       </div>
     </header>
   );

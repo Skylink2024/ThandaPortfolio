@@ -24,8 +24,9 @@
     #05040e;
 }
 
+/* Inner pages bleed under the fixed header so neon + bar read as one field */
 .iris-page {
-  padding-top: 72px;
+  padding-top: 0;
 }
 
 html.has-cursor,
@@ -373,7 +374,7 @@ html.has-cursor textarea {
 }
 
 .bar.is-solid {
-  background: linear-gradient(180deg, rgba(4, 4, 12, 0.7), rgba(4, 4, 12, 0));
+  background: linear-gradient(180deg, rgba(5, 4, 14, 0.35), transparent);
 }
 
 .bar.is-away {
@@ -1063,11 +1064,12 @@ html.has-cursor textarea {
   transform: translateY(-2px);
 }
 
-/* Marquee */
+/* Marquee — small quiet strip */
 
 .mq {
   overflow: hidden;
   border-block: 1px solid rgba(255, 255, 255, 0.08);
+  padding-block: 0.85rem;
 }
 
 .mq-row {
@@ -1085,13 +1087,23 @@ html.has-cursor textarea {
 .mq-word {
   display: inline-flex;
   align-items: center;
-  gap: 0.4em;
-  padding-right: 0.4em;
-  font-size: clamp(3rem, 9vw, 8.5rem);
-  font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: -0.05em;
-  color: #fff;
+  gap: 0.85em;
+  padding-right: 0.85em;
+  font-size: clamp(0.8rem, 1.35vw, 0.95rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.mq-dot {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(182, 171, 255, 0.65);
+  box-shadow: 0 0 10px rgba(111, 128, 255, 0.55);
 }
 
 .mq-outline {
@@ -1565,8 +1577,16 @@ html.has-cursor textarea {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 42%;
-  background: linear-gradient(180deg, transparent, rgba(5, 4, 14, 0.92) 75%);
+  height: 28%;
+  background: linear-gradient(180deg, transparent, rgba(5, 4, 14, 0.55) 85%);
+}
+
+.neon-hero--plans .neon-hero__floor {
+  display: none;
+}
+
+.neon-hero--plans .neon-hero__wash {
+  inset: -5% -5% -5%;
 }
 
 /* Plans — cooler columns of light */
@@ -2489,37 +2509,20 @@ html.has-cursor textarea {
   }
 }
 
-/* Plans — readable type below the neon hero, no boxes */
+/* Plans — one continuous field from hero into chooser */
 .plans-page {
   position: relative;
-  isolation: isolate;
 }
 
-.plans-page > *:not(.page-hero) {
-  position: relative;
-  z-index: 1;
+.plans-page .page-hero {
+  min-height: auto;
+  padding-bottom: 4rem;
 }
 
-.plans-page > *:not(.page-hero)::before {
-  content: none;
-}
-
-.plans-page .plans-read {
-  position: relative;
-}
-
-.plans-page .plans-read::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background: linear-gradient(180deg, rgba(5, 4, 14, 0.35) 0%, rgba(5, 4, 14, 0.55) 40%, rgba(5, 4, 14, 0.6) 100%);
-}
-
-.plans-page .plans-read > * {
-  position: relative;
-  z-index: 1;
+@media (min-width: 768px) {
+  .plans-page .page-hero {
+    padding-bottom: 5.5rem;
+  }
 }
 
 .plans-page .price-giant {

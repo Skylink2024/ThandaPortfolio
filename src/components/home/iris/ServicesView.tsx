@@ -6,20 +6,8 @@ import { SERVICES, wa } from '@/lib/home-sky';
 import { gsap, MOTION_OK, ScrollTrigger, useGSAP } from '@/lib/gsap';
 import { cn } from '@/lib/cn';
 import { Magnetic, Marquee } from './fx';
-import { STEPS } from './icons';
+import { SERVICE_IMAGES, STEPS } from './icons';
 import { PageHero } from './PageHero';
-
-/** Abstract neon panels — no stock / AI photos. */
-function ServiceNeon({ id, n }: { id: string; n: string }) {
-  return (
-    <div className={cn('svc-neon', `svc-neon--${id}`)} aria-hidden="true">
-      <span className="svc-neon__wash" />
-      <span className="svc-neon__line" />
-      <span className="svc-neon__glow" />
-      <span className="svc-neon__mark">{n}</span>
-    </div>
-  );
-}
 
 export function ServicesView() {
   const root = useRef<HTMLDivElement>(null);
@@ -41,14 +29,14 @@ export function ServicesView() {
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
         gsap.utils.toArray<HTMLElement>('.svc').forEach((block) => {
-          const neon = block.querySelector('.svc-neon__glow');
-          if (neon) {
+          const img = block.querySelector('.svc-img img');
+          if (img) {
             gsap.fromTo(
-              neon,
-              { opacity: 0.35, scale: 0.92 },
+              img,
+              { yPercent: -6, scale: 1.06 },
               {
-                opacity: 1,
-                scale: 1.05,
+                yPercent: 6,
+                scale: 1,
                 ease: 'none',
                 scrollTrigger: { trigger: block, start: 'top bottom', end: 'bottom top', scrub: true },
               },
@@ -83,6 +71,8 @@ export function ServicesView() {
         them on WhatsApp, or pick a plan that bundles them.
       </PageHero>
 
+      <Marquee words={['Talk', 'Design', 'Build', 'Launch']} className="my-2" />
+
       <div className="mx-auto grid max-w-[1240px] gap-10 px-5 pb-24 md:px-10 lg:grid-cols-[200px_1fr]">
         <nav aria-label="Services on this page" className="hidden lg:sticky lg:top-28 lg:block lg:self-start">
           <ol className="grid gap-0 border-t border-white/10">
@@ -106,7 +96,7 @@ export function ServicesView() {
 
         <div className="grid gap-24 md:gap-32">
           {SERVICES.map((service, i) => {
-            const n = `0${i + 1}`;
+            const visual = SERVICE_IMAGES[service.id] ?? SERVICE_IMAGES.websites!;
             const layout = i % 3;
 
             return (
@@ -114,7 +104,13 @@ export function ServicesView() {
                 {layout === 0 ? (
                   <>
                     <div className="svc-img relative aspect-[16/9] overflow-hidden md:aspect-[21/9]">
-                      <ServiceNeon id={service.id} n={n} />
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={visual.img}
+                        alt={visual.alt}
+                        className="absolute inset-0 size-full scale-105 object-cover"
+                      />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05040e] via-[#05040e]/35 to-transparent" />
                       <div className="absolute inset-x-0 bottom-0 p-6 md:p-10">
                         <p className="svc-in font-mono text-[12px] tracking-[0.18em] text-[#cdd8ff]">0{i + 1}</p>
                         <h2 className="svc-in mt-3 max-w-[18ch] text-[clamp(2rem,4vw,3.4rem)] leading-[1.02] font-semibold tracking-[-0.04em] text-white">
@@ -186,13 +182,25 @@ export function ServicesView() {
                       </div>
                     </div>
                     <div className="svc-img relative aspect-[4/5] overflow-hidden md:col-span-7 md:aspect-[5/4]">
-                      <ServiceNeon id={service.id} n={n} />
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={visual.img}
+                        alt={visual.alt}
+                        className="absolute inset-0 size-full scale-105 object-cover"
+                      />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#05040e]/45 via-transparent to-transparent" />
                     </div>
                   </div>
                 ) : (
                   <div className="grid items-center gap-10 md:grid-cols-12 md:gap-12">
                     <div className="svc-img relative aspect-[5/4] overflow-hidden md:col-span-7 md:aspect-[16/11]">
-                      <ServiceNeon id={service.id} n={n} />
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={visual.img}
+                        alt={visual.alt}
+                        className="absolute inset-0 size-full scale-105 object-cover"
+                      />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-tl from-[#05040e]/5 via-transparent to-transparent" />
                     </div>
                     <div className="md:col-span-5">
                       <p className="svc-in font-mono text-[12px] tracking-[0.18em] text-[#cdd8ff]">0{i + 1}</p>
@@ -232,8 +240,6 @@ export function ServicesView() {
           })}
         </div>
       </div>
-
-      <Marquee words={['Talk', 'Design', 'Build', 'Launch']} className="py-10" />
 
       <section className="px-5 py-24 md:px-10" aria-labelledby="svc-steps">
         <div className="mx-auto max-w-[1240px]">
