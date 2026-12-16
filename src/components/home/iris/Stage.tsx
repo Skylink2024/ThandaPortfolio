@@ -1,113 +1,100 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { wa } from '@/lib/home-sky';
 import { Ion } from './Ion';
 
-type Phase = 'a' | 'b';
-
-const COPY = {
-  a: {
-    index: '[ 001 /002 ]',
-    mark: '( A )',
-    note: 'You see the site before you pay. No deposit.',
-  },
-  b: {
-    index: '[ 002 /002 ]',
-    mark: '( B )',
-    note: 'Websites for Cape Town businesses. Days, not months.',
-  },
-} as const;
+const PILLS = [
+  { href: '/', label: 'home' },
+  { href: '/services', label: 'services' },
+  { href: '/packages', label: 'plans' },
+] as const;
 
 export function Stage() {
-  const [phase, setPhase] = useState<Phase>('a');
-  const copy = COPY[phase];
-
-  useEffect(() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) return;
-    const id = window.setInterval(() => {
-      setPhase((current) => (current === 'a' ? 'b' : 'a'));
-    }, 4600);
-    return () => window.clearInterval(id);
-  }, []);
-
   return (
-    <div className="hero-ion relative z-10 min-h-[100svh] overflow-hidden bg-[#05060e] text-white">
+    <div className="hero-ion relative z-10 min-h-[100svh] overflow-hidden bg-[#05060f] text-white">
       <Ion className="absolute inset-0" />
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 grid items-end gap-8 px-5 pt-24 pb-16 md:grid-cols-[minmax(0,1fr)_240px] md:px-10 md:pb-16">
-        <div>
-          <h1>
-            {phase === 'a' ? (
-              <>
-                <span className="block text-[clamp(1.7rem,3.1vw,2.7rem)] leading-[0.95] font-medium tracking-[-0.045em] whitespace-nowrap">
-                  WHERE WEB
-                </span>
-                <span className="block text-[clamp(1.7rem,3.1vw,2.7rem)] leading-[0.95] font-medium tracking-[-0.045em] whitespace-nowrap">
-                  MERGES
-                </span>
-                <span className="mt-1 block text-[clamp(1.35rem,2.4vw,2.15rem)] leading-none font-medium tracking-[-0.04em] whitespace-nowrap">
-                  <span className="font-serif text-[0.72em] font-normal italic">with</span>
-                  {' // YOUR'}
-                </span>
-                <span className="block text-[clamp(1.7rem,3.1vw,2.7rem)] leading-[0.95] font-medium tracking-[-0.045em] whitespace-nowrap">
-                  BUSINESS
-                </span>
-              </>
-            ) : (
-              <>
-                <span className="block text-[clamp(1.7rem,3.1vw,2.7rem)] leading-[0.95] font-medium tracking-[-0.045em] whitespace-nowrap">
-                  START
-                </span>
-                <span className="block font-serif text-[clamp(1.35rem,2.3vw,2rem)] leading-none italic">
-                  seeing
-                </span>
-                <span className="block text-[clamp(1.7rem,3.1vw,2.7rem)] leading-[0.95] font-medium tracking-[-0.045em] whitespace-nowrap">
-                  DIFFERENTLY
-                </span>
-              </>
-            )}
-          </h1>
-          <button
-            type="button"
-            className="pointer-events-auto mt-6 grid size-8 place-items-center text-white/70 hover:text-white"
-            aria-label="Copy the page link"
-            onClick={() => {
-              void navigator.clipboard?.writeText(window.location.href);
-            }}
-          >
-            <span aria-hidden="true" className="text-lg leading-none">
-              ‹
-            </span>
-          </button>
+      <div className="relative z-10 flex min-h-[100svh] flex-col">
+        <div className="flex items-center justify-between gap-3 px-4 pt-5 md:px-8 md:pt-6">
+          <Link href="/" className="text-[13px] font-medium tracking-[0.22em]">
+            BRIKE
+          </Link>
+          <nav aria-label="Opening" className="flex items-center rounded-full border border-white/15 bg-white/10 p-1 text-[12px] backdrop-blur-md">
+            {PILLS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={
+                  item.href === '/'
+                    ? 'rounded-full bg-white px-3 py-1 text-[#12131a]'
+                    : 'rounded-full px-3 py-1 text-white/80 hover:text-white'
+                }
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+          <Link href="/contact" aria-label="Contact" className="grid size-8 place-items-center rounded-md border border-white/20 text-white/80 hover:text-white">
+            <svg viewBox="0 0 16 16" className="size-3.5" aria-hidden="true">
+              <path fill="currentColor" d="M1 1h6v6H1V1zm8 0h6v6H9V1zM1 9h6v6H1V9zm8 0h6v6H9V9z" />
+            </svg>
+          </Link>
         </div>
 
-        <div className="pointer-events-auto max-w-[240px] justify-self-end text-right">
-          <p className="font-mono text-[12px] tracking-[0.14em]">{copy.mark}</p>
-          <p className="mt-3 text-[12.5px] leading-relaxed text-white/75">{copy.note}</p>
-          <p className="mt-4 font-mono text-[11px] tracking-[0.08em] text-white/55">{copy.index}</p>
-          <a
-            href={wa()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-5 inline-flex h-9 items-center rounded-full border border-white/70 px-4 text-[11px] tracking-[0.14em] text-white uppercase hover:bg-white hover:text-[#05060e]"
-          >
-            Get started
-            <span className="sr-only"> on WhatsApp (opens in a new tab)</span>
-          </a>
+        <div className="flex flex-1 flex-col items-center justify-center px-5 pb-16 text-center">
+          <div className="flex flex-col items-center">
+            <span className="mb-3 grid size-9 place-items-center rounded-full border border-white/25 bg-black/40 text-white/80">
+              <svg viewBox="0 0 24 24" className="size-4" aria-hidden="true">
+                <path
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  d="M4 10v4h3l4 3V7L7 10H4zm11.5 1.5a3.5 3.5 0 0 1 0 5M17 8a6.5 6.5 0 0 1 0 8"
+                />
+              </svg>
+              <span className="sr-only">Sound</span>
+            </span>
+            <a
+              href={wa()}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Get started on WhatsApp (opens in a new tab)"
+              className="mb-2 grid size-[clamp(3.4rem,6vw,4.6rem)] place-items-center rounded-full bg-[radial-gradient(circle_at_35%_30%,#8eb6ff,#3a49f0_55%,#2416c9)] shadow-[0_0_32px_rgba(70,110,255,0.75)]"
+            >
+              <svg viewBox="0 0 24 24" className="ml-1 size-7" aria-hidden="true">
+                <path fill="#fff" d="M8 5.5v13l11-6.5-11-6.5z" />
+              </svg>
+            </a>
+            <h1 className="text-[clamp(4.2rem,12vw,8.4rem)] leading-none font-medium tracking-[0.18em] text-white">
+              BRIKE
+            </h1>
+          </div>
+
+          <p className="mt-8 text-[1.05rem] font-medium tracking-[-0.02em]">Built to move businesses forward.</p>
+          <p className="mt-2 max-w-[34rem] text-[12.5px] leading-relaxed text-white/60">
+            Websites for Cape Town businesses. You see the site before you pay. No deposit.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <Link
+              href="/packages"
+              className="inline-flex h-9 items-center rounded-full border border-white/35 px-4 text-[13px] text-white hover:bg-white/10"
+            >
+              See plans
+            </Link>
+            <a
+              href={wa()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-9 items-center rounded-full bg-[#3a46f0] px-4 text-[13px] text-white hover:bg-[#4d5bff]"
+            >
+              Get started
+              <span className="sr-only"> on WhatsApp (opens in a new tab)</span>
+            </a>
+          </div>
         </div>
       </div>
-
-      <a
-        href="#services"
-        className="absolute bottom-6 left-1/2 z-10 grid size-8 -translate-x-1/2 place-items-center text-white/70 hover:text-white"
-      >
-        <span className="sr-only">Scroll to services</span>
-        <span aria-hidden="true" className="text-lg leading-none">
-          ↓
-        </span>
-      </a>
     </div>
   );
 }

@@ -39,9 +39,10 @@ export function Chrome() {
   }, [open]);
 
   const onDark = pathname === '/' && !solid && !open;
+  const tucked = pathname === '/' && !solid && !open;
 
   return (
-    <header className={solid || open ? 'iris-bar is-solid' : onDark ? 'iris-bar is-light' : 'iris-bar'}>
+    <header className={tucked ? 'iris-bar is-hidden' : solid || open ? 'iris-bar is-solid' : onDark ? 'iris-bar is-light' : 'iris-bar'}>
       <Link href="/" className="text-[15px] font-medium tracking-[-0.03em]">
         ( BRIKE WEB )
       </Link>

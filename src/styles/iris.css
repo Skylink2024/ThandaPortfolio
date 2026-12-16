@@ -64,17 +64,15 @@
 }
 
 .ion-field {
-  background:
-    radial-gradient(60% 50% at 50% 38%, rgba(48, 72, 180, 0.28), transparent 70%),
-    #05060e;
+  background: #05060f;
 }
 
 .ion-grid {
   background-image:
-    linear-gradient(rgba(150, 180, 255, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(150, 180, 255, 0.07) 1px, transparent 1px);
-  background-size: 84px 84px;
-  mask-image: radial-gradient(circle at 50% 40%, #000 0%, transparent 68%);
+    linear-gradient(rgba(130, 160, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(130, 160, 255, 0.09) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(circle at 50% 46%, #000 0%, transparent 72%);
 }
 
 .ion-bloom,
@@ -82,59 +80,75 @@
 .ion-core {
   inset: auto;
   left: 50%;
-  top: 36%;
-  width: min(920px, 108vw);
+  top: 46%;
+  width: min(980px, 86vw);
   aspect-ratio: 1;
   border-radius: 50%;
   transform: translate(-50%, -50%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
 }
 
 .ion-bloom {
   background: conic-gradient(
-    from 210deg,
-    transparent 0deg,
-    rgba(60, 110, 255, 0.15) 40deg,
-    rgba(110, 170, 255, 0.85) 90deg,
-    rgba(190, 120, 255, 0.7) 150deg,
-    rgba(80, 40, 180, 0.15) 200deg,
-    transparent 240deg
+    from 180deg,
+    #d7e6ff 0deg,
+    #6aa4ff 36deg,
+    #4a46e8 88deg,
+    transparent 140deg,
+    transparent 220deg,
+    #6a3dff 280deg,
+    #9ec4ff 330deg,
+    #ffffff 360deg
   );
-  filter: blur(36px);
-  opacity: 0.95;
-  animation: ion-turn 36s linear infinite;
+  filter: blur(28px);
+  opacity: 0.9;
+  -webkit-mask-image:
+    linear-gradient(to bottom, #000 0%, #000 42%, transparent 58%),
+    radial-gradient(circle, transparent 58%, #000 64%, transparent 78%);
+  mask-image:
+    linear-gradient(to bottom, #000 0%, #000 42%, transparent 58%),
+    radial-gradient(circle, transparent 58%, #000 64%, transparent 78%);
 }
 
 .ion-ring {
   background: conic-gradient(
-    from 200deg,
-    transparent 0deg,
-    rgba(80, 140, 255, 0.2) 28deg,
-    #8ec4ff 78deg,
-    #ffffff 108deg,
-    #6d78ff 142deg,
-    #c56bff 176deg,
-    rgba(70, 30, 160, 0.25) 214deg,
-    transparent 250deg
+    from 180deg,
+    #ffffff 0deg,
+    #b9d6ff 28deg,
+    #4d7dff 70deg,
+    #3a2dff 110deg,
+    transparent 150deg,
+    transparent 210deg,
+    #5b35e6 270deg,
+    #8eb6ff 320deg,
+    #ffffff 360deg
   );
-  -webkit-mask: radial-gradient(circle, transparent 56%, #000 61%, #000 68%, transparent 73%);
-  mask: radial-gradient(circle, transparent 56%, #000 61%, #000 68%, transparent 73%);
-  filter: drop-shadow(0 0 22px rgba(110, 160, 255, 0.85));
-  animation: ion-turn 36s linear infinite;
+  filter: drop-shadow(0 0 18px rgba(90, 140, 255, 0.9));
+  -webkit-mask-image:
+    linear-gradient(to bottom, #000 0%, #000 46%, transparent 60%),
+    radial-gradient(circle, transparent 63%, #000 66.5%, #000 71%, transparent 75%);
+  mask-image:
+    linear-gradient(to bottom, #000 0%, #000 46%, transparent 60%),
+    radial-gradient(circle, transparent 63%, #000 66.5%, #000 71%, transparent 75%);
 }
 
 .ion-core {
   background: conic-gradient(
-    from 206deg,
-    transparent 0deg,
-    transparent 60deg,
-    rgba(255, 255, 255, 0.95) 100deg,
-    rgba(190, 220, 255, 0.4) 130deg,
-    transparent 170deg
+    from 188deg,
+    #ffffff 0deg,
+    rgba(255, 255, 255, 0.2) 40deg,
+    transparent 80deg,
+    transparent 280deg,
+    #ffffff 330deg,
+    #ffffff 360deg
   );
-  -webkit-mask: radial-gradient(circle, transparent 60%, #000 62.5%, #000 64.5%, transparent 67%);
-  mask: radial-gradient(circle, transparent 60%, #000 62.5%, #000 64.5%, transparent 67%);
-  filter: blur(0.5px);
-  animation: ion-turn 36s linear infinite;
+  -webkit-mask-image:
+    linear-gradient(to bottom, #000 0%, #000 40%, transparent 52%),
+    radial-gradient(circle, transparent 67%, #000 68.2%, #000 69.4%, transparent 71%);
+  mask-image:
+    linear-gradient(to bottom, #000 0%, #000 40%, transparent 52%),
+    radial-gradient(circle, transparent 67%, #000 68.2%, #000 69.4%, transparent 71%);
 }
 
 .ion-fade {
@@ -143,27 +157,18 @@
   background: linear-gradient(to bottom, transparent, #d5d5d5);
 }
 
-@keyframes ion-turn {
-  to {
-    transform: translate(-50%, -50%) rotate(360deg);
-  }
-}
-
 @media (max-width: 767px) {
   .ion-bloom,
   .ion-ring,
   .ion-core {
-    top: 24%;
-    width: 150vw;
+    top: 44%;
+    width: 128vw;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .ion-bloom,
-  .ion-ring,
-  .ion-core {
-    animation: none;
-  }
+.iris-bar.is-hidden {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .iris-bar.is-light {
