@@ -71,7 +71,7 @@ html.has-cursor textarea {
   left: -20%;
   width: 55vw;
   height: 55vw;
-  background: radial-gradient(closest-side, rgba(70, 50, 180, 0.28), transparent);
+  background: radial-gradient(closest-side, rgba(70, 50, 180, 0.22), transparent);
 }
 
 .bd-glow-b {
@@ -79,7 +79,7 @@ html.has-cursor textarea {
   right: -25%;
   width: 60vw;
   height: 60vw;
-  background: radial-gradient(closest-side, rgba(40, 50, 140, 0.22), transparent);
+  background: radial-gradient(closest-side, rgba(40, 50, 140, 0.18), transparent);
 }
 
 .bd-glow-c {
@@ -87,7 +87,63 @@ html.has-cursor textarea {
   left: 15%;
   width: 50vw;
   height: 50vw;
-  background: radial-gradient(closest-side, rgba(60, 40, 150, 0.2), transparent);
+  background: radial-gradient(closest-side, rgba(60, 40, 150, 0.16), transparent);
+}
+
+/* Soft water / light ribbons that travel with scroll */
+.bd-stream {
+  left: -15%;
+  width: 130%;
+  height: 70vh;
+  min-height: 420px;
+  opacity: 0.55;
+  mix-blend-mode: screen;
+}
+
+.bd-stream-far {
+  top: 8%;
+  height: 85vh;
+  opacity: 0.28;
+  filter: blur(18px);
+}
+
+.bd-stream-mid {
+  top: 55%;
+  opacity: 0.42;
+  filter: blur(8px);
+}
+
+.bd-stream-near {
+  top: 130%;
+  opacity: 0.58;
+  filter: blur(2.5px);
+}
+
+.bd-stream-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.bd-flow-path {
+  opacity: 0.9;
+}
+
+.bd-caustic {
+  top: 35%;
+  left: -20%;
+  width: 140%;
+  height: 90vh;
+  background-image:
+    radial-gradient(ellipse 40% 28% at 20% 40%, rgba(160, 180, 255, 0.12), transparent 70%),
+    radial-gradient(ellipse 35% 22% at 55% 60%, rgba(200, 210, 255, 0.1), transparent 70%),
+    radial-gradient(ellipse 30% 20% at 80% 35%, rgba(120, 150, 255, 0.09), transparent 70%);
+  background-size: 100% 100%;
+  background-position: 0% 40%;
+  filter: blur(40px);
+  mix-blend-mode: screen;
+  opacity: 0.7;
 }
 
 .bd-stars {
@@ -129,6 +185,13 @@ html.has-cursor textarea {
   opacity: 0.04;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bd-caustic,
+  .bd-flow-path {
+    animation: none !important;
+  }
 }
 
 /* Header: the same mark, pills and grid button as the opening */
