@@ -1389,7 +1389,8 @@ html.has-cursor textarea {
 /* Footer */
 
 .ft {
-  background: linear-gradient(180deg, transparent, rgba(8, 8, 18, 0.6) 70%, #030306);
+  background: linear-gradient(180deg, transparent, rgba(8, 8, 18, 0.6) 70%, #05040e);
+  padding-bottom: 0;
 }
 
 .ft-link {
@@ -1406,11 +1407,18 @@ html.has-cursor textarea {
   background-size: 100% 1px;
 }
 
+.ft-mirror {
+  margin-top: 48px;
+  /* room for -webkit-box-reflect under the giant word */
+  padding-bottom: clamp(7rem, 28vw, 18rem);
+  overflow: visible;
+}
+
 .ft-word {
   display: flex;
   justify-content: space-between;
-  overflow: hidden;
-  margin: 40px -0.02em -0.18em;
+  overflow: visible;
+  margin: 0 -0.02em;
   font-size: clamp(5rem, 24vw, 24rem);
   font-weight: 700;
   line-height: 0.85;
@@ -1419,6 +1427,8 @@ html.has-cursor textarea {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  -webkit-box-reflect: below 4px
+    linear-gradient(to bottom, transparent 0%, rgba(255, 255, 255, 0.5) 12%, transparent 70%);
 }
 
 .ft-word span {
@@ -1672,6 +1682,234 @@ html.has-cursor textarea {
     inset 0 1px 0 rgba(255, 255, 255, 0.2),
     0 0 0 1px rgba(111, 128, 255, 0.12),
     0 28px 60px -28px rgba(59, 75, 255, 0.55) !important;
+}
+
+/* Literal glass — thick edge, frost, refraction highlight */
+.home-sky .glass.glass-literal {
+  background:
+    linear-gradient(
+      155deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.06) 38%,
+      rgba(111, 128, 255, 0.08) 72%,
+      rgba(255, 255, 255, 0.12) 100%
+    ),
+    rgba(8, 10, 24, 0.28);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    inset 1px 0 0 rgba(255, 255, 255, 0.12),
+    0 1px 0 rgba(255, 255, 255, 0.08),
+    0 28px 70px -30px rgba(0, 0, 0, 0.85),
+    0 0 40px -16px rgba(111, 128, 255, 0.35);
+}
+
+.home-sky .glass.glass-literal::before {
+  padding: 1.6px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.95),
+    rgba(182, 171, 255, 0.35) 28%,
+    rgba(255, 255, 255, 0.06) 55%,
+    rgba(255, 255, 255, 0.75)
+  );
+}
+
+.home-sky .glass.glass-literal-on {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+    0 0 0 1px rgba(182, 171, 255, 0.28),
+    0 32px 80px -28px rgba(59, 75, 255, 0.55),
+    0 0 60px -12px rgba(111, 128, 255, 0.45);
+}
+
+/* Neon orbit facts */
+.orbit-ring {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  border: 1px solid rgba(182, 171, 255, 0.22);
+  box-shadow:
+    0 0 40px rgba(111, 128, 255, 0.12),
+    inset 0 0 40px rgba(111, 128, 255, 0.06);
+  animation: orbit-spin 28s linear infinite;
+}
+
+.orbit-ring-b {
+  inset: 18%;
+  border-color: rgba(111, 128, 255, 0.16);
+  animation-duration: 40s;
+  animation-direction: reverse;
+}
+
+.orbit-ring.is-paused {
+  animation-play-state: paused;
+}
+
+.orbit-node {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  transition:
+    filter 0.35s ease,
+    opacity 0.35s ease;
+}
+
+.orbit-node-0 {
+  top: 12%;
+  left: 50%;
+}
+
+.orbit-node-1 {
+  top: 68%;
+  left: 12%;
+}
+
+.orbit-node-2 {
+  top: 68%;
+  left: 88%;
+}
+
+.orbit-node.is-on {
+  filter: drop-shadow(0 0 18px rgba(111, 128, 255, 0.55));
+}
+
+@media (max-width: 767px) {
+  .orbit {
+    display: none;
+  }
+}
+
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-ring {
+    animation: none;
+  }
+}
+
+/* Constellation process */
+.constellation-track {
+  position: absolute;
+  top: 14px;
+  left: 12%;
+  right: 12%;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .constellation-track {
+    display: none;
+  }
+}
+
+.constellation-path {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #5a6dff, #b6abff, #fff);
+  box-shadow: 0 0 16px rgba(111, 128, 255, 0.8);
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.constellation-dot {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(10, 12, 28, 0.6);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition:
+    background 0.35s,
+    box-shadow 0.35s,
+    transform 0.35s;
+}
+
+.constellation-dot.is-lit {
+  background: rgba(111, 128, 255, 0.55);
+  border-color: rgba(182, 171, 255, 0.7);
+}
+
+.constellation-dot.is-on {
+  transform: scale(1.25);
+  background: #cdd8ff;
+  box-shadow:
+    0 0 0 6px rgba(111, 128, 255, 0.2),
+    0 0 24px rgba(111, 128, 255, 0.75);
+}
+
+/* Business ask */
+.ask-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04)),
+    rgba(8, 10, 24, 0.35);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s,
+    background 0.3s;
+}
+
+.ask-chip:hover {
+  border-color: rgba(182, 171, 255, 0.45);
+}
+
+.ask-chip.is-on {
+  border-color: rgba(182, 171, 255, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 0 24px rgba(111, 128, 255, 0.35);
+  background:
+    linear-gradient(160deg, rgba(182, 171, 255, 0.28), rgba(90, 109, 255, 0.12)),
+    rgba(12, 14, 36, 0.45);
+}
+
+.ask-input {
+  min-height: 48px;
+  padding: 0 1rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.ask-input::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.ask-input:focus {
+  border-color: rgba(182, 171, 255, 0.55);
+  box-shadow: 0 0 0 3px rgba(111, 128, 255, 0.2);
+}
+
+.ask-reveal {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 20px 50px -30px rgba(0, 0, 0, 0.7);
 }
 
 .grid-faint {

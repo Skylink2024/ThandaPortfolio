@@ -1,4 +1,5 @@
 import {
+  BusinessAsk,
   HomeAffordable,
   HomeCta,
   HomeFacts,
@@ -7,7 +8,7 @@ import {
 } from '@/components/home/iris/HomeSections';
 import { Stage } from '@/components/home/iris/Stage';
 
-/** Homepage: hero → promise → glass facts → process → affordability → CTA. */
+/** Homepage: hero → promise → orbit facts → constellation → ask → afford → CTA. */
 export function StudioHome() {
   return (
     <>
@@ -15,6 +16,7 @@ export function StudioHome() {
       <WhatWeDo />
       <HomeFacts />
       <HomeProcess />
+      <BusinessAsk />
       <HomeAffordable />
       <HomeCta />
     </>
