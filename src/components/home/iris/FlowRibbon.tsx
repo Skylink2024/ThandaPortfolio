@@ -20,8 +20,8 @@ type Spark = {
 };
 
 /**
- * Laptop-screen light: wide, slow cyan silk strands + spark dust.
- * Low frequency so it reads as flowing ribbons, not a waveform.
+ * Hero-matched silk light: wide purple strands + spark dust.
+ * Same violet family as the BRIKE ion opening.
  */
 export function FlowRibbon({ className, intensity = 1 }: { className?: string; intensity?: number }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -92,9 +92,10 @@ export function FlowRibbon({ className, intensity = 1 }: { className?: string; i
       ctx.clearRect(0, 0, w, h);
       ctx.globalCompositeOperation = 'lighter';
 
+      // Hero ion purple: #6f80ff / #5a6dff / #3b4bff
       const wash = ctx.createRadialGradient(w * 0.5, h * 0.52, 0, w * 0.5, h * 0.52, h * 0.48);
-      wash.addColorStop(0, `rgba(50, 160, 255, ${0.12 * intensity})`);
-      wash.addColorStop(0.6, `rgba(30, 90, 210, ${0.05 * intensity})`);
+      wash.addColorStop(0, `rgba(90, 109, 255, ${0.14 * intensity})`);
+      wash.addColorStop(0.6, `rgba(59, 75, 255, ${0.06 * intensity})`);
       wash.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = wash;
       ctx.fillRect(0, 0, w, h);
@@ -108,11 +109,11 @@ export function FlowRibbon({ className, intensity = 1 }: { className?: string; i
           if (x === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
-        ctx.strokeStyle = `rgba(40, 170, 255, ${alpha * 0.28})`;
+        ctx.strokeStyle = `rgba(90, 109, 255, ${alpha * 0.32})`;
         ctx.lineWidth = r.width * 7;
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
-        ctx.shadowColor = 'rgba(70, 190, 255, 0.7)';
+        ctx.shadowColor = 'rgba(111, 128, 255, 0.75)';
         ctx.shadowBlur = 32;
         ctx.stroke();
 
@@ -122,9 +123,9 @@ export function FlowRibbon({ className, intensity = 1 }: { className?: string; i
           if (x === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
-        ctx.strokeStyle = `rgba(180, 225, 255, ${alpha})`;
+        ctx.strokeStyle = `rgba(205, 216, 255, ${alpha})`;
         ctx.lineWidth = r.width;
-        ctx.shadowColor = 'rgba(110, 210, 255, 0.95)';
+        ctx.shadowColor = 'rgba(140, 155, 255, 0.95)';
         ctx.shadowBlur = 14;
         ctx.stroke();
       }
@@ -135,9 +136,9 @@ export function FlowRibbon({ className, intensity = 1 }: { className?: string; i
         const x = ((s.t + time * 0.02 * r.speed + scrollPhase * 0.05 + s.drift) % 1) * w;
         const y = waveY(r, x, w, h, time) + Math.sin(time * 1.4 + s.drift) * 5;
         const g = ctx.createRadialGradient(x, y, 0, x, y, s.size * 5);
-        g.addColorStop(0, `rgba(235, 248, 255, ${0.85 * intensity})`);
-        g.addColorStop(0.45, `rgba(90, 190, 255, ${0.35 * intensity})`);
-        g.addColorStop(1, 'rgba(40, 120, 255, 0)');
+        g.addColorStop(0, `rgba(244, 246, 255, ${0.9 * intensity})`);
+        g.addColorStop(0.45, `rgba(111, 128, 255, ${0.4 * intensity})`);
+        g.addColorStop(1, 'rgba(59, 75, 255, 0)');
         ctx.fillStyle = g;
         ctx.beginPath();
         ctx.arc(x, y, s.size * 5, 0, Math.PI * 2);

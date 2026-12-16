@@ -272,12 +272,26 @@ html.has-cursor textarea {
   white-space: nowrap;
 }
 
-.proc-slide-meta {
-  display: flex;
-  gap: 16px;
-  align-items: flex-start;
-  justify-content: space-between;
-  margin-top: 18px;
+.proc-slide-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(3, 3, 6, 0.15) 0%, rgba(3, 3, 6, 0.25) 35%, rgba(3, 3, 6, 0.88) 100%),
+    linear-gradient(90deg, rgba(3, 3, 6, 0.55) 0%, transparent 55%);
+}
+
+.proc-slide-copy {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 22px 22px 24px;
+}
+
+@media (min-width: 768px) {
+  .proc-slide-copy {
+    padding: 28px 32px 30px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

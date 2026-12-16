@@ -10,7 +10,6 @@ import { HOME_SERVICES, wa } from '@/lib/home-sky';
 import { homePlans } from '@/lib/studio-plans';
 import { gsap, MOTION_OK, useGSAP } from '@/lib/gsap';
 import { FlowRibbon } from './FlowRibbon';
-import { STEPS } from './icons';
 import { Rise } from './fx';
 
 const ShaderAnimation = dynamic(
@@ -20,42 +19,45 @@ const ShaderAnimation = dynamic(
 
 const SITE_SLIDES = [
   {
-    ...STEPS[0]!,
+    n: '01',
+    kicker: 'Start here',
+    title: 'Tell me about your business',
+    text: 'WhatsApp me or use the builder. Share your logo, photos, hours and what you sell — that’s enough to begin.',
     img: '/images/sites/restaurant.jpg',
-    alt: 'Example restaurant website',
-    kicker: 'Share the story',
-    url: 'harbourtable.co.za',
-    label: 'Restaurant site',
+    alt: 'Example restaurant website preview',
+    label: 'No deposit',
   },
   {
-    ...STEPS[1]!,
+    n: '02',
+    kicker: 'I build first',
+    title: 'You get a real preview',
+    text: 'I design and build your site with no money upfront. Usually within days you open a working link on your phone.',
     img: '/images/sites/salon.jpg',
-    alt: 'Example salon website',
-    kicker: 'Watch it appear',
-    url: 'maisonlumen.co.za',
-    label: 'Salon site',
+    alt: 'Example salon website preview',
+    label: 'Days, not months',
   },
   {
-    ...STEPS[2]!,
+    n: '03',
+    kicker: 'We polish it',
+    title: 'Ask for every change',
+    text: 'Tell me what to tweak — colours, copy, photos, layout. We refine together until it feels like your brand.',
     img: '/images/sites/barber.jpg',
-    alt: 'Example barbershop website',
-    kicker: 'Shape it with me',
-    url: 'atlanticfade.co.za',
-    label: 'Barber site',
+    alt: 'Example barbershop website preview',
+    label: 'Until you love it',
   },
   {
-    ...STEPS[3]!,
+    n: '04',
+    kicker: 'Then you pay',
+    title: 'Approve — then go live',
+    text: 'Happy? You pay once, the site goes live on your domain, and you own it. If it’s not right, you walk away.',
     img: '/images/sites/shop.jpg',
-    alt: 'Example shop website',
-    kicker: 'Then it goes live',
-    url: 'marketandco.co.za',
-    label: 'Shop site',
+    alt: 'Example shop website preview',
+    label: 'Pay after approval',
   },
 ] as const;
 
 /**
- * Promise — keep the living light (user likes it).
- * Cyan silk ribbons + shader so it never dies to black.
+ * Promise — living purple light, matched to the hero ion.
  */
 export function WhatWeDo() {
   return (
@@ -66,9 +68,9 @@ export function WhatWeDo() {
       <div className="absolute inset-0 opacity-65 mix-blend-screen">
         <ShaderAnimation
           className="h-full w-full"
-          tint="#5ec8ff"
+          tint="#6f80ff"
           tintMix={0.9}
-          intensity={1.2}
+          intensity={1.15}
           speed={0.48}
           maxDpr={1.25}
         />
@@ -146,7 +148,7 @@ export function HomeServices() {
   );
 }
 
-/** How pay-after works — beautiful website carousel. */
+/** How pay-after works — auto-moving carousel with info on the images. */
 export function HomeProcess() {
   const track = useRef<HTMLDivElement>(null);
 
@@ -164,13 +166,24 @@ export function HomeProcess() {
         scrollTrigger: { trigger: el, start: 'top 80%', once: true },
       });
 
-      // Pointer drag for desktop.
       let down = false;
+      let paused = false;
       let startX = 0;
       let startScroll = 0;
+      let resumeTimer = 0;
+
+      const pauseAuto = (ms = 5000) => {
+        paused = true;
+        window.clearTimeout(resumeTimer);
+        resumeTimer = window.setTimeout(() => {
+          paused = false;
+        }, ms);
+      };
+
       const onDown = (e: PointerEvent) => {
         if (e.pointerType === 'touch') return;
         down = true;
+        pauseAuto(8000);
         startX = e.clientX;
         startScroll = el.scrollLeft;
         el.setPointerCapture(e.pointerId);
@@ -184,15 +197,63 @@ export function HomeProcess() {
         down = false;
         el.classList.remove('is-dragging');
       };
+      const onWheel = () => pauseAuto(6000);
+      const onEnter = () => {
+        paused = true;
+        window.clearTimeout(resumeTimer);
+      };
+      const onLeave = () => {
+        pauseAuto(2500);
+      };
+
+      // Auto-advance while in view.
+      let visible = false;
+      const io = new IntersectionObserver(
+        (entries) => {
+          visible = entries[0]?.isIntersecting ?? false;
+        },
+        { threshold: 0.35 },
+      );
+      io.observe(el);
+
+      const tick = window.setInterval(() => {
+        if (!visible || paused || down || document.hidden) return;
+        const slides = Array.from(el.children) as HTMLElement[];
+        if (slides.length < 2) return;
+        const center = el.scrollLeft + el.clientWidth / 2;
+        let index = 0;
+        let best = Infinity;
+        slides.forEach((slide, i) => {
+          const mid = slide.offsetLeft + slide.offsetWidth / 2;
+          const d = Math.abs(mid - center);
+          if (d < best) {
+            best = d;
+            index = i;
+          }
+        });
+        const next = slides[(index + 1) % slides.length]!;
+        el.scrollTo({ left: next.offsetLeft - (el.clientWidth - next.offsetWidth) / 2, behavior: 'smooth' });
+      }, 4200);
+
       el.addEventListener('pointerdown', onDown);
       el.addEventListener('pointermove', onMove);
       el.addEventListener('pointerup', onUp);
       el.addEventListener('pointercancel', onUp);
+      el.addEventListener('wheel', onWheel, { passive: true });
+      el.addEventListener('pointerenter', onEnter);
+      el.addEventListener('pointerleave', onLeave);
+
       return () => {
+        window.clearInterval(tick);
+        window.clearTimeout(resumeTimer);
+        io.disconnect();
         el.removeEventListener('pointerdown', onDown);
         el.removeEventListener('pointermove', onMove);
         el.removeEventListener('pointerup', onUp);
         el.removeEventListener('pointercancel', onUp);
+        el.removeEventListener('wheel', onWheel);
+        el.removeEventListener('pointerenter', onEnter);
+        el.removeEventListener('pointerleave', onLeave);
       };
     });
     return () => mm.revert();
@@ -208,24 +269,18 @@ export function HomeProcess() {
               How pay-after works
             </h2>
             <p className="mt-4 text-[16px] leading-relaxed text-white/55">
-              You see your website before you spend a cent. Swipe the sites.
+              Four clear steps. You see the site before you spend a cent.
             </p>
           </div>
-          <p className="hidden text-[13px] text-white/35 md:block">Drag or scroll →</p>
+          <p className="hidden text-[13px] text-white/35 md:block">Auto-plays · drag to explore</p>
         </div>
       </div>
 
-      <div ref={track} className="proc-carousel mt-12 md:mt-16">
+      <div ref={track} className="proc-carousel mt-12 md:mt-16" aria-label="Pay-after steps carousel">
         {SITE_SLIDES.map((slide) => (
           <article key={slide.n} className="proc-slide">
             <div className="proc-slide-frame">
-              <div className="proc-slide-chrome" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-                <span>{slide.url}</span>
-              </div>
-              <div className="relative aspect-[16/9]">
+              <div className="relative aspect-[16/10]">
                 <Image
                   src={slide.img}
                   alt={slide.alt}
@@ -234,25 +289,28 @@ export function HomeProcess() {
                   className="object-cover object-top"
                   draggable={false}
                 />
+                <div className="proc-slide-veil" />
+                <div className="proc-slide-copy">
+                  <div className="flex items-center justify-between gap-3">
+                    <p className="font-mono text-[12px] tracking-[0.18em] text-white/70">
+                      {slide.n} · {slide.kicker}
+                    </p>
+                    <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] tracking-[0.12em] text-white/85 uppercase backdrop-blur-md">
+                      {slide.label}
+                    </span>
+                  </div>
+                  <h3 className="mt-4 max-w-[18ch] text-[clamp(1.55rem,3vw,2.15rem)] leading-[1.08] font-semibold tracking-[-0.035em] text-white">
+                    {slide.title}
+                  </h3>
+                  <p className="mt-3 max-w-[42ch] text-[14px] leading-relaxed text-white/75 md:text-[15px]">{slide.text}</p>
+                </div>
               </div>
-            </div>
-            <div className="proc-slide-meta">
-              <div>
-                <p className="font-mono text-[11px] tracking-[0.16em] text-white/35">
-                  {slide.n} · {slide.kicker}
-                </p>
-                <h3 className="mt-2 text-[20px] leading-snug font-semibold tracking-[-0.025em] text-white md:text-[22px]">
-                  {slide.title}
-                </h3>
-                <p className="mt-2 max-w-[40ch] text-[14px] leading-relaxed text-white/55">{slide.text}</p>
-              </div>
-              <span className="shrink-0 pt-1 text-[12px] tracking-[0.12em] text-white/40 uppercase">{slide.label}</span>
             </div>
           </article>
         ))}
       </div>
-      <p className="mt-2 px-5 text-center text-[12px] text-white/30 md:px-10">
-        Example designs — fictional businesses, not client work.
+      <p className="mt-4 px-5 text-center text-[12px] text-white/30 md:px-10">
+        Example website looks on the cards — fictional businesses, not client work.
       </p>
     </section>
   );
