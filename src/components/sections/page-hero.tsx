@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { Dotted, Eyebrow } from "@/components/ui/eyebrow";
 import { PillButton } from "@/components/ui/pill-button";
 import ParticleForm from "@/components/ui/particle-form";
+import { ParticleFace } from "@/components/ui/particle-face";
 import { ParticleField } from "@/components/ui/particle-field";
 import { useGsap } from "@/hooks/use-gsap";
 import { useReducedMotionPref } from "@/hooks/use-media-query";
@@ -11,7 +12,7 @@ import { gsap } from "@/lib/gsap";
 import { wa } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
-/** Shared page opening — foam field or particle face. */
+/** Shared page opening — foam field, ParticleForm face, or previous Halftone marble face. */
 export function PageHeroBand({
   eyebrow,
   title,
@@ -25,14 +26,15 @@ export function PageHeroBand({
   sub: string;
   primary?: { label: string; href: string; external?: boolean };
   secondary?: { label: string; href?: string; external?: boolean; onClick?: () => void };
-  figure?: "none" | "field" | "face";
+  /** face = ParticleForm; marble = previous Services Halftone bust */
+  figure?: "none" | "field" | "face" | "marble";
 }) {
   const root = useRef<HTMLElement>(null);
   const fieldOpacity = useRef(1);
   const reduced = useReducedMotionPref();
   const lines = title;
   const interactive = figure !== "none";
-  const cornerFigure = figure === "face";
+  const cornerFigure = figure === "face" || figure === "marble";
 
   useGsap(
     root,
@@ -63,6 +65,9 @@ export function PageHeroBand({
 
   const formShell =
     "pointer-events-none absolute inset-y-0 right-[-8%] z-[2] w-[min(96vw,720px)] md:right-[-2%] md:w-[min(58vw,780px)]";
+  // previous Services passport crop — head + upper chest
+  const marbleClass =
+    "pointer-events-none absolute bottom-[-8%] right-[-12%] z-[2] h-[min(88%,720px)] w-[min(98vw,720px)] [mask-image:linear-gradient(to_bottom,transparent_0%,black_6%,black_78%,transparent_100%)] md:bottom-[-10%] md:right-[-6%] md:h-[min(94%,820px)] md:w-[min(62vw,780px)]";
 
   return (
     <section
@@ -90,6 +95,9 @@ export function PageHeroBand({
             className="h-full w-full"
           />
         </div>
+      ) : null}
+      {figure === "marble" ? (
+        <ParticleFace reduced={reduced} opacityRef={fieldOpacity} className={marbleClass} />
       ) : null}
 
       <div className={cn("relative z-10 max-w-[640px]", cornerFigure && "md:max-w-[52%]")}>
