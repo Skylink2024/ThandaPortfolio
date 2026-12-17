@@ -70,7 +70,7 @@ export function PageHeroBand({
     "pointer-events-none absolute bottom-0 right-[-6%] top-[12%] z-[2] w-[min(88vw,580px)] md:right-[-2%] md:w-[min(48vw,620px)]";
   /* Huge lower-right bust — hangs past the hero so the next section covers below-chest */
   const bustShell =
-    "pointer-events-none absolute bottom-[-28%] right-[-28%] top-[28%] z-[1] w-[min(92vw,420px)] opacity-55 md:bottom-[-44%] md:right-[-6%] md:top-[14%] md:w-[min(68vw,1040px)] md:opacity-100";
+    "pointer-events-none absolute bottom-[-38%] right-[-14%] top-[18%] z-[1] w-[min(115vw,940px)] md:bottom-[-44%] md:right-[-6%] md:top-[14%] md:w-[min(68vw,1040px)]";
 
   return (
     <section
@@ -80,7 +80,7 @@ export function PageHeroBand({
         "relative bg-ink px-[var(--pad-x)] text-white",
         figure === "bust" ? "overflow-x-hidden overflow-y-visible" : "overflow-hidden",
         interactive
-          ? "flex min-h-[min(78svh,720px)] flex-col justify-end pb-[clamp(56px,8vw,120px)] pt-[clamp(108px,18vh,210px)] md:min-h-[min(88svh,820px)]"
+          ? "flex min-h-[min(88svh,820px)] flex-col justify-end pb-[clamp(70px,10vw,120px)] pt-[clamp(130px,22vh,210px)]"
           : "pb-[clamp(70px,10vw,130px)] pt-[clamp(130px,22vh,210px)]",
       )}
     >
@@ -103,12 +103,10 @@ export function PageHeroBand({
           "relative z-10 max-w-[640px]",
           cornerFigure && "md:max-w-[48%]",
           figure === "bust" && "md:max-w-[42%]",
-          /* Keep copy readable over the bust on small screens */
-          figure === "bust" && "rounded-[18px] bg-gradient-to-r from-ink via-ink/90 to-transparent pr-4 md:rounded-none md:bg-none md:pr-0",
         )}
       >
         <Eyebrow>{eyebrow}</Eyebrow>
-        <h1 className="mt-4 max-w-[14ch] text-[clamp(36px,9vw,96px)] font-[460] leading-[0.98] tracking-[-0.05em] md:mt-5 md:max-w-[16ch]">
+        <h1 className="mt-4 max-w-[14ch] text-[clamp(36px,9vw,96px)] font-[460] leading-[0.98] tracking-[-0.05em] [text-shadow:0_1px_18px_rgba(5,5,5,.55)] md:mt-5 md:max-w-[16ch] md:[text-shadow:none]">
           {lines.map((line, i) => (
             <span key={line} className="line-mask">
               <span data-ph-line>
@@ -117,7 +115,7 @@ export function PageHeroBand({
             </span>
           ))}
         </h1>
-        <p data-ph-fade className="mt-5 max-w-[36ch] text-[14px] leading-[1.55] text-white/75 md:mt-6 md:max-w-[42ch] md:text-[15px] md:text-white/70">
+        <p data-ph-fade className="mt-5 max-w-[36ch] text-[14px] leading-[1.55] text-white/75 [text-shadow:0_1px_14px_rgba(5,5,5,.7)] md:mt-6 md:max-w-[42ch] md:text-[15px] md:text-white/70 md:[text-shadow:none]">
           {sub}
         </p>
         <div data-ph-fade className="mt-7 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-3">
