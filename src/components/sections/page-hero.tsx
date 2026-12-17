@@ -62,8 +62,9 @@ export function PageHeroBand({
     [reduced, interactive],
   );
 
+  // sit lower so head + chest cut at the hero floor
   const faceClass =
-    "absolute bottom-[-12%] right-[-8%] z-[2] h-[min(78%,600px)] w-[min(90vw,540px)] [mask-image:linear-gradient(to_bottom,transparent_0%,black_10%,black_100%)] md:bottom-[-14%] md:right-[-3%] md:h-[min(88%,700px)] md:w-[min(54vw,620px)]";
+    "absolute bottom-[-28%] right-[-8%] z-[2] h-[min(78%,600px)] w-[min(90vw,540px)] [mask-image:linear-gradient(to_bottom,transparent_0%,black_10%,black_100%)] md:bottom-[-32%] md:right-[-3%] md:h-[min(88%,700px)] md:w-[min(54vw,620px)]";
   const handClass =
     "absolute bottom-[-4%] right-[-4%] z-[2] h-[min(78%,640px)] w-[min(88vw,500px)] [mask-image:linear-gradient(to_bottom,transparent_0%,black_8%,black_90%,transparent_100%)] md:bottom-[-6%] md:right-0 md:h-[min(88%,720px)] md:w-[min(52vw,600px)]";
 
@@ -78,13 +79,9 @@ export function PageHeroBand({
           : "pb-[clamp(70px,10vw,130px)] pt-[clamp(130px,22vh,210px)]",
       )}
     >
-      {/* soft foam sheet behind corner figures — same tone as homepage, dimmer so the figure leads */}
-      {figure === "field" || cornerFigure ? (
-        <ParticleField
-          reduced={reduced}
-          opacityRef={fieldOpacity}
-          className={cn("absolute inset-0", cornerFigure && "opacity-45")}
-        />
+      {/* homepage field only when asked — not behind the moving face/hand */}
+      {figure === "field" ? (
+        <ParticleField reduced={reduced} opacityRef={fieldOpacity} className="absolute inset-0" />
       ) : null}
       {figure === "face" ? <ParticleFace reduced={reduced} opacityRef={fieldOpacity} className={faceClass} /> : null}
       {figure === "hand" ? <ParticleHand reduced={reduced} opacityRef={fieldOpacity} className={handClass} /> : null}
