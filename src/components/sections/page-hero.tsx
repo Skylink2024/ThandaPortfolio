@@ -5,13 +5,14 @@ import { Dotted, Eyebrow } from "@/components/ui/eyebrow";
 import { PillButton } from "@/components/ui/pill-button";
 import { ParticleFace } from "@/components/ui/particle-face";
 import { ParticleField } from "@/components/ui/particle-field";
+import { ParticleHand } from "@/components/ui/particle-hand";
 import { useGsap } from "@/hooks/use-gsap";
 import { useReducedMotionPref } from "@/hooks/use-media-query";
 import { gsap } from "@/lib/gsap";
 import { wa } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
-/** Shared page opening — homepage foam field, or the dotted interactive face. */
+/** Shared page opening — foam field, dotted face, or pointing hand. */
 export function PageHeroBand({
   eyebrow,
   title,
@@ -25,14 +26,14 @@ export function PageHeroBand({
   sub: string;
   primary?: { label: string; href: string; external?: boolean };
   secondary?: { label: string; href?: string; external?: boolean; onClick?: () => void };
-  /** `field` = homepage particle sheet; `face` = dotted bust that follows the pointer. */
-  figure?: "none" | "field" | "face";
+  figure?: "none" | "field" | "face" | "hand";
 }) {
   const root = useRef<HTMLElement>(null);
   const fieldOpacity = useRef(1);
   const reduced = useReducedMotionPref();
   const lines = title;
   const interactive = figure !== "none";
+  const cornerFigure = figure === "face" || figure === "hand";
 
   useGsap(
     root,
@@ -61,6 +62,9 @@ export function PageHeroBand({
     [reduced, interactive],
   );
 
+  const cornerClass =
+    "absolute bottom-[-10%] right-[-10%] z-[1] h-[min(78%,640px)] w-[min(95vw,580px)] [mask-image:linear-gradient(to_bottom,transparent_0%,black_8%,black_84%,transparent_100%)] md:bottom-[-12%] md:right-[-5%] md:h-[min(95%,820px)] md:w-[min(64vw,760px)]";
+
   return (
     <section
       ref={root}
@@ -73,15 +77,10 @@ export function PageHeroBand({
       )}
     >
       {figure === "field" ? <ParticleField reduced={reduced} opacityRef={fieldOpacity} className="absolute inset-0" /> : null}
-      {figure === "face" ? (
-        <ParticleFace
-          reduced={reduced}
-          opacityRef={fieldOpacity}
-          className="absolute bottom-[-8%] right-[-8%] z-[1] h-[min(72%,580px)] w-[min(88vw,520px)] [mask-image:linear-gradient(to_bottom,transparent_0%,black_12%,black_78%,transparent_100%)] md:bottom-[-10%] md:right-[-4%] md:h-[min(88%,740px)] md:w-[min(58vw,680px)]"
-        />
-      ) : null}
+      {figure === "face" ? <ParticleFace reduced={reduced} opacityRef={fieldOpacity} className={cornerClass} /> : null}
+      {figure === "hand" ? <ParticleHand reduced={reduced} opacityRef={fieldOpacity} className={cornerClass} /> : null}
 
-      <div className="relative z-10 max-w-[640px]">
+      <div className={cn("relative z-10 max-w-[640px]", cornerFigure && "md:max-w-[52%]")}>
         <Eyebrow>{eyebrow}</Eyebrow>
         <h1 className="mt-5 max-w-[16ch] text-[clamp(42px,7vw,96px)] font-[460] leading-[0.98] tracking-[-0.05em]">
           {lines.map((line, i) => (
