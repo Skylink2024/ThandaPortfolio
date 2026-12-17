@@ -92,89 +92,93 @@ export function ServicesPageView() {
 
         <p className="mb-6 max-w-[40ch] text-[14px] leading-relaxed text-white/50 md:mb-8 md:text-[13px]">{SERVICES_PAGE.hint}</p>
 
-        <ul className="space-y-3 md:space-y-3.5">
+        <ul className="mx-auto max-w-[920px] space-y-3 md:space-y-4">
           {OFFERINGS.map((item) => {
             const isOpen = open === item.id;
+            const fromPrice = item.options[0]?.from;
             return (
               <li key={item.id} id={item.id} data-svc-row className="scroll-mt-40">
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  onClick={() => goTo(item.id)}
-                  className={cn(
-                    "group flex w-full items-start gap-3 rounded-[22px] border px-4 py-4 text-left transition-colors duration-500 sm:gap-5 md:items-center md:px-6 md:py-5",
-                    isOpen
-                      ? "border-transparent bg-paper text-black"
-                      : "border-white/12 bg-white/[0.03] text-white active:bg-white/[0.06]",
-                  )}
-                >
-                  <span className={cn("mt-2 shrink-0 text-[12px] tabular-nums tracking-[0.14em] md:mt-0 md:w-10", isOpen ? "text-black/40" : "text-white/45")}>
-                    {item.n}
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                      <span className="flex items-center text-[clamp(24px,5vw,44px)] font-[440] leading-[1.05] tracking-[-0.04em]">
-                        <span
-                          className={cn(
-                            "dot-red mr-0 w-0 opacity-0 transition-all duration-500 ease-out-expo",
-                            isOpen && "mr-2.5 !w-[6px] opacity-100",
-                          )}
-                          aria-hidden
-                        />
-                        {item.title}
-                      </span>
-                      <span className={cn("text-[12px] leading-snug md:text-[13px]", isOpen ? "text-black/45" : "text-white/50")}>
-                        {item.short}
-                      </span>
-                    </span>
-                    <span className="mt-3 flex flex-wrap gap-1.5">
-                      {item.tags.map((t) => (
-                        <span
-                          key={t}
-                          className={cn(
-                            "rounded-full px-2.5 py-1 text-[11px] tracking-[-0.01em]",
-                            isOpen ? "bg-black/[0.06] text-black/55" : "bg-white/[0.07] text-white/55",
-                          )}
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </span>
-                  </span>
-                  <span
-                    className={cn(
-                      "mt-0.5 grid size-10 shrink-0 place-items-center rounded-full border transition-all duration-500 md:mt-0 md:size-11",
-                      isOpen ? "border-red bg-red text-white" : "border-white/15 text-white",
-                    )}
-                  >
-                    <ChevronDown className={cn("size-4 transition-transform duration-500", isOpen && "rotate-180")} />
-                  </span>
-                </button>
-
                 <div
                   className={cn(
-                    "grid overflow-hidden transition-[grid-template-rows,opacity] duration-500 ease-out-expo",
-                    isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+                    "overflow-hidden rounded-[24px] border transition-colors duration-500",
+                    isOpen ? "border-transparent bg-paper text-black" : "border-white/10 bg-white/[0.03] text-white",
                   )}
                 >
-                  <div className="min-h-0">
-                    <div
-                      data-theme="light"
-                      className="mt-2 rounded-[22px] bg-paper px-4 py-7 text-black sm:px-5 md:mt-[-2px] md:rounded-t-none md:rounded-b-[22px] md:px-8 md:pb-14 md:pt-2"
-                    >
-                      <div className="mx-auto max-w-[920px]">
-                        <p className="text-[clamp(20px,5.2vw,34px)] font-[440] leading-[1.25] tracking-[-0.03em] text-black/90">
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => goTo(item.id)}
+                    className={cn(
+                      "flex w-full items-start gap-4 px-5 py-5 text-left sm:gap-5 sm:px-6 sm:py-6",
+                      !isOpen && "active:bg-white/[0.04]",
+                    )}
+                  >
+                    <div className="min-w-0 flex-1">
+                      <span className={cn("text-[11px] font-medium tabular-nums tracking-[0.2em]", isOpen ? "text-black/40" : "text-white/40")}>
+                        {item.n}
+                      </span>
+                      <span className="mt-2 block text-[clamp(26px,4.5vw,40px)] font-[450] leading-[1.05] tracking-[-0.045em]">
+                        {item.title}
+                        <span className="text-red">.</span>
+                      </span>
+                      <span className={cn("mt-1.5 block max-w-[34ch] text-[13px] leading-snug", isOpen ? "text-black/50" : "text-white/50")}>
+                        {item.short}
+                      </span>
+                      <span className="mt-3.5 flex flex-wrap gap-1.5">
+                        {item.tags.map((t) => (
+                          <span
+                            key={t}
+                            className={cn(
+                              "rounded-full px-2.5 py-1 text-[11px] tracking-[-0.01em]",
+                              isOpen ? "bg-black/[0.06] text-black/60" : "bg-white/[0.08] text-white/60",
+                            )}
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </span>
+                    </div>
+
+                    <span className="flex shrink-0 flex-col items-end justify-between gap-6 self-stretch pt-0.5">
+                      {fromPrice != null ? (
+                        <span className={cn("text-right", isOpen ? "text-black/55" : "text-white/55")}>
+                          <span className="block text-[10px] uppercase tracking-[0.18em] opacity-70">from</span>
+                          <span className="mt-0.5 block text-[14px] font-medium tabular-nums tracking-[-0.02em] sm:text-[15px]">
+                            {formatZAR(fromPrice)}
+                          </span>
+                        </span>
+                      ) : (
+                        <span />
+                      )}
+                      <span
+                        className={cn(
+                          "grid size-11 place-items-center rounded-full border transition-all duration-500",
+                          isOpen ? "border-red bg-red text-white" : "border-white/20 bg-white/[0.04] text-white",
+                        )}
+                      >
+                        <ChevronDown className={cn("size-4 transition-transform duration-500", isOpen && "rotate-180")} />
+                      </span>
+                    </span>
+                  </button>
+
+                  <div
+                    className={cn(
+                      "grid overflow-hidden transition-[grid-template-rows,opacity] duration-500 ease-out-expo",
+                      isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+                    )}
+                  >
+                    <div className="min-h-0">
+                      <div data-theme="light" className="border-t border-black/8 px-5 pb-8 pt-5 text-black sm:px-6 sm:pb-10 md:px-8 md:pb-12">
+                        <p className="max-w-[36ch] text-[clamp(20px,3.2vw,30px)] font-[440] leading-[1.25] tracking-[-0.03em] text-black/90">
                           {item.lead}
                         </p>
-                        <div className="mt-5 space-y-3.5 text-[15px] leading-[1.65] text-black/65 md:mt-7 md:space-y-4 md:text-[16px] md:leading-[1.7]">
+                        <div className="mt-5 space-y-3.5 text-[15px] leading-[1.65] text-black/65 md:mt-6 md:max-w-[62ch]">
                           {item.body.map((p) => (
-                            <p key={p} className="max-w-[68ch]">
-                              {p}
-                            </p>
+                            <p key={p}>{p}</p>
                           ))}
                         </div>
 
-                        <div className="mt-7 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-3">
+                        <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-3">
                           <PillButton href={`/packages?service=${item.id}`} variant="dark" className="w-full justify-center sm:w-auto">
                             See prices
                           </PillButton>
@@ -188,18 +192,15 @@ export function ServicesPageView() {
                           </PillButton>
                         </div>
 
-                        <div className="mt-9 md:mt-12">
-                          <p className="mb-4 text-[11px] uppercase tracking-[0.2em] text-black/40 md:mb-5 md:text-[10px] md:tracking-[0.24em]">
+                        <div className="mt-9 md:mt-11">
+                          <p className="mb-4 text-[11px] uppercase tracking-[0.2em] text-black/40">
                             {item.id === "websites" ? "Website types" : "What you can add"}
                           </p>
-                          <ul className="grid gap-3 sm:gap-0">
+                          <ul className="grid gap-3">
                             {item.options.map((opt) => (
-                              <li
-                                key={opt.id}
-                                className="rounded-[18px] border border-black/[0.06] bg-black/[0.025] p-4 sm:rounded-none sm:border-0 sm:border-b sm:border-black/10 sm:bg-transparent sm:px-0 sm:py-6 sm:first:pt-0"
-                              >
+                              <li key={opt.id} className="rounded-[18px] border border-black/[0.07] bg-black/[0.03] p-4 sm:p-5">
                                 <div className="flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
-                                  <h3 className="text-[clamp(18px,4.6vw,28px)] font-[450] tracking-[-0.03em]">
+                                  <h3 className="text-[clamp(18px,3.4vw,24px)] font-[450] tracking-[-0.03em]">
                                     {opt.title}
                                     <span className="text-red">.</span>
                                   </h3>
@@ -208,10 +209,8 @@ export function ServicesPageView() {
                                     {opt.billing === "month" ? <span className="font-normal text-black/35"> /mo</span> : null}
                                   </p>
                                 </div>
-                                <p className="mt-2.5 max-w-[62ch] text-[14px] leading-[1.6] text-black/60 sm:mt-3 sm:text-[15px] sm:leading-[1.65]">
-                                  {opt.blurb}
-                                </p>
-                                <ul className="mt-3.5 grid gap-2 sm:mt-4 sm:grid-cols-2">
+                                <p className="mt-2.5 max-w-[58ch] text-[14px] leading-[1.6] text-black/60">{opt.blurb}</p>
+                                <ul className="mt-3.5 grid gap-2 sm:grid-cols-2">
                                   {opt.includes.map((inc) => (
                                     <li key={inc} className="flex gap-2.5 text-[13px] leading-snug text-black/70">
                                       <span className="dot-red mt-1.5 shrink-0" aria-hidden />
@@ -224,7 +223,7 @@ export function ServicesPageView() {
                           </ul>
                         </div>
 
-                        <div className="mt-8 flex flex-col gap-3 border-t border-black/10 pt-5 sm:mt-10 sm:flex-row sm:items-center sm:justify-between sm:pt-6">
+                        <div className="mt-8 flex flex-col gap-3 border-t border-black/10 pt-5 sm:flex-row sm:items-center sm:justify-between sm:pt-6">
                           <button type="button" onClick={() => goTo(prev.id)} className="inline-flex min-h-11 items-center gap-2 text-[13px] text-black/60 active:text-black">
                             <ArrowLeft className="size-3.5" />
                             {prev.title}
