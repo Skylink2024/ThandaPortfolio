@@ -102,53 +102,52 @@ export function ServicesPageView() {
                   aria-expanded={isOpen}
                   onClick={() => goTo(item.id)}
                   className={cn(
-                    "group flex w-full items-start gap-3 rounded-[22px] border px-4 py-4 text-left transition-colors duration-500 sm:items-center sm:gap-4 md:grid md:grid-cols-[56px_minmax(0,36%)_1fr_auto] md:gap-6 md:px-6 md:py-5",
+                    "group flex w-full items-start gap-3 rounded-[22px] border px-4 py-4 text-left transition-colors duration-500 sm:gap-5 md:items-center md:px-6 md:py-5",
                     isOpen
                       ? "border-transparent bg-paper text-black"
-                      : "border-white/10 bg-white/[0.02] text-white/80 active:bg-white/[0.05]",
+                      : "border-white/12 bg-white/[0.03] text-white active:bg-white/[0.06]",
                   )}
                 >
-                  <span className={cn("mt-1.5 shrink-0 text-[11px] tabular-nums tracking-[0.16em] sm:mt-0", isOpen ? "text-black/35" : "text-white/35")}>
+                  <span className={cn("mt-2 shrink-0 text-[12px] tabular-nums tracking-[0.14em] md:mt-0 md:w-10", isOpen ? "text-black/40" : "text-white/45")}>
                     {item.n}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="flex items-center text-[clamp(24px,6.5vw,48px)] font-[440] leading-[1.05] tracking-[-0.04em]">
-                      <span
-                        className={cn(
-                          "dot-red mr-0 w-0 opacity-0 transition-all duration-500 ease-out-expo",
-                          isOpen && "mr-2.5 !w-[6px] opacity-100",
-                        )}
-                        aria-hidden
-                      />
-                      {item.title}
-                    </span>
-                    <span className={cn("mt-1.5 block text-[13px] leading-snug md:text-[10px] md:uppercase md:tracking-[0.22em]", isOpen ? "text-black/50" : "text-white/45")}>
-                      {item.short}
-                    </span>
-                    {/* Mobile: show tags as chips when closed for scanability */}
-                    {!isOpen ? (
-                      <span className="mt-3 flex flex-wrap gap-1.5 md:hidden">
-                        {item.tags.slice(0, 3).map((t) => (
-                          <span key={t} className="rounded-full bg-white/[0.06] px-2.5 py-1 text-[11px] text-white/50">
-                            {t}
-                          </span>
-                        ))}
+                    <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                      <span className="flex items-center text-[clamp(24px,5vw,44px)] font-[440] leading-[1.05] tracking-[-0.04em]">
+                        <span
+                          className={cn(
+                            "dot-red mr-0 w-0 opacity-0 transition-all duration-500 ease-out-expo",
+                            isOpen && "mr-2.5 !w-[6px] opacity-100",
+                          )}
+                          aria-hidden
+                        />
+                        {item.title}
                       </span>
-                    ) : null}
-                  </span>
-                  <span className={cn("col-span-3 hidden flex-wrap gap-x-4 gap-y-1 text-[12px] md:col-span-1 md:flex", isOpen ? "text-black/45" : "text-white/50")}>
-                    {item.tags.map((t) => (
-                      <span key={t}>{t}</span>
-                    ))}
+                      <span className={cn("text-[12px] leading-snug md:text-[13px]", isOpen ? "text-black/45" : "text-white/50")}>
+                        {item.short}
+                      </span>
+                    </span>
+                    <span className="mt-3 flex flex-wrap gap-1.5">
+                      {item.tags.map((t) => (
+                        <span
+                          key={t}
+                          className={cn(
+                            "rounded-full px-2.5 py-1 text-[11px] tracking-[-0.01em]",
+                            isOpen ? "bg-black/[0.06] text-black/55" : "bg-white/[0.07] text-white/55",
+                          )}
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </span>
                   </span>
                   <span
                     className={cn(
-                      "mt-0.5 grid size-10 shrink-0 place-items-center rounded-full border transition-all duration-500 sm:mt-0",
+                      "mt-0.5 grid size-10 shrink-0 place-items-center rounded-full border transition-all duration-500 md:mt-0 md:size-11",
                       isOpen ? "border-red bg-red text-white" : "border-white/15 text-white",
                     )}
                   >
-                    <ChevronDown className={cn("size-4 transition-transform duration-500 md:hidden", isOpen && "rotate-180")} />
-                    <ArrowUpRight className={cn("hidden size-4 transition-transform duration-500 md:block", isOpen && "rotate-45")} />
+                    <ChevronDown className={cn("size-4 transition-transform duration-500", isOpen && "rotate-180")} />
                   </span>
                 </button>
 
