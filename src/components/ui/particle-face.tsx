@@ -6,8 +6,8 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { HalftoneFigure } from "@/components/ui/halftone-figure";
 
 /**
- * StackSide-style dotted bust in Brike colours (paper → red → coal),
- * bottom-right hero. Cursor scrubs the halftone dots.
+ * B&W halftone head + upper chest — sits on the hero bottom edge so the
+ * rest of the body feels like it continues into the next section. Scrubable.
  */
 
 type Props = { className?: string; reduced?: boolean; opacityRef?: React.RefObject<number> };
@@ -49,11 +49,11 @@ export function ParticleFace({ className, reduced = false, opacityRef }: Props) 
       reduced={reduced}
       opacityRef={opacityRef}
       build={build}
-      // fuller bust like the reference — head + shoulders
-      framing={{ camPos: [0.04, 0.26, 1.2], lookAt: [0, 0.22, 0], fov: 30 }}
-      yClip={[-0.18, 0.6]}
-      introCenter={[0, 0.28, 0]}
-      baseRot={{ x: 0.04, y: -0.18 }}
+      // tight on head + a little chest; framed low so it clips at the hero floor
+      framing={{ camPos: [0.02, 0.32, 1.05], lookAt: [0, 0.28, 0], fov: 28 }}
+      yClip={[0.02, 0.6]}
+      introCenter={[0, 0.32, 0]}
+      baseRot={{ x: 0.06, y: -0.22 }}
     />
   );
 }

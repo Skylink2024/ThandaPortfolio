@@ -62,8 +62,11 @@ export function PageHeroBand({
     [reduced, interactive],
   );
 
-  const cornerClass =
-    "absolute bottom-[-10%] right-[-10%] z-[1] h-[min(78%,640px)] w-[min(95vw,580px)] [mask-image:linear-gradient(to_bottom,transparent_0%,black_8%,black_84%,transparent_100%)] md:bottom-[-12%] md:right-[-5%] md:h-[min(95%,820px)] md:w-[min(64vw,760px)]";
+  const faceClass =
+    // hard-clip at the hero floor so the chest continues “into” the next section
+    "absolute bottom-0 right-[-6%] z-[1] h-[min(70%,560px)] w-[min(90vw,520px)] [mask-image:linear-gradient(to_bottom,transparent_0%,black_14%,black_100%)] md:right-[-2%] md:h-[min(78%,640px)] md:w-[min(52vw,620px)]";
+  const handClass =
+    "absolute bottom-[-4%] right-[-4%] z-[1] h-[min(75%,620px)] w-[min(90vw,540px)] [mask-image:linear-gradient(to_bottom,transparent_0%,black_8%,black_88%,transparent_100%)] md:bottom-[-6%] md:right-0 md:h-[min(88%,720px)] md:w-[min(55vw,640px)]";
 
   return (
     <section
@@ -77,8 +80,8 @@ export function PageHeroBand({
       )}
     >
       {figure === "field" ? <ParticleField reduced={reduced} opacityRef={fieldOpacity} className="absolute inset-0" /> : null}
-      {figure === "face" ? <ParticleFace reduced={reduced} opacityRef={fieldOpacity} className={cornerClass} /> : null}
-      {figure === "hand" ? <ParticleHand reduced={reduced} opacityRef={fieldOpacity} className={cornerClass} /> : null}
+      {figure === "face" ? <ParticleFace reduced={reduced} opacityRef={fieldOpacity} className={faceClass} /> : null}
+      {figure === "hand" ? <ParticleHand reduced={reduced} opacityRef={fieldOpacity} className={handClass} /> : null}
 
       <div className={cn("relative z-10 max-w-[640px]", cornerFigure && "md:max-w-[52%]")}>
         <Eyebrow>{eyebrow}</Eyebrow>

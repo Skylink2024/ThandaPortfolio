@@ -77,12 +77,13 @@ void main(){
   float soft = smoothstep(radius, radius * 0.52, dist);
   if (soft < 0.02) discard;
 
-  vec3 paper = vec3(0.937, 0.933, 0.918);
-  vec3 red = vec3(0.890, 0.063, 0.106);
-  vec3 coal = vec3(0.22, 0.22, 0.22);
-  vec3 shade = mix(coal, red, smoothstep(0.0, 0.45, tone));
+  // site B&W only — paper white highlights on ink
+  vec3 paper = vec3(0.95, 0.95, 0.94);
+  vec3 mid = vec3(0.55, 0.55, 0.53);
+  vec3 coal = vec3(0.14, 0.14, 0.14);
+  vec3 shade = mix(coal, mid, smoothstep(0.0, 0.4, tone));
   vec3 col = mix(shade, paper, smoothstep(0.35, 1.0, tone));
-  col = mix(col, vec3(1.0), scrub * 0.22);
+  col = mix(col, vec3(1.0), scrub * 0.18);
 
   float a = soft * mix(0.4, 0.98, tone) * mask * vVis * uOpacity;
   gl_FragColor = vec4(col, a);
