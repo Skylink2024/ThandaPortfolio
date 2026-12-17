@@ -7,7 +7,7 @@ import { HalftoneFigure } from "@/components/ui/halftone-figure";
 
 /**
  * Dotted pointing hand for Plans — scrubbing brand-colour halftone.
- * Clear index finger pointing up; other fingers curled.
+ * Clear INDEX finger pointing up-left; visible thumb; other fingers curled.
  */
 
 function buildPointingHandGeo() {
@@ -27,33 +27,31 @@ function buildPointingHandGeo() {
     parts.push(geo);
   };
 
-  // palm — flatter, clearer
-  place(new THREE.BoxGeometry(0.16, 0.2, 0.055, 2, 2, 1), [0, 0.02, 0], [0.25, 0, 0.05]);
-  // soft palm edges
-  place(new THREE.CapsuleGeometry(0.03, 0.16, 3, 8), [-0.08, 0.02, 0], [0.25, 0, 0]);
-  place(new THREE.CapsuleGeometry(0.03, 0.16, 3, 8), [0.08, 0.02, 0], [0.25, 0, 0]);
+  // palm
+  place(new THREE.BoxGeometry(0.15, 0.18, 0.05, 2, 2, 1), [0.01, 0.0, 0], [0.2, 0.15, 0.08]);
+  place(new THREE.CapsuleGeometry(0.028, 0.14, 3, 8), [-0.07, 0.0, 0.01], [0.2, 0.15, 0]);
+  place(new THREE.CapsuleGeometry(0.028, 0.14, 3, 8), [0.09, 0.0, 0], [0.2, 0.15, 0.1]);
 
-  // thumb
-  place(new THREE.CapsuleGeometry(0.024, 0.09, 4, 8), [-0.1, 0.0, 0.035], [-0.5, 0.2, 1.05]);
+  // THUMB — clearly out to the side so it reads as a hand, not a rude gesture
+  place(new THREE.CapsuleGeometry(0.025, 0.08, 4, 8), [-0.1, -0.02, 0.04], [-0.6, 0.3, 1.2]);
+  place(new THREE.CapsuleGeometry(0.022, 0.055, 4, 8), [-0.14, 0.04, 0.06], [-0.3, 0.4, 1.0]);
 
-  // INDEX — long clear pointer (two segments)
-  place(new THREE.CapsuleGeometry(0.022, 0.14, 4, 10), [-0.03, 0.2, 0.02], [-0.05, 0, -0.05]);
-  place(new THREE.CapsuleGeometry(0.02, 0.1, 4, 10), [-0.035, 0.34, 0.025], [-0.02, 0, -0.04]);
+  // INDEX — longest, pointing up-left (toward copy)
+  place(new THREE.CapsuleGeometry(0.023, 0.13, 4, 10), [-0.02, 0.18, 0.02], [-0.08, 0.1, -0.35]);
+  place(new THREE.CapsuleGeometry(0.02, 0.1, 4, 10), [-0.06, 0.3, 0.03], [-0.05, 0.1, -0.4]);
 
-  // middle curled
-  place(new THREE.CapsuleGeometry(0.022, 0.07, 3, 8), [0.02, 0.13, 0.02], [1.15, 0, 0]);
-  place(new THREE.CapsuleGeometry(0.02, 0.05, 3, 8), [0.02, 0.1, 0.07], [2.0, 0, 0]);
+  // middle / ring / pinky — shorter curls, clearly below the index tip
+  place(new THREE.CapsuleGeometry(0.021, 0.055, 3, 8), [0.03, 0.1, 0.02], [1.2, 0.05, 0]);
+  place(new THREE.CapsuleGeometry(0.019, 0.04, 3, 8), [0.03, 0.07, 0.065], [2.05, 0.05, 0]);
 
-  // ring curled
-  place(new THREE.CapsuleGeometry(0.02, 0.06, 3, 8), [0.055, 0.12, 0.015], [1.25, 0, 0.05]);
-  place(new THREE.CapsuleGeometry(0.018, 0.045, 3, 8), [0.055, 0.09, 0.06], [2.05, 0, 0.05]);
+  place(new THREE.CapsuleGeometry(0.019, 0.05, 3, 8), [0.06, 0.09, 0.015], [1.3, 0.08, 0.05]);
+  place(new THREE.CapsuleGeometry(0.017, 0.035, 3, 8), [0.06, 0.06, 0.055], [2.1, 0.08, 0.05]);
 
-  // pinky curled
-  place(new THREE.CapsuleGeometry(0.017, 0.05, 3, 8), [0.09, 0.1, 0.01], [1.35, 0, 0.1]);
-  place(new THREE.CapsuleGeometry(0.015, 0.04, 3, 8), [0.09, 0.075, 0.05], [2.1, 0, 0.1]);
+  place(new THREE.CapsuleGeometry(0.016, 0.04, 3, 8), [0.09, 0.075, 0.01], [1.4, 0.1, 0.1]);
+  place(new THREE.CapsuleGeometry(0.014, 0.03, 3, 8), [0.09, 0.05, 0.045], [2.15, 0.1, 0.1]);
 
   // wrist
-  place(new THREE.CylinderGeometry(0.055, 0.065, 0.12, 12), [0, -0.14, -0.01], [0.2, 0, 0]);
+  place(new THREE.CylinderGeometry(0.05, 0.06, 0.11, 12), [0.02, -0.14, -0.01], [0.25, 0.1, 0.05]);
 
   const merged = mergeGeometries(parts, false);
   parts.forEach((p) => p.dispose());
@@ -78,8 +76,9 @@ export function ParticleHand({ className, reduced = false, opacityRef }: Props) 
     }) => {
       const geo = buildPointingHandGeo();
       const mesh = new THREE.Mesh(geo, material);
-      mesh.rotation.set(0.05, 0.35, 0.15);
-      mesh.position.set(0, 0, 0);
+      // angle so index aims up-left toward the headline
+      mesh.rotation.set(0.08, 0.55, 0.35);
+      mesh.position.set(0.04, 0.02, 0);
       group.add(mesh);
       onReady();
       return () => geo.dispose();
@@ -93,10 +92,10 @@ export function ParticleHand({ className, reduced = false, opacityRef }: Props) 
       reduced={reduced}
       opacityRef={opacityRef}
       build={build}
-      framing={{ camPos: [0.02, 0.14, 0.95], lookAt: [0, 0.14, 0], fov: 32 }}
-      yClip={[-0.3, 0.5]}
-      introCenter={[0, 0.12, 0]}
-      baseRot={{ x: 0.05, y: -0.15 }}
+      framing={{ camPos: [0.06, 0.12, 0.95], lookAt: [0.02, 0.12, 0], fov: 32 }}
+      yClip={[-0.28, 0.48]}
+      introCenter={[0, 0.1, 0]}
+      baseRot={{ x: 0.04, y: -0.1 }}
     />
   );
 }
