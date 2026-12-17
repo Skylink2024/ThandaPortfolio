@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { Dotted, Eyebrow } from "@/components/ui/eyebrow";
 import { PillButton } from "@/components/ui/pill-button";
+import { ParticleFace } from "@/components/ui/particle-face";
 import { ParticleField } from "@/components/ui/particle-field";
 import { useGsap } from "@/hooks/use-gsap";
 import { useReducedMotionPref } from "@/hooks/use-media-query";
@@ -10,27 +11,28 @@ import { gsap } from "@/lib/gsap";
 import { wa } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
-/** Shared page opening — same ParticleField foam as the homepage hero when `field` is on. */
+/** Shared page opening — homepage foam field, or the dotted interactive face. */
 export function PageHeroBand({
   eyebrow,
   title,
   sub,
   primary,
   secondary,
-  field = false,
+  figure = "none",
 }: {
   eyebrow: string;
   title: readonly string[];
   sub: string;
   primary?: { label: string; href: string; external?: boolean };
   secondary?: { label: string; href?: string; external?: boolean; onClick?: () => void };
-  /** Use the homepage Three.js dot-sphere field (pointer-follow). */
-  field?: boolean;
+  /** `field` = homepage particle sheet; `face` = dotted bust that follows the pointer. */
+  figure?: "none" | "field" | "face";
 }) {
   const root = useRef<HTMLElement>(null);
   const fieldOpacity = useRef(1);
   const reduced = useReducedMotionPref();
   const lines = title;
+  const interactive = figure !== "none";
 
   useGsap(
     root,
@@ -44,10 +46,10 @@ export function PageHeroBand({
         delay: 0.2,
       });
       gsap.from("[data-ph-fade]", { opacity: 0, y: 18, duration: 1.1, ease: "power3.out", stagger: 0.06, delay: 0.45 });
-      if (field) {
+      if (interactive) {
         const o = { v: 1 };
         gsap.to(o, {
-          v: 0.15,
+          v: 0.18,
           ease: "none",
           onUpdate: () => {
             fieldOpacity.current = o.v;
@@ -56,7 +58,7 @@ export function PageHeroBand({
         });
       }
     },
-    [reduced, field],
+    [reduced, interactive],
   );
 
   return (
@@ -65,12 +67,13 @@ export function PageHeroBand({
       data-theme="dark"
       className={cn(
         "relative overflow-hidden bg-ink px-[var(--pad-x)] text-white",
-        field
+        interactive
           ? "flex min-h-[min(88svh,820px)] flex-col justify-end pb-[clamp(70px,10vw,120px)] pt-[clamp(130px,22vh,210px)]"
           : "pb-[clamp(70px,10vw,130px)] pt-[clamp(130px,22vh,210px)]",
       )}
     >
-      {field ? <ParticleField reduced={reduced} opacityRef={fieldOpacity} className="absolute inset-0" /> : null}
+      {figure === "field" ? <ParticleField reduced={reduced} opacityRef={fieldOpacity} className="absolute inset-0" /> : null}
+      {figure === "face" ? <ParticleFace reduced={reduced} opacityRef={fieldOpacity} className="absolute inset-0" /> : null}
 
       <div className="relative z-10 max-w-[640px]">
         <Eyebrow>{eyebrow}</Eyebrow>
