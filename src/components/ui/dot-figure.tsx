@@ -6,8 +6,20 @@ import { useReducedMotionPref } from "@/hooks/use-media-query";
 
 type Shape = "hand" | "face";
 
-/** Soft point-cloud figure (hand or face) — same foam language as the hero field. */
-export function DotFigure({ shape = "hand", className }: { shape?: Shape; className?: string }) {
+/**
+ * Soft point-cloud figure. Face turns left/right with the mouse
+ * (listens on window so it follows you across the whole hero).
+ */
+export function DotFigure({
+  shape = "face",
+  className,
+  trackWindow = true,
+}: {
+  shape?: Shape;
+  className?: string;
+  /** Follow the mouse anywhere on the page, not only over the canvas. */
+  trackWindow?: boolean;
+}) {
   const host = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotionPref();
 
@@ -16,13 +28,14 @@ export function DotFigure({ shape = "hand", className }: { shape?: Shape; classN
     if (!el) return;
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 40);
-    camera.position.set(0, 0.15, 7.2);
+    const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 40);
+    camera.position.set(0, 0.1, 6.4);
 
     const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, powerPreference: "high-performance" });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setClearColor(0x000000, 0);
     el.appendChild(renderer.domElement);
+    renderer.domElement.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block";
 
     const positions: number[] = [];
     const rand: number[] = [];
@@ -33,55 +46,55 @@ export function DotFigure({ shape = "hand", className }: { shape?: Shape; classN
     };
 
     if (shape === "face") {
-      // head disc
-      for (let i = 0; i < 520; i++) {
+      // denser head oval so it reads clearly as a face
+      for (let i = 0; i < 900; i++) {
         const a = Math.random() * Math.PI * 2;
-        const r = Math.sqrt(Math.random()) * 1.55;
+        const r = Math.sqrt(Math.random()) * 1.62;
         const x = Math.cos(a) * r;
-        const y = Math.sin(a) * r * 1.12 + 0.15;
-        const z = (Math.random() - 0.5) * 0.35 * (1 - r / 1.55);
+        const y = Math.sin(a) * r * 1.18 + 0.08;
+        const z = (Math.random() - 0.5) * 0.42 * (1 - r / 1.62);
         push(x, y, z);
       }
       // eyes
-      for (const ex of [-0.48, 0.48]) {
-        for (let i = 0; i < 40; i++) {
+      for (const ex of [-0.52, 0.52]) {
+        for (let i = 0; i < 70; i++) {
           const a = Math.random() * Math.PI * 2;
-          const r = Math.sqrt(Math.random()) * 0.16;
-          push(ex + Math.cos(a) * r, 0.35 + Math.sin(a) * r * 0.7, 0.22);
+          const r = Math.sqrt(Math.random()) * 0.18;
+          push(ex + Math.cos(a) * r, 0.38 + Math.sin(a) * r * 0.75, 0.28);
+        }
+        // pupil
+        for (let i = 0; i < 18; i++) {
+          push(ex + (Math.random() - 0.5) * 0.06, 0.38 + (Math.random() - 0.5) * 0.05, 0.34);
         }
       }
-      // smile arc
-      for (let i = 0; i < 70; i++) {
-        const t = i / 69;
-        const a = Math.PI * 0.18 + t * Math.PI * 0.64;
-        push(Math.cos(a) * 0.72, -0.25 + Math.sin(a) * 0.42, 0.2);
+      // nose bridge
+      for (let i = 0; i < 35; i++) {
+        const t = i / 34;
+        push((Math.random() - 0.5) * 0.08, 0.22 - t * 0.4, 0.3);
+      }
+      // smile
+      for (let i = 0; i < 90; i++) {
+        const t = i / 89;
+        const a = Math.PI * 0.2 + t * Math.PI * 0.6;
+        push(Math.cos(a) * 0.78, -0.28 + Math.sin(a) * 0.4, 0.26);
       }
     } else {
-      // palm
       for (let i = 0; i < 380; i++) {
         const a = Math.random() * Math.PI * 2;
         const r = Math.sqrt(Math.random());
-        const x = Math.cos(a) * r * 0.95;
-        const y = Math.sin(a) * r * 1.15 - 0.35;
-        const z = (Math.random() - 0.5) * 0.28;
-        push(x, y, z);
+        push(Math.cos(a) * r * 0.95, Math.sin(a) * r * 1.15 - 0.35, (Math.random() - 0.5) * 0.28);
       }
-      // fingers
       const fingers = [
         { x: -0.72, lean: -0.22, len: 1.55 },
         { x: -0.28, lean: -0.06, len: 1.85 },
         { x: 0.12, lean: 0.04, len: 1.95 },
         { x: 0.5, lean: 0.16, len: 1.7 },
-        { x: 0.82, lean: 0.42, len: 1.15 }, // thumb
+        { x: 0.82, lean: 0.42, len: 1.15 },
       ];
       for (const f of fingers) {
         for (let i = 0; i < 90; i++) {
           const t = i / 89;
-          const wob = (Math.random() - 0.5) * 0.12;
-          const x = f.x + f.lean * t + wob;
-          const y = 0.55 + t * f.len + (Math.random() - 0.5) * 0.06;
-          const z = (Math.random() - 0.5) * 0.18;
-          push(x, y, z);
+          push(f.x + f.lean * t + (Math.random() - 0.5) * 0.12, 0.55 + t * f.len, (Math.random() - 0.5) * 0.18);
         }
       }
     }
@@ -108,13 +121,14 @@ export function DotFigure({ shape = "hand", className }: { shape?: Shape; classN
         void main(){
           vec3 p = position;
           float t = uTime;
-          p.x += sin(t * 0.7 + aRand * 6.28) * 0.035;
-          p.y += cos(t * 0.55 + aRand * 4.2) * 0.03;
-          p.xy += uPointer * (0.18 + aRand * 0.12);
+          p.x += sin(t * 0.7 + aRand * 6.28) * 0.028;
+          p.y += cos(t * 0.55 + aRand * 4.2) * 0.024;
+          // soft parallax with the pointer
+          p.xy += uPointer * (0.22 + aRand * 0.1);
           vec4 mv = modelViewMatrix * vec4(p, 1.0);
           gl_Position = projectionMatrix * mv;
-          gl_PointSize = uPixel * (1.4 + aRand * 1.8) * (11.0 / -mv.z);
-          vAlpha = 0.35 + aRand * 0.55;
+          gl_PointSize = uPixel * (1.5 + aRand * 1.9) * (12.0 / -mv.z);
+          vAlpha = 0.4 + aRand * 0.55;
         }
       `,
       fragmentShader: /* glsl */ `
@@ -123,7 +137,7 @@ export function DotFigure({ shape = "hand", className }: { shape?: Shape; classN
           vec2 c = gl_PointCoord - 0.5;
           float d = length(c);
           if (d > 0.5) discard;
-          float soft = smoothstep(0.5, 0.08, d);
+          float soft = smoothstep(0.5, 0.1, d);
           gl_FragColor = vec4(1.0, 1.0, 1.0, soft * vAlpha);
         }
       `,
@@ -132,16 +146,21 @@ export function DotFigure({ shape = "hand", className }: { shape?: Shape; classN
     const points = new THREE.Points(geo, mat);
     const group = new THREE.Group();
     group.add(points);
-    group.rotation.x = -0.18;
+    group.rotation.x = -0.12;
     scene.add(group);
 
     const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
     const onMove = (e: PointerEvent) => {
-      const r = el.getBoundingClientRect();
-      pointer.tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
-      pointer.ty = -((e.clientY - r.top) / r.height - 0.5) * 2;
+      // Normalise against the hero section (or window) so left/right of the page turns the face
+      const section = el.closest("section") ?? el;
+      const r = section.getBoundingClientRect();
+      pointer.tx = ((e.clientX - r.left) / Math.max(r.width, 1) - 0.5) * 2;
+      pointer.ty = -((e.clientY - r.top) / Math.max(r.height, 1) - 0.5) * 2;
+      pointer.tx = Math.max(-1, Math.min(1, pointer.tx));
+      pointer.ty = Math.max(-1, Math.min(1, pointer.ty));
     };
-    el.addEventListener("pointermove", onMove);
+    const target: EventTarget = trackWindow ? window : el;
+    target.addEventListener("pointermove", onMove as EventListener);
 
     const resize = () => {
       const w = el.clientWidth || 1;
@@ -149,7 +168,7 @@ export function DotFigure({ shape = "hand", className }: { shape?: Shape; classN
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h, false);
-      mat.uniforms.uPixel.value = Math.max(1, Math.min(2.2, w / 480));
+      mat.uniforms.uPixel.value = Math.max(1, Math.min(2.4, w / 420));
     };
     const ro = new ResizeObserver(resize);
     ro.observe(el);
@@ -168,12 +187,19 @@ export function DotFigure({ shape = "hand", className }: { shape?: Shape; classN
       if (!visible) return;
       const t = (now - start) / 1000;
       mat.uniforms.uTime.value = t;
-      pointer.x += (pointer.tx - pointer.x) * 0.06;
-      pointer.y += (pointer.ty - pointer.y) * 0.06;
-      mat.uniforms.uPointer.value.set(pointer.x * 0.35, pointer.y * 0.35);
+      pointer.x += (pointer.tx - pointer.x) * 0.08;
+      pointer.y += (pointer.ty - pointer.y) * 0.08;
+      mat.uniforms.uPointer.value.set(pointer.x * 0.28, pointer.y * 0.22);
+
       if (!reduced) {
-        group.rotation.y = Math.sin(t * 0.35) * 0.55 + t * 0.08;
-        group.rotation.z = Math.sin(t * 0.22) * 0.08;
+        // Face looks toward the mouse on each side
+        const lookY = pointer.x * 0.85;
+        const lookX = -pointer.y * 0.22;
+        group.rotation.y += (lookY - group.rotation.y) * 0.1;
+        group.rotation.x += (lookX - 0.12 - group.rotation.x) * 0.08;
+        group.rotation.z = pointer.x * 0.06;
+        // gentle idle breath so it never feels frozen
+        group.position.y = Math.sin(t * 0.9) * 0.04;
       }
       renderer.render(scene, camera);
     };
@@ -183,13 +209,13 @@ export function DotFigure({ shape = "hand", className }: { shape?: Shape; classN
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
-      el.removeEventListener("pointermove", onMove);
+      target.removeEventListener("pointermove", onMove as EventListener);
       geo.dispose();
       mat.dispose();
       renderer.dispose();
       if (renderer.domElement.parentElement === el) el.removeChild(renderer.domElement);
     };
-  }, [reduced, shape]);
+  }, [reduced, shape, trackWindow]);
 
   return <div ref={host} className={className} aria-hidden />;
 }

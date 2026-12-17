@@ -69,7 +69,7 @@ export function ServicesPageView() {
         sub={SERVICES_PAGE.sub}
         primary={{ label: SERVICES_PAGE.cta, href: `/packages?service=${active.id}` }}
         secondary={{ label: "WhatsApp me", href: wa(), external: true }}
-        figure="hand"
+        figure="face"
       />
 
       <section ref={list} data-theme="dark" className="relative bg-ink px-[var(--pad-x)] pb-[clamp(40px,5vw,70px)] text-white">

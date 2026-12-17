@@ -62,7 +62,8 @@ export function PageHeroBand({
       {figure === "hand" || figure === "face" ? (
         <DotFigure
           shape={figure}
-          className="pointer-events-auto absolute inset-y-0 right-[-8%] top-[12%] hidden h-[88%] w-[min(58vw,640px)] md:block lg:right-[2%]"
+          trackWindow
+          className="pointer-events-none absolute inset-y-[8%] right-[-4%] hidden w-[min(56vw,620px)] md:block lg:right-[0%]"
         />
       ) : null}
 
