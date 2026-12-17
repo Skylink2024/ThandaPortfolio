@@ -68,73 +68,84 @@ export function PageHeroBand({
 
   const headShell =
     "pointer-events-none absolute bottom-0 right-[-6%] top-[12%] z-[2] w-[min(88vw,580px)] md:right-[-2%] md:w-[min(48vw,620px)]";
-  /* Huge lower-right bust — hangs past the hero so the next section covers below-chest */
+  /* Huge lower-right bust — hangs past the hero so the next section covers below-chest.
+     Lives on the OUTER wrapper (not the overflow-clipped section) so it can't create a nested scroll on iOS. */
   const bustShell =
     "pointer-events-none absolute bottom-[-38%] right-[-14%] top-[18%] z-[1] w-[min(115vw,940px)] md:bottom-[-44%] md:right-[-6%] md:top-[14%] md:w-[min(68vw,1040px)]";
 
   return (
-    <section
-      ref={root}
-      data-theme="dark"
+    /* Bust sits outside the overflow-clipped section so it can hang under the
+       next block without creating a nested scroll container. clip-path (not
+       overflow-x) trims the sides while still allowing the chest to hang below. */
+    <div
       className={cn(
-        "relative bg-ink px-[var(--pad-x)] text-white",
-        figure === "bust" ? "overflow-x-hidden overflow-y-visible" : "overflow-hidden",
-        interactive
-          ? "flex min-h-[min(88svh,820px)] flex-col justify-end pb-[clamp(70px,10vw,120px)] pt-[clamp(130px,22vh,210px)]"
-          : "pb-[clamp(70px,10vw,130px)] pt-[clamp(130px,22vh,210px)]",
+        "relative",
+        figure === "bust" && "[clip-path:inset(0_0_-45%_0)]",
       )}
     >
-      {figure === "field" ? (
-        <ParticleField reduced={reduced} opacityRef={fieldOpacity} className="absolute inset-0" />
-      ) : null}
-      {figure === "face" ? (
-        <div className={headShell}>
-          <BlankHead />
-        </div>
-      ) : null}
       {figure === "bust" ? (
         <div className={bustShell}>
           <HalftoneBust colour={bustColour} />
         </div>
       ) : null}
 
-      <div
+      <section
+        ref={root}
+        data-theme="dark"
         className={cn(
-          "relative z-10 max-w-[640px]",
-          cornerFigure && "md:max-w-[48%]",
-          figure === "bust" && "md:max-w-[42%]",
+          "relative overflow-clip bg-ink px-[var(--pad-x)] text-white",
+          interactive
+            ? "flex min-h-[min(72svh,680px)] flex-col justify-end pb-[clamp(56px,8vw,120px)] pt-[clamp(108px,18vh,210px)] md:min-h-[min(88svh,820px)] md:pb-[clamp(70px,10vw,120px)] md:pt-[clamp(130px,22vh,210px)]"
+            : "pb-[clamp(70px,10vw,130px)] pt-[clamp(130px,22vh,210px)]",
         )}
       >
-        <Eyebrow>{eyebrow}</Eyebrow>
-        <h1 className="mt-4 max-w-[14ch] text-[clamp(36px,9vw,96px)] font-[460] leading-[0.98] tracking-[-0.05em] [text-shadow:0_1px_18px_rgba(5,5,5,.55)] md:mt-5 md:max-w-[16ch] md:[text-shadow:none]">
-          {lines.map((line, i) => (
-            <span key={line} className="line-mask">
-              <span data-ph-line>
-                {i === lines.length - 1 ? <Dotted>{line.replace(/\.$/, "")}</Dotted> : line}
-              </span>
-            </span>
-          ))}
-        </h1>
-        <p data-ph-fade className="mt-5 max-w-[36ch] text-[14px] leading-[1.55] text-white/75 [text-shadow:0_1px_14px_rgba(5,5,5,.7)] md:mt-6 md:max-w-[42ch] md:text-[15px] md:text-white/70 md:[text-shadow:none]">
-          {sub}
-        </p>
-        <div data-ph-fade className="mt-7 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-3">
-          {primary ? (
-            <PillButton href={primary.href} external={primary.external} variant="red-dot" className="w-full justify-center sm:w-auto">
-              {primary.label}
-            </PillButton>
-          ) : (
-            <PillButton href={wa()} external variant="red-dot" className="w-full justify-center sm:w-auto">
-              Book a consultation
-            </PillButton>
+        {figure === "field" ? (
+          <ParticleField reduced={reduced} opacityRef={fieldOpacity} className="absolute inset-0" />
+        ) : null}
+        {figure === "face" ? (
+          <div className={headShell}>
+            <BlankHead />
+          </div>
+        ) : null}
+
+        <div
+          className={cn(
+            "relative z-10 max-w-[640px]",
+            cornerFigure && "md:max-w-[48%]",
+            figure === "bust" && "md:max-w-[42%]",
           )}
-          {secondary ? (
-            <PillButton href={secondary.href} external={secondary.external} onClick={secondary.onClick} variant="outline" className="w-full justify-center sm:w-auto">
-              {secondary.label}
-            </PillButton>
-          ) : null}
+        >
+          <Eyebrow>{eyebrow}</Eyebrow>
+          <h1 className="mt-4 max-w-[14ch] text-[clamp(36px,9vw,96px)] font-[460] leading-[0.98] tracking-[-0.05em] [text-shadow:0_1px_18px_rgba(5,5,5,.55)] md:mt-5 md:max-w-[16ch] md:[text-shadow:none]">
+            {lines.map((line, i) => (
+              <span key={line} className="line-mask">
+                <span data-ph-line>
+                  {i === lines.length - 1 ? <Dotted>{line.replace(/\.$/, "")}</Dotted> : line}
+                </span>
+              </span>
+            ))}
+          </h1>
+          <p data-ph-fade className="mt-5 max-w-[36ch] text-[14px] leading-[1.55] text-white/75 [text-shadow:0_1px_14px_rgba(5,5,5,.7)] md:mt-6 md:max-w-[42ch] md:text-[15px] md:text-white/70 md:[text-shadow:none]">
+            {sub}
+          </p>
+          <div data-ph-fade className="mt-7 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-3">
+            {primary ? (
+              <PillButton href={primary.href} external={primary.external} variant="red-dot" className="w-full justify-center sm:w-auto">
+                {primary.label}
+              </PillButton>
+            ) : (
+              <PillButton href={wa()} external variant="red-dot" className="w-full justify-center sm:w-auto">
+                Book a consultation
+              </PillButton>
+            )}
+            {secondary ? (
+              <PillButton href={secondary.href} external={secondary.external} onClick={secondary.onClick} variant="outline" className="w-full justify-center sm:w-auto">
+                {secondary.label}
+              </PillButton>
+            ) : null}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }
