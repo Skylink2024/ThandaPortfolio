@@ -76,9 +76,9 @@ export const HERO = {
   secondary: { label: "View our work", href: "#work" },
   /** PLACEHOLDER numbers: replace "00" with real figures. */
   stats: [
-    { label: "Projects delivered", value: "00", suffix: "+" },
-    { label: "Industries served", value: "00", suffix: "" },
-    { label: "Years in business", value: "0", suffix: "+" },
+    { label: "Projects delivered", value: "20", suffix: "+" },
+    { label: "Industries served", value: "5", suffix: "+" },
+    { label: "Years in web development", value: "3", suffix: "" },
   ],
   trusted: "Based in Cape Town. Working with brands across South Africa and beyond.",
 } as const;

@@ -7,7 +7,7 @@ import { PillButton } from "@/components/ui/pill-button";
 import { useGsap } from "@/hooks/use-gsap";
 import { useReducedMotionPref } from "@/hooks/use-media-query";
 import { PLANS_PAGE, wa } from "@/lib/content";
-import { OFFERINGS, getOffering, type OfferingId } from "@/lib/offerings";
+import { ADDONS, OFFERINGS, getOffering, type OfferingId } from "@/lib/offerings";
 import { formatZAR } from "@/lib/format";
 import { gsap } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
@@ -24,8 +24,10 @@ export function PlansPageView() {
   const reduced = useReducedMotionPref();
   const [service, setService] = useState<OfferingId>(initial);
   const [selected, setSelected] = useState<Record<string, boolean>>({});
+  const [addons, setAddons] = useState<Record<string, boolean>>({});
 
   const offering = getOffering(service);
+  const showAddons = service === "websites" || service === "webapps";
 
   useGsap(
     root,
@@ -44,9 +46,14 @@ export function PlansPageView() {
   );
 
   const picks = useMemo(() => offering.options.filter((o) => selected[`${service}:${o.id}`]), [offering, selected, service]);
+  const addonPicks = useMemo(() => ADDONS.filter((a) => addons[a.id]), [addons]);
 
-  const onceTotal = picks.filter((p) => p.billing !== "month").reduce((sum, p) => sum + p.from, 0);
-  const monthTotal = picks.filter((p) => p.billing === "month").reduce((sum, p) => sum + p.from, 0);
+  const onceTotal =
+    picks.filter((p) => p.billing !== "month").reduce((sum, p) => sum + p.from, 0) +
+    addonPicks.filter((p) => p.billing !== "month").reduce((sum, p) => sum + p.from, 0);
+  const monthTotal =
+    picks.filter((p) => p.billing === "month").reduce((sum, p) => sum + p.from, 0) +
+    addonPicks.filter((p) => p.billing === "month").reduce((sum, p) => sum + p.from, 0);
 
   const exclusive = service === "websites" || service === "webapps";
 
@@ -63,10 +70,19 @@ export function PlansPageView() {
     });
   };
 
-  const changeService = (id: OfferingId) => setService(id);
+  const toggleAddon = (id: string) => setAddons((prev) => ({ ...prev, [id]: !prev[id] }));
 
-  const waMessage = picks.length
-    ? `Hi Brike, I'd like a quote for:\n${picks.map((p) => `• ${offering.title}: ${p.title} (from ${formatZAR(p.from)}${p.billing === "month" ? "/mo" : ""})`).join("\n")}\n\nOnce-off from: ${formatZAR(onceTotal)}${monthTotal ? `\nMonthly from: ${formatZAR(monthTotal)}` : ""}`
+  const changeService = (id: OfferingId) => {
+    setService(id);
+    if (id !== "websites" && id !== "webapps") setAddons({});
+  };
+
+  const lines = [
+    ...picks.map((p) => `• ${offering.title}: ${p.title} (from ${formatZAR(p.from)}${p.billing === "month" ? "/mo" : ""})`),
+    ...addonPicks.map((p) => `• Add-on: ${p.title} (from ${formatZAR(p.from)}${p.billing === "month" ? "/mo" : ""})`),
+  ];
+  const waMessage = lines.length
+    ? `Hi Brike, I'd like a quote for:\n${lines.join("\n")}\n\nOnce-off from: ${formatZAR(onceTotal)}${monthTotal ? `\nMonthly from: ${formatZAR(monthTotal)}` : ""}`
     : `Hi Brike, I want to talk about ${offering.title} plans.`;
 
   return (
@@ -77,6 +93,7 @@ export function PlansPageView() {
         sub={PLANS_PAGE.sub}
         primary={{ label: "Talk through my stack", href: wa(waMessage), external: true }}
         secondary={{ label: "See services", href: "/services" }}
+        figure="face"
       />
 
       <section ref={root} data-theme="light" className="stack-card relative z-10 bg-paper px-[var(--pad-x)] pb-[clamp(90px,12vw,160px)] pt-[clamp(60px,8vw,110px)] text-black">
@@ -92,7 +109,6 @@ export function PlansPageView() {
                   "rounded-full px-4 py-2 text-[12px] font-medium tracking-[-0.01em] transition-colors",
                   on ? "bg-black text-white" : "bg-transparent text-black/55 hover:text-black",
                 )}
-                data-cursor="hide"
               >
                 {o.title}
               </button>
@@ -106,9 +122,7 @@ export function PlansPageView() {
               <span className="dot-red mr-2 align-middle" />
               {offering.n} · {offering.title}
             </p>
-            <h2 className="mt-3 max-w-[20ch] text-[clamp(28px,3.2vw,44px)] font-[450] tracking-[-0.04em]">
-              {offering.lead}
-            </h2>
+            <h2 className="mt-3 max-w-[20ch] text-[clamp(28px,3.2vw,44px)] font-[450] tracking-[-0.04em]">{offering.lead}</h2>
             <p className="mt-4 max-w-[48ch] text-[14px] leading-relaxed text-black/60">{offering.body[0]}</p>
 
             <ul className="mt-10 border-t border-black/10">
@@ -125,25 +139,13 @@ export function PlansPageView() {
                         "grid w-full grid-cols-[auto_1fr_auto] items-start gap-4 border-b border-black/10 py-5 text-left transition-colors",
                         on ? "text-black" : "text-black/55 hover:text-black",
                       )}
-                      data-cursor="hide"
                     >
-                      <span
-                        className={cn(
-                          "mt-1 grid size-5 place-items-center rounded-full border transition-colors",
-                          on ? "border-red bg-red" : "border-black/25",
-                        )}
-                        aria-hidden
-                      >
+                      <span className={cn("mt-1 grid size-5 place-items-center rounded-full border transition-colors", on ? "border-red bg-red" : "border-black/25")} aria-hidden>
                         {on ? <span className="size-1.5 rounded-full bg-white" /> : null}
                       </span>
                       <span>
                         <span className="block text-[clamp(18px,2vw,24px)] font-[450] tracking-[-0.03em]">{opt.title}</span>
                         <span className="mt-1.5 block max-w-[48ch] text-[13px] leading-relaxed text-black/55">{opt.blurb}</span>
-                        <span className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-black/40">
-                          {opt.includes.map((inc) => (
-                            <span key={inc}>{inc}</span>
-                          ))}
-                        </span>
                       </span>
                       <span className={cn("pt-1 text-[15px] font-medium tabular-nums tracking-[-0.02em]", on && "text-red")}>
                         {formatZAR(opt.from)}
@@ -154,6 +156,49 @@ export function PlansPageView() {
                 );
               })}
             </ul>
+
+            {showAddons ? (
+              <div className="mt-12">
+                <p className="text-[10px] uppercase tracking-[0.28em] text-black/40">
+                  <span className="dot-red mr-2 align-middle" />
+                  Add-ons · personalise
+                </p>
+                <p className="mt-3 max-w-[48ch] text-[14px] text-black/55">
+                  Layer SEO, AI or social onto your site — add what you need, skip what you don’t. Your total updates live.
+                </p>
+                <ul className="mt-6 border-t border-black/10">
+                  {ADDONS.map((opt) => {
+                    const on = !!addons[opt.id];
+                    return (
+                      <li key={opt.id}>
+                        <button
+                          type="button"
+                          onClick={() => toggleAddon(opt.id)}
+                          aria-pressed={on}
+                          className={cn(
+                            "grid w-full grid-cols-[auto_1fr_auto] items-start gap-4 border-b border-black/10 py-4 text-left transition-colors",
+                            on ? "text-black" : "text-black/50 hover:text-black",
+                          )}
+                        >
+                          <span className={cn("mt-1 grid size-5 place-items-center rounded-[5px] border transition-colors", on ? "border-red bg-red" : "border-black/25")} aria-hidden>
+                            {on ? <span className="text-[10px] leading-none text-white">+</span> : null}
+                          </span>
+                          <span>
+                            <span className="block text-[16px] font-[450] tracking-[-0.02em]">{opt.title}</span>
+                            <span className="mt-1 block max-w-[44ch] text-[12px] leading-relaxed text-black/50">{opt.blurb}</span>
+                          </span>
+                          <span className={cn("pt-0.5 text-[14px] font-medium tabular-nums", on && "text-red")}>
+                            {formatZAR(opt.from)}
+                            {opt.billing === "month" ? <span className="text-[11px] font-normal text-black/40">/mo</span> : null}
+                          </span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ) : null}
+
             <p className="mt-6 max-w-[46ch] text-[13px] leading-relaxed text-black/50">{PLANS_PAGE.note}</p>
           </div>
 
@@ -164,13 +209,24 @@ export function PlansPageView() {
               <span className="text-red">.</span>
             </h3>
 
-            {picks.length === 0 ? (
+            {picks.length === 0 && addonPicks.length === 0 ? (
               <p className="mt-6 text-[14px] text-black/50">{PLANS_PAGE.empty}</p>
             ) : (
               <ul className="mt-6 space-y-3 border-t border-black/10 pt-5">
                 {picks.map((p) => (
                   <li key={p.id} className="flex items-baseline justify-between gap-4 text-[14px]">
                     <span className="text-black/75">{p.title}</span>
+                    <span className="tabular-nums text-black/55">
+                      {formatZAR(p.from)}
+                      {p.billing === "month" ? "/mo" : ""}
+                    </span>
+                  </li>
+                ))}
+                {addonPicks.map((p) => (
+                  <li key={p.id} className="flex items-baseline justify-between gap-4 text-[14px]">
+                    <span className="text-black/75">
+                      <span className="text-red">+</span> {p.title}
+                    </span>
                     <span className="tabular-nums text-black/55">
                       {formatZAR(p.from)}
                       {p.billing === "month" ? "/mo" : ""}
@@ -193,9 +249,7 @@ export function PlansPageView() {
                   <span className="text-[clamp(22px,2.4vw,30px)] font-medium tracking-[-0.03em]">{formatZAR(monthTotal)}</span>
                 </div>
               ) : null}
-              {onceTotal === 0 && monthTotal === 0 ? (
-                <p className="text-[clamp(28px,3vw,40px)] font-medium tracking-[-0.03em] text-black/25">—</p>
-              ) : null}
+              {onceTotal === 0 && monthTotal === 0 ? <p className="text-[clamp(28px,3vw,40px)] font-medium tracking-[-0.03em] text-black/25">—</p> : null}
             </div>
 
             <div className="mt-8 flex flex-col gap-3">
