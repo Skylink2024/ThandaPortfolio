@@ -1,26 +1,33 @@
-import { PageHero } from '@/components/home/iris/PageHero';
-import { cn } from '@/lib/cn';
+import type { ReactNode } from 'react';
+import { cn } from '@/lib/utils';
 
-export interface PageHeaderProps {
-  eyebrow: string;
+/** Simple page intro for legacy/admin surfaces — public site uses section heroes. */
+export function PageHeader({
+  eyebrow,
+  title,
+  accent,
+  children,
+  className,
+}: {
+  eyebrow?: string;
   title: string;
-  subtitle?: React.ReactNode;
-  className?: string;
-  children?: React.ReactNode;
-  /** One word in the title, set in the serif italic accent. */
   accent?: string;
-  /** Kept so older calls still type-check. The header is type on the same ground as the nav. */
-  image?: string;
-}
-
-/** Page title in the shared dark design, with the rising words. */
-export function PageHeader({ eyebrow, title, subtitle, className, children, accent }: PageHeaderProps) {
+  children?: ReactNode;
+  className?: string;
+}) {
   return (
-    <div className={cn(className)}>
-      <PageHero kicker={eyebrow} title={title} accent={accent?.split(' ')[0]}>
-        {subtitle}
-      </PageHero>
-      {children ? <div className="mx-auto -mt-8 max-w-[1240px] px-5 pb-12 md:px-10">{children}</div> : null}
-    </div>
+    <header className={cn('px-[var(--pad-x)] pb-10 pt-28', className)}>
+      {eyebrow ? (
+        <p className="mb-4 flex items-center gap-2 text-[10px] uppercase tracking-[0.28em] text-white/55">
+          <span className="dot-red" />
+          {eyebrow}
+        </p>
+      ) : null}
+      <h1 className="max-w-[18ch] text-[clamp(2.4rem,5vw,4.5rem)] font-[480] leading-[0.98] tracking-[-0.05em] text-white">
+        {title}
+        {accent ? <span className="text-red">.</span> : null}
+      </h1>
+      {children ? <div className="mt-5 max-w-[42ch] text-[14px] text-white/65">{children}</div> : null}
+    </header>
   );
 }

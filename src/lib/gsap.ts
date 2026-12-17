@@ -1,11 +1,10 @@
-'use client';
+"use client";
 
-import { useGSAP } from '@gsap/react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
-export const MOTION_OK = '(prefers-reduced-motion: no-preference)';
-
-export { gsap, ScrollTrigger, useGSAP };
+export { gsap, ScrollTrigger };
