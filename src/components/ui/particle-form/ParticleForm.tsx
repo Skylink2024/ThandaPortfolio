@@ -23,6 +23,11 @@ export interface ParticleFormProps {
   pointSize?: number;
   /** Slow sway / rotation amplitude in radians. 0 = no rotation. Default depends on shape. */
   rotation?: number;
+  /**
+   * Continuous full Y-axis spin (rad/sec). When set, replaces the sway oscillation
+   * so the form completes a true 360° turntable. Prefer 0.3–0.5 for a calm loop.
+   */
+  spin?: number;
   /** Pointer reaction (repel + tilt). Default true. */
   interactive?: boolean;
   /** Overall brightness multiplier. Default depends on shape. */
@@ -353,6 +358,7 @@ export default function ParticleForm({
   noiseAmount = 1,
   pointSize,
   rotation,
+  spin,
   interactive = true,
   assetBase = "/models",
   intro = true,
@@ -367,12 +373,12 @@ export default function ParticleForm({
   onReady,
 }: ParticleFormProps) {
   const hostRef = useRef<HTMLDivElement>(null);
-  const liveRef = useRef({ density, colour, noiseAmount, pointSize, rotation, interactive, brightness, pose, zoom, offset });
+  const liveRef = useRef({ density, colour, noiseAmount, pointSize, rotation, spin, interactive, brightness, pose, zoom, offset });
 
   // live-update uniforms without rebuilding the scene
   useEffect(() => {
-    liveRef.current = { density, colour, noiseAmount, pointSize, rotation, interactive, brightness, pose, zoom, offset };
-  }, [density, colour, noiseAmount, pointSize, rotation, interactive]);
+    liveRef.current = { density, colour, noiseAmount, pointSize, rotation, spin, interactive, brightness, pose, zoom, offset };
+  }, [density, colour, noiseAmount, pointSize, rotation, spin, interactive, brightness, pose, zoom, offset]);
 
   useEffect(() => {
     const host = hostRef.current;
@@ -404,6 +410,8 @@ export default function ParticleForm({
     camera.position.set(0, 0, cfg.camZ);
 
     const group = new THREE.Group();
+    // Seed yaw so continuous spin starts from the shape's preferred facing
+    if ((spin ?? 0) !== 0) group.rotation.set(cfg.tiltBase[0], cfg.tiltBase[1], cfg.tiltBase[2]);
     scene.add(group);
 
     const uniforms = {
@@ -595,21 +603,29 @@ export default function ParticleForm({
       uniforms.uOpacity.value = Math.min(1, uniforms.uOpacity.value + dt / 1.2);
 
       const amp = live.rotation ?? cfg.sway;
+      const spinRate = live.spin ?? 0;
       const ps = live.pose ?? [0, 0, 0];
       const zm = live.zoom ?? 1;
       group.scale.setScalar(baseScale * zm);
       const off = live.offset ?? [0, 0];
       group.position.set(off[0] * visW0, off[1] * visH0, 0);
-      const active = live.interactive && pointerInside;
+      const active = live.interactive && pointerInside && spinRate === 0;
       const tx = active ? -pointerNDC.y * 0.16 : 0;
       const ty = active ? pointerNDC.x * 0.28 : 0;
       const k = 1 - Math.exp(-dt * 3.2);
       tiltX += (tx - tiltX) * k;
       tiltY += (ty - tiltY) * k;
 
-      const sway = reduceMotion ? 0 : Math.sin(time * cfg.swaySpeed) * amp;
-      const swayX = reduceMotion ? 0 : Math.sin(time * cfg.swaySpeed * 0.7 + 1.3) * amp * 0.12;
-      group.rotation.set(cfg.tiltBase[0] + ps[0] + swayX + tiltX, cfg.tiltBase[1] + ps[1] + sway + tiltY, cfg.tiltBase[2] + ps[2]);
+      if (spinRate !== 0 && !reduceMotion) {
+        // Continuous turntable — accumulate yaw so every angle of the 3D cloud is seen
+        group.rotation.x = cfg.tiltBase[0] + ps[0];
+        group.rotation.y += dt * spinRate;
+        group.rotation.z = cfg.tiltBase[2] + ps[2];
+      } else {
+        const sway = reduceMotion ? 0 : Math.sin(time * cfg.swaySpeed) * amp;
+        const swayX = reduceMotion ? 0 : Math.sin(time * cfg.swaySpeed * 0.7 + 1.3) * amp * 0.12;
+        group.rotation.set(cfg.tiltBase[0] + ps[0] + swayX + tiltX, cfg.tiltBase[1] + ps[1] + sway + tiltY, cfg.tiltBase[2] + ps[2]);
+      }
 
       // pointer repel (world space, z = 0 plane)
       const on = active ? 1 : 0;
