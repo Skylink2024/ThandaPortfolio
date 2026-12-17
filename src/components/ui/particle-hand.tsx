@@ -31,8 +31,8 @@ void main(){
   // kill the black studio backdrop
   if (lum < 0.06) discard;
 
-  // lift midtones so the hand reads as bright as the face on ink
-  float tone = pow(smoothstep(0.05, 0.85, lum), 0.85);
+  // brighten photo midtones so additive matches the lit face
+  float tone = pow(smoothstep(0.04, 0.75, lum), 0.75);
   float edge = smoothstep(0.0, 0.1, vUv.x) * smoothstep(1.0, 0.9, vUv.x)
              * smoothstep(0.0, 0.06, vUv.y) * smoothstep(1.0, 0.92, vUv.y);
 
@@ -43,16 +43,16 @@ void main(){
   float rnd = hash2(grid);
 
   float dist = length((px - center) / cell);
-  float radius = mix(0.12, 0.52, tone);
+  float radius = mix(0.1, 0.5, tone);
 
-  // soft circular discs — same falloff as the face
   float soft = smoothstep(1.0, 0.36, dist / max(radius, 0.001));
   if (soft < 0.004) discard;
 
+  // identical face palette: paper white + sparse red
   float red = step(0.985, rnd);
   vec3 col = mix(vec3(0.93), vec3(0.95, 0.12, 0.14), red);
 
-  float a = soft * mix(0.4, 0.98, tone) * edge * uOpacity * uIntro;
+  float a = soft * mix(0.45, 1.0, tone) * edge * uOpacity * uIntro;
   gl_FragColor = vec4(col, a);
   if (gl_FragColor.a < 0.004) discard;
 }
@@ -97,7 +97,7 @@ export function ParticleHand({ className, reduced = false, opacityRef }: Props) 
       uniforms,
       transparent: true,
       depthWrite: false,
-      blending: THREE.NormalBlending,
+      blending: THREE.AdditiveBlending,
     });
 
     const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1.05, 1.4), mat);
