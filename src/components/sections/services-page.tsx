@@ -17,19 +17,24 @@ export function ServicesPageView() {
   const list = useRef<HTMLElement>(null);
   const reduced = useReducedMotionPref();
   const [open, setOpen] = useState<OfferingId>("websites");
-
-  const skipScroll = useRef(true);
+  const shouldScroll = useRef(false);
 
   useEffect(() => {
     const hash = window.location.hash.replace("#", "") as OfferingId;
-    if (OFFERINGS.some((o) => o.id === hash)) setOpen(hash);
+    if (OFFERINGS.some((o) => o.id === hash)) {
+      shouldScroll.current = true;
+      setOpen(hash);
+    }
   }, []);
 
+  const goTo = (id: OfferingId) => {
+    shouldScroll.current = true;
+    setOpen(id);
+  };
+
   useEffect(() => {
-    if (skipScroll.current) {
-      skipScroll.current = false;
-      return;
-    }
+    if (!shouldScroll.current) return;
+    shouldScroll.current = false;
     // Wait for the previous white panel to collapse so the target offset is correct.
     const id = window.setTimeout(() => {
       const node = document.getElementById(open);
@@ -80,7 +85,7 @@ export function ServicesPageView() {
               <button
                 key={o.id}
                 type="button"
-                onClick={() => setOpen(o.id)}
+                onClick={() => goTo(o.id)}
                 className={cn(
                   "shrink-0 rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-colors",
                   open === o.id ? "bg-white text-black" : "bg-white/5 text-white/65 hover:text-white",
@@ -102,7 +107,7 @@ export function ServicesPageView() {
                 <button
                   type="button"
                   aria-expanded={isOpen}
-                  onClick={() => setOpen(item.id)}
+                  onClick={() => goTo(item.id)}
                   className={cn(
                     "group grid w-full grid-cols-[40px_1fr_auto] items-center gap-4 rounded-[18px] border px-4 py-5 text-left transition-colors duration-500 md:grid-cols-[56px_minmax(0,38%)_1fr_auto] md:gap-6 md:px-6",
                     isOpen
@@ -183,7 +188,7 @@ export function ServicesPageView() {
 
                         {/* Easy next / previous service */}
                         <div className="mt-10 flex flex-col gap-3 border-t border-black/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-                          <button type="button" onClick={() => setOpen(prev.id)} className="inline-flex items-center gap-2 text-[13px] text-black/60 hover:text-black">
+                          <button type="button" onClick={() => goTo(prev.id)} className="inline-flex items-center gap-2 text-[13px] text-black/60 hover:text-black">
                             <ArrowLeft className="size-3.5" />
                             {prev.title}
                           </button>
@@ -191,7 +196,7 @@ export function ServicesPageView() {
                             Mount a plan for {item.title}
                             <ArrowUpRight className="size-3.5 text-red" />
                           </Link>
-                          <button type="button" onClick={() => setOpen(next.id)} className="inline-flex items-center gap-2 text-[13px] text-black/60 hover:text-black sm:justify-end">
+                          <button type="button" onClick={() => goTo(next.id)} className="inline-flex items-center gap-2 text-[13px] text-black/60 hover:text-black sm:justify-end">
                             {next.title}
                             <ArrowRight className="size-3.5" />
                           </button>
