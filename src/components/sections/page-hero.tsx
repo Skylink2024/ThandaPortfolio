@@ -11,7 +11,7 @@ import { gsap } from "@/lib/gsap";
 import { wa } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
-/** Shared page opening — foam field, particle face, or particle hand. */
+/** Shared page opening — foam field or particle face. */
 export function PageHeroBand({
   eyebrow,
   title,
@@ -25,14 +25,14 @@ export function PageHeroBand({
   sub: string;
   primary?: { label: string; href: string; external?: boolean };
   secondary?: { label: string; href?: string; external?: boolean; onClick?: () => void };
-  figure?: "none" | "field" | "face" | "hand";
+  figure?: "none" | "field" | "face";
 }) {
   const root = useRef<HTMLElement>(null);
   const fieldOpacity = useRef(1);
   const reduced = useReducedMotionPref();
   const lines = title;
   const interactive = figure !== "none";
-  const cornerFigure = figure === "face" || figure === "hand";
+  const cornerFigure = figure === "face";
 
   useGsap(
     root,
@@ -87,21 +87,6 @@ export function PageHeroBand({
             interactive={false}
             zoom={0.96}
             offset={[0.16, -0.08]}
-            className="h-full w-full"
-          />
-        </div>
-      ) : null}
-      {figure === "hand" ? (
-        <div className={formShell}>
-          <ParticleForm
-            shape="hand"
-            background="transparent"
-            colour="#f2f2f0"
-            interactive={false}
-            // Smithsonian life-cast forearm/hand (default baked pose). Slight yaw so the back of the hand faces the camera and the silhouette reads less “upright finger”.
-            pose={[0.15, -0.35, 0.25]}
-            zoom={0.9}
-            offset={[0.2, -0.1]}
             className="h-full w-full"
           />
         </div>
