@@ -36,6 +36,8 @@ export const OFFERINGS: Offering[] = [
     body: [
       "We design and build custom websites that look premium, load fast and turn visitors into enquiries.",
       "Every site is structured around your offer, your clients and the actions you want them to take — never a recycled template.",
+      "Start with a Normal site if you need a sharp presence. Move up to Interactive or Landscape when the brand needs motion and atmosphere. Choose Full automation when leads should route themselves. Choose Admin / CRM when your team needs a private system behind the public site.",
+      "You get clear structure, WhatsApp and contact paths, mobile-first layout, and a foundation ready for SEO and growth.",
     ],
     tags: ["Normal", "Interactive", "Landscape", "Full automation", "Admin / CRM"],
     options: [
@@ -85,6 +87,8 @@ export const OFFERINGS: Offering[] = [
     body: [
       "We plan the product with you, then build a web app that your team or customers can actually rely on.",
       "Think lead boards, booking systems, portals, inventory tools and SaaS-style dashboards with clean UI and solid foundations.",
+      "We map the workflow first — who logs in, what they need to see, what happens next — then design screens that feel calm and fast.",
+      "Auth, roles, database and deployment are part of the build, with a handover so your team knows how to use it.",
     ],
     tags: ["Dashboards", "Client portals", "Booking systems", "Internal tools", "SaaS MVPs"],
     options: [
@@ -120,6 +124,8 @@ export const OFFERINGS: Offering[] = [
     body: [
       "Profile setup, content direction, posting and light community care — handled for you, in your brand voice.",
       "You stay focused on the business. We keep the channels alive, tidy and aligned with the website.",
+      "We work across LinkedIn, Instagram, TikTok and Facebook: clean profiles first, then a monthly rhythm of posts, stories and light engagement.",
+      "Everything ties back to your site and WhatsApp so social is not noise — it is a path to real enquiries.",
     ],
     tags: ["LinkedIn", "Instagram", "TikTok", "Facebook", "Content & management"],
     options: [
@@ -157,6 +163,8 @@ export const OFFERINGS: Offering[] = [
     body: [
       "Technical and on-page SEO, Google Business Profile, local search and conversion fixes on the pages that bring money.",
       "We measure what matters and improve the path from search to WhatsApp, call or booking.",
+      "Foundation work covers structure, titles, speed and Search Console. Local packages focus on Maps and Cape Town–area discovery.",
+      "A growth retainer keeps improving pages, content and tracking so visibility compounds instead of stalling after launch.",
     ],
     tags: ["SEO", "Google Business", "Local search", "Ads support", "Conversion"],
     options: [
@@ -193,6 +201,8 @@ export const OFFERINGS: Offering[] = [
     body: [
       "We wire AI into the places your clients already message you — website chat, WhatsApp and internal tools.",
       "From a simple FAQ bot to lead qualification and custom agents connected to your knowledge and CRM.",
+      "Website assistants answer common questions and capture leads around the clock. WhatsApp AI replies in your tone and routes serious interest to you.",
+      "Custom agents go deeper: trained on your documents, connected to your tools, built for a workflow your team repeats every week.",
     ],
     tags: ["Website bots", "WhatsApp AI", "Lead qualification", "Custom agents", "Automation"],
     options: [
