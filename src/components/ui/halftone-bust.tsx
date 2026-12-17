@@ -2,7 +2,7 @@
 
 /**
  * Live redraw of the sampled StackSide bust — same math as `halftone-bust/redraw.py`:
- * soft rounded-square dots sized by ink, coloured by core samples.
+ * soft rounded-square dots sized by ink. Rendered black & white, spinning on Y.
  */
 
 import { useEffect, useRef } from "react";
@@ -13,9 +13,6 @@ type Dot = {
   y: number;
   ink: number;
   core: number;
-  r: number;
-  g: number;
-  b: number;
 };
 
 type BustData = {
@@ -25,6 +22,9 @@ type BustData = {
 };
 
 const cache = new Map<string, Promise<BustData>>();
+
+/** Full turntable period (seconds). */
+const SPIN_PERIOD = 14;
 
 function loadBust(url = "/figures/halftone-bust.bin"): Promise<BustData> {
   let p = cache.get(url);
@@ -41,7 +41,6 @@ function loadBust(url = "/figures/halftone-bust.bin"): Promise<BustData> {
         const cw = view.getUint32(4, true);
         const ch = view.getUint32(8, true);
         const count = view.getUint32(12, true);
-        // skip px, py at 16..24
         const dots: Dot[] = [];
         let o = 24;
         for (let i = 0; i < count; i++) {
@@ -49,12 +48,8 @@ function loadBust(url = "/figures/halftone-bust.bin"): Promise<BustData> {
           const y = view.getFloat32(o + 4, true);
           const ink = view.getFloat32(o + 8, true);
           const core = view.getFloat32(o + 12, true);
-          const r = view.getUint8(o + 16);
-          const g = view.getUint8(o + 17);
-          const b = view.getUint8(o + 18);
-          // o+19 pad
-          o += 20;
-          dots.push({ x, y, ink, core, r, g, b });
+          o += 20; // skip rgb + pad
+          dots.push({ x, y, ink, core });
         }
         return { cw, ch, dots };
       });
@@ -83,6 +78,14 @@ function roundedSquarePath(ctx: CanvasRenderingContext2D, cx: number, cy: number
   ctx.closePath();
 }
 
+/** Map ink → grayscale luminance for a dark (ink) backdrop. */
+function inkToGray(ink: number, core: number) {
+  const t = Math.min(1, Math.max(0, ink / 190));
+  const base = Math.round(70 + 185 * Math.pow(t, 0.55));
+  const lift = Math.min(1, Math.max(0.55, 0.5 + (0.5 * core) / 300));
+  return Math.min(255, Math.round(base * lift));
+}
+
 export function HalftoneBust({ className }: { className?: string }) {
   const hostRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -106,44 +109,48 @@ export function HalftoneBust({ className }: { className?: string }) {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const W = Math.max(1, host.clientWidth);
       const H = Math.max(1, host.clientHeight);
-      canvas.width = Math.floor(W * dpr);
-      canvas.height = Math.floor(H * dpr);
-      canvas.style.width = `${W}px`;
-      canvas.style.height = `${H}px`;
+      if (canvas.width !== Math.floor(W * dpr) || canvas.height !== Math.floor(H * dpr)) {
+        canvas.width = Math.floor(W * dpr);
+        canvas.height = Math.floor(H * dpr);
+        canvas.style.width = `${W}px`;
+        canvas.style.height = `${H}px`;
+      }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
 
-      // Fit the native crop (cw×ch) into the host, bottom-right anchored like redraw framing
       const scale = Math.min(W / cw, H / ch) * 1.08;
       const drawW = cw * scale;
       const drawH = ch * scale;
       const ox = W - drawW * 0.92;
       const oy = H - drawH * 0.98;
+      const pivotX = ox + drawW * 0.52;
+      const pivotY = oy + drawH * 0.42;
 
-      const sway = reduce ? 0 : Math.sin(time * 0.65) * 0.01;
+      // Continuous 360° Y-spin via horizontal foreshortening (2D turntable).
+      const angle = reduce ? 0 : ((time / SPIN_PERIOD) * Math.PI * 2) % (Math.PI * 2);
+      const sx = Math.cos(angle);
+      const depth = Math.abs(sx);
+      // Slight perspective squash + brightness when edge-on
+      const edgeFade = 0.55 + 0.45 * depth;
+
       ctx.save();
-      ctx.translate(ox + drawW * 0.55, oy + drawH * 0.4);
-      ctx.rotate(sway);
-      ctx.translate(-(ox + drawW * 0.55), -(oy + drawH * 0.4));
+      ctx.translate(pivotX, pivotY);
+      ctx.scale(sx === 0 ? 0.001 : sx, 1);
+      ctx.translate(-pivotX, -pivotY);
+      ctx.globalAlpha = edgeFade;
 
-      // Soft bottom fade via destination-out after dots
       for (const d of dots) {
         const side = dotCoverage(d.ink) * scale;
         const corner = 0.42 * side;
         const cx = ox + d.x * scale;
         const cy = oy + d.y * scale;
-        // faint dots lighter — mirrors `a * clip(0.5 + 0.5 * core / 300)`
-        const alpha = Math.min(1, Math.max(0.55, 0.5 + (0.5 * d.core) / 300));
-        // Sampled colours were meant for a light page (#EEF0F4). Lift them for ink.
-        const lift = (c: number) => Math.min(255, Math.round(c * 1.45 + 28));
-        ctx.globalAlpha = alpha;
-        ctx.fillStyle = `rgb(${lift(d.r)},${lift(d.g)},${lift(d.b)})`;
+        const g = inkToGray(d.ink, d.core);
+        ctx.fillStyle = `rgb(${g},${g},${g})`;
         roundedSquarePath(ctx, cx, cy, side, corner);
         ctx.fill();
       }
-      ctx.globalAlpha = 1;
 
-      // Dissolve into the ink background at the chest (like a soft crop)
+      ctx.globalAlpha = 1;
       const fade = ctx.createLinearGradient(0, oy + drawH * 0.78, 0, oy + drawH);
       fade.addColorStop(0, "rgba(0,0,0,0)");
       fade.addColorStop(1, "rgba(0,0,0,1)");
@@ -172,6 +179,7 @@ export function HalftoneBust({ className }: { className?: string }) {
       raf = requestAnimationFrame(loop);
     };
     if (!reduce) raf = requestAnimationFrame(loop);
+    else paint(0);
 
     return () => {
       disposed = true;
