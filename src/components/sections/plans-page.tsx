@@ -93,7 +93,7 @@ export function PlansPageView() {
         sub={PLANS_PAGE.sub}
         primary={{ label: "Talk through my stack", href: wa(waMessage), external: true }}
         secondary={{ label: "See services", href: "/services" }}
-        figure="portrait"
+        figure="hand"
       />
 
       <section ref={root} data-theme="light" className="stack-card relative z-10 bg-paper px-[var(--pad-x)] pb-[clamp(90px,12vw,160px)] pt-[clamp(60px,8vw,110px)] text-black">
