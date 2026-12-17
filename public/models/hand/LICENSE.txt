@@ -1,3 +1,2 @@
-stylised-hand-right-pointing-index-finger.glb
-Source: Innerscene 3D Parts Library (CC0 1.0 Universal)
-https://www.innerscene.com/tools/library/3d-parts/stylised-hand-right-pointing-index-finger-ae4af147
+pointing-hand.png — generated reference photograph for the Plans hero halftone.
+The previous sculpted GLB attempt from Innerscene was not used (download stub).

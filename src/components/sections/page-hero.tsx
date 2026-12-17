@@ -63,10 +63,10 @@ export function PageHeroBand({
   );
 
   const faceClass =
-    // hard-clip at the hero floor so the chest continues “into” the next section
-    "absolute bottom-0 right-[-6%] z-[1] h-[min(70%,560px)] w-[min(90vw,520px)] [mask-image:linear-gradient(to_bottom,transparent_0%,black_14%,black_100%)] md:right-[-2%] md:h-[min(78%,640px)] md:w-[min(52vw,620px)]";
+    // sits on the hero floor — chest continues into the paper section below
+    "absolute bottom-[-18%] right-[-8%] z-[1] h-[min(68%,520px)] w-[min(88vw,480px)] [mask-image:linear-gradient(to_bottom,transparent_0%,black_16%,black_100%)] md:bottom-[-22%] md:right-[-3%] md:h-[min(76%,600px)] md:w-[min(48vw,560px)]";
   const handClass =
-    "absolute bottom-[-4%] right-[-4%] z-[1] h-[min(75%,620px)] w-[min(90vw,540px)] [mask-image:linear-gradient(to_bottom,transparent_0%,black_8%,black_88%,transparent_100%)] md:bottom-[-6%] md:right-0 md:h-[min(88%,720px)] md:w-[min(55vw,640px)]";
+    "absolute bottom-[-2%] right-[-2%] z-[1] h-[min(78%,640px)] w-[min(88vw,500px)] [mask-image:linear-gradient(to_bottom,transparent_0%,black_6%,black_90%,transparent_100%)] md:bottom-[-4%] md:right-0 md:h-[min(90%,740px)] md:w-[min(52vw,600px)]";
 
   return (
     <section
