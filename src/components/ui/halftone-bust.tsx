@@ -1,15 +1,21 @@
 "use client";
 
 /**
- * Services hero figure — oversized 3D point-cloud bust (head / neck / chest)
- * parked in the lower corner; anything below the chest dissolves and tucks
- * under the section that follows.
+ * Oversized 3D point-cloud bust (head / neck / chest) for page heroes.
+ * Soft-fades below the chest so the rest tucks under the section below.
  */
 
 import { ParticleForm } from "@/components/ui/particle-form";
 import { cn } from "@/lib/utils";
 
-export function HalftoneBust({ className }: { className?: string }) {
+export function HalftoneBust({
+  className,
+  colour = "#f4f4f2",
+}: {
+  className?: string;
+  /** Point colour — white for Services, brand red for Plans. */
+  colour?: string;
+}) {
   return (
     <div
       className={cn("pointer-events-none relative h-full w-full", className)}
@@ -18,7 +24,7 @@ export function HalftoneBust({ className }: { className?: string }) {
     >
       <ParticleForm
         shape="face"
-        colour="#f4f4f2"
+        colour={colour}
         background="transparent"
         density={1}
         brightness={1.55}
@@ -27,10 +33,6 @@ export function HalftoneBust({ className }: { className?: string }) {
         rotation={0}
         spin={Math.PI * 2 / 14}
         interactive={false}
-        /*
-         * Fit to the tall overflowing shell: keep scale modest so head+neck+chest
-         * occupy the visible hero band; lower torso hangs under the next section.
-         */
         zoom={1.12}
         offset={[0.16, -0.02]}
         fadeY={-0.34}

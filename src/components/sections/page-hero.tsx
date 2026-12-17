@@ -20,14 +20,17 @@ export function PageHeroBand({
   primary,
   secondary,
   figure = "none",
+  bustColour,
 }: {
   eyebrow: string;
   title: readonly string[];
   sub: string;
   primary?: { label: string; href: string; external?: boolean };
   secondary?: { label: string; href?: string; external?: boolean; onClick?: () => void };
-  /** face = blank head; bust = sampled StackSide halftone bust (Services) */
+  /** face = blank head; bust = 3D spinning point-cloud */
   figure?: "none" | "field" | "face" | "bust";
+  /** Point colour for `bust` (default soft white). */
+  bustColour?: string;
 }) {
   const root = useRef<HTMLElement>(null);
   const fieldOpacity = useRef(1);
@@ -91,7 +94,7 @@ export function PageHeroBand({
       ) : null}
       {figure === "bust" ? (
         <div className={bustShell}>
-          <HalftoneBust />
+          <HalftoneBust colour={bustColour} />
         </div>
       ) : null}
 
