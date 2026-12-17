@@ -3,8 +3,7 @@
 import { useRef } from "react";
 import { Dotted, Eyebrow } from "@/components/ui/eyebrow";
 import { PillButton } from "@/components/ui/pill-button";
-import ParticleForm from "@/components/ui/particle-form";
-import { ParticleFace } from "@/components/ui/particle-face";
+import { BlankHead } from "@/components/ui/blank-head";
 import { ParticleField } from "@/components/ui/particle-field";
 import { useGsap } from "@/hooks/use-gsap";
 import { useReducedMotionPref } from "@/hooks/use-media-query";
@@ -12,7 +11,7 @@ import { gsap } from "@/lib/gsap";
 import { wa } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
-/** Shared page opening — foam field, ParticleForm face, or previous Halftone marble face. */
+/** Shared page opening — foam field or blank featureless head. */
 export function PageHeroBand({
   eyebrow,
   title,
@@ -26,15 +25,15 @@ export function PageHeroBand({
   sub: string;
   primary?: { label: string; href: string; external?: boolean };
   secondary?: { label: string; href?: string; external?: boolean; onClick?: () => void };
-  /** face = ParticleForm; marble = previous Services Halftone bust */
-  figure?: "none" | "field" | "face" | "marble";
+  /** face = blank featureless head silhouette (no dots, no facial features) */
+  figure?: "none" | "field" | "face";
 }) {
   const root = useRef<HTMLElement>(null);
   const fieldOpacity = useRef(1);
   const reduced = useReducedMotionPref();
   const lines = title;
   const interactive = figure !== "none";
-  const cornerFigure = figure === "face" || figure === "marble";
+  const cornerFigure = figure === "face";
 
   useGsap(
     root,
@@ -63,11 +62,8 @@ export function PageHeroBand({
     [reduced, interactive],
   );
 
-  const formShell =
-    "pointer-events-none absolute inset-y-0 right-[-8%] z-[2] w-[min(96vw,720px)] md:right-[-2%] md:w-[min(58vw,780px)]";
-  // previous Services passport crop — head + upper chest
-  const marbleClass =
-    "pointer-events-none absolute bottom-[-8%] right-[-12%] z-[2] h-[min(88%,720px)] w-[min(98vw,720px)] [mask-image:linear-gradient(to_bottom,transparent_0%,black_6%,black_78%,transparent_100%)] md:bottom-[-10%] md:right-[-6%] md:h-[min(94%,820px)] md:w-[min(62vw,780px)]";
+  const headShell =
+    "pointer-events-none absolute bottom-0 right-[-6%] top-[12%] z-[2] w-[min(88vw,580px)] md:right-[-2%] md:w-[min(48vw,620px)]";
 
   return (
     <section
@@ -84,22 +80,9 @@ export function PageHeroBand({
         <ParticleField reduced={reduced} opacityRef={fieldOpacity} className="absolute inset-0" />
       ) : null}
       {figure === "face" ? (
-        <div className={formShell}>
-          <ParticleForm
-            shape="head"
-            background="transparent"
-            colour="#f2f2f0"
-            interactive={false}
-            // Procedural blank head + chest — no eyes, nose, mouth, or ears.
-            noiseAmount={1.05}
-            zoom={0.82}
-            offset={[0.16, -0.08]}
-            className="h-full w-full"
-          />
+        <div className={headShell}>
+          <BlankHead />
         </div>
-      ) : null}
-      {figure === "marble" ? (
-        <ParticleFace reduced={reduced} opacityRef={fieldOpacity} className={marbleClass} />
       ) : null}
 
       <div className={cn("relative z-10 max-w-[640px]", cornerFigure && "md:max-w-[52%]")}>
