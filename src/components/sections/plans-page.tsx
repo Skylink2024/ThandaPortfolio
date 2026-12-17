@@ -97,23 +97,30 @@ export function PlansPageView() {
       />
 
       <section ref={root} data-theme="light" className="stack-card relative z-10 bg-paper px-[var(--pad-x)] pb-[clamp(90px,12vw,160px)] pt-[clamp(60px,8vw,110px)] text-black">
-        <div className="mb-10 flex flex-wrap gap-2 border-b border-black/10 pb-6" data-plan-fade>
-          {OFFERINGS.map((o) => {
-            const on = o.id === service;
-            return (
-              <button
-                key={o.id}
-                type="button"
-                onClick={() => changeService(o.id)}
-                className={cn(
-                  "rounded-full px-4 py-2 text-[12px] font-medium tracking-[-0.01em] transition-colors",
-                  on ? "bg-black text-white" : "bg-transparent text-black/55 hover:text-black",
-                )}
-              >
-                {o.title}
-              </button>
-            );
-          })}
+        {/* Sticky category strip — shares paper with the header when stuck */}
+        <div
+          data-sticky-chrome="paper"
+          data-plan-fade
+          className="sticky top-[68px] z-20 -mx-[var(--pad-x)] mb-10 border-b border-black/10 bg-paper px-[var(--pad-x)] py-3 md:top-[76px]"
+        >
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
+            {OFFERINGS.map((o) => {
+              const on = o.id === service;
+              return (
+                <button
+                  key={o.id}
+                  type="button"
+                  onClick={() => changeService(o.id)}
+                  className={cn(
+                    "shrink-0 rounded-full px-4 py-2 text-[12px] font-medium tracking-[-0.01em] transition-colors",
+                    on ? "bg-black text-white" : "bg-black/[0.04] text-black/55 hover:text-black",
+                  )}
+                >
+                  {o.title}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
@@ -202,7 +209,7 @@ export function PlansPageView() {
             <p className="mt-6 max-w-[46ch] text-[13px] leading-relaxed text-black/50">{PLANS_PAGE.note}</p>
           </div>
 
-          <aside data-plan-fade className="h-fit rounded-[var(--radius-card)] border border-black/10 bg-white/70 p-7 md:sticky md:top-28 md:p-9">
+          <aside data-plan-fade className="h-fit rounded-[var(--radius-card)] border border-black/10 bg-white/70 p-7 md:sticky md:top-[9.5rem] md:p-9">
             <p className="text-[10px] uppercase tracking-[0.24em] text-black/40">Your stack</p>
             <h3 className="mt-3 text-[clamp(26px,2.8vw,34px)] font-[450] tracking-[-0.04em]">
               {offering.title}

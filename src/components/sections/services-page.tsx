@@ -39,7 +39,7 @@ export function ServicesPageView() {
     const id = window.setTimeout(() => {
       const node = document.getElementById(open);
       if (!node) return;
-      const y = node.getBoundingClientRect().top + window.scrollY - 110;
+      const y = node.getBoundingClientRect().top + window.scrollY - 140;
       window.scrollTo({ top: y, behavior: "smooth" });
     }, 320);
     return () => window.clearTimeout(id);
@@ -78,8 +78,11 @@ export function ServicesPageView() {
       />
 
       <section ref={list} data-theme="dark" className="relative bg-ink px-[var(--pad-x)] pb-[clamp(40px,5vw,70px)] text-white">
-        {/* Easy jump between services */}
-        <div className="sticky top-[72px] z-20 -mx-[var(--pad-x)] mb-8 border-b border-white/10 bg-ink/90 px-[var(--pad-x)] py-3 backdrop-blur-sm md:top-[76px]">
+        {/* Sticky category strip — shares ink with the header when stuck */}
+        <div
+          data-sticky-chrome="ink"
+          className="sticky top-[68px] z-20 -mx-[var(--pad-x)] mb-8 border-b border-white/10 bg-ink px-[var(--pad-x)] py-3 md:top-[76px]"
+        >
           <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
             {OFFERINGS.map((o) => (
               <button

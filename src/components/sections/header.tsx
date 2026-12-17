@@ -22,12 +22,15 @@ function hashTarget(href: string) {
   return i >= 0 ? href.slice(i) : href;
 }
 
+type ChromeBg = "ink" | "paper" | null;
+
 /** Fixed nav: logo + wave badge, centred links, "Let's talk" pill + two-line burger. Recolours per section. */
 export function Header() {
   const { scrollTo, setLocked } = useSite();
   const pathname = usePathname();
   const router = useRouter();
   const [theme, setTheme] = useState<Theme>("dark");
+  const [chromeBg, setChromeBg] = useState<ChromeBg>(null);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -42,6 +45,18 @@ export function Header() {
         if (r.top <= y && r.bottom > y) t = s.dataset.theme as Theme;
       });
       setTheme(t);
+
+      // Services/Plans: when the category pill bar sticks, fill the header
+      // with the same colour so header + filters read as one connected strip.
+      const chrome = document.querySelector<HTMLElement>("[data-sticky-chrome]");
+      if (!chrome) {
+        setChromeBg(null);
+        return;
+      }
+      const kind = chrome.dataset.stickyChrome;
+      const headerH = window.innerWidth >= 768 ? 76 : 68;
+      const stuck = chrome.getBoundingClientRect().top <= headerH + 0.5;
+      setChromeBg(stuck && (kind === "ink" || kind === "paper") ? kind : null);
     };
     const on = () => {
       if (!raf) raf = requestAnimationFrame(check);
@@ -76,17 +91,27 @@ export function Header() {
     setTimeout(run, open ? 350 : 0);
   };
 
-  const light = theme === "light";
+  // When the catalog chrome is stuck, lock text to the strip colour —
+  // don't let an open paper panel under the sample point flip the nav black-on-ink.
+  const light = chromeBg === "paper" ? true : chromeBg === "ink" ? false : theme === "light";
   return (
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-[100] transition-colors duration-500",
+          "fixed inset-x-0 top-0 z-[100] transition-[background-color,color,border-color] duration-300",
           light ? "text-black" : "text-white",
-          theme === "red" && "bg-gradient-to-b from-black/25 to-transparent",
+          chromeBg === "ink" && "bg-ink",
+          chromeBg === "paper" && "bg-paper",
+          !chromeBg && theme === "red" && "bg-gradient-to-b from-black/25 to-transparent",
         )}
       >
-        <div className="relative flex h-[68px] items-center justify-between px-[var(--pad-x)] md:h-[76px]">
+        <div
+          className={cn(
+            "relative flex h-[68px] items-center justify-between px-[var(--pad-x)] md:h-[76px]",
+            // seam with the sticky category bar below
+            chromeBg && (chromeBg === "paper" ? "border-b border-black/5" : "border-b border-white/5"),
+          )}
+        >
           <div className="flex items-center gap-3">
             <Link href="/" onClick={(e) => (e.preventDefault(), go("/"))} className="block" data-cursor="hide">
               <Logo />
