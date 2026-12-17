@@ -90,8 +90,14 @@ export function PageHeroBand({
             background="transparent"
             colour="#f2f2f0"
             interactive={false}
-            zoom={0.96}
-            offset={[0.16, -0.08]}
+            // Turn toward profile + soft foam so it reads as a head/chest mass, not a face with eyes/nose.
+            pose={[0.08, 1.05, 0.12]}
+            noiseAmount={1.65}
+            pointSize={3.4}
+            brightness={1.25}
+            density={0.72}
+            zoom={0.92}
+            offset={[0.14, -0.12]}
             className="h-full w-full"
           />
         </div>
