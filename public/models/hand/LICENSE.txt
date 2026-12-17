@@ -1,2 +1,1 @@
-pointing-hand.png — generated reference photograph for the Plans hero halftone.
-The previous sculpted GLB attempt from Innerscene was not used (download stub).
+Hand figure uses procedural geometry + homepage foam tone.

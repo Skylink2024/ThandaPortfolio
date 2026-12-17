@@ -74,20 +74,19 @@ void main(){
   radius *= mix(1.0, 1.55, scrub);
   radius *= mix(1.0, 0.12, scrub * scrub * (0.35 + 0.65 * vRand));
 
-  float soft = smoothstep(radius, radius * 0.52, dist);
-  if (soft < 0.02) discard;
+  // soft circular foam discs (homepage ParticleField falloff)
+  float nd = dist / max(radius, 0.001);
+  float soft = smoothstep(1.0, 0.36, nd);
+  if (soft < 0.004) discard;
 
-  // site B&W only — paper white highlights on ink
-  vec3 paper = vec3(0.95, 0.95, 0.94);
-  vec3 mid = vec3(0.55, 0.55, 0.53);
-  vec3 coal = vec3(0.14, 0.14, 0.14);
-  vec3 shade = mix(coal, mid, smoothstep(0.0, 0.4, tone));
-  vec3 col = mix(shade, paper, smoothstep(0.35, 1.0, tone));
-  col = mix(col, vec3(1.0), scrub * 0.18);
+  // homepage foam tone — paper white + sparse red accents
+  float red = step(0.985, vRand) * (1.0 - scrub * 0.5);
+  vec3 col = mix(vec3(0.93), vec3(0.95, 0.12, 0.14), red);
+  col = mix(col, vec3(1.0), scrub * 0.2);
 
-  float a = soft * mix(0.4, 0.98, tone) * mask * vVis * uOpacity;
+  float a = soft * mix(0.28, 0.92, tone) * mask * vVis * uOpacity;
   gl_FragColor = vec4(col, a);
-  if (gl_FragColor.a < 0.02) discard;
+  if (gl_FragColor.a < 0.004) discard;
 }
 `;
 
@@ -176,6 +175,7 @@ export function HalftoneFigure({
       transparent: true,
       depthTest: true,
       depthWrite: false,
+      blending: THREE.AdditiveBlending,
       side: THREE.FrontSide,
     });
 

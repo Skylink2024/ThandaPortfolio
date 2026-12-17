@@ -63,10 +63,9 @@ export function PageHeroBand({
   );
 
   const faceClass =
-    // sits on the hero floor — chest continues into the paper section below
-    "absolute bottom-[-18%] right-[-8%] z-[1] h-[min(68%,520px)] w-[min(88vw,480px)] [mask-image:linear-gradient(to_bottom,transparent_0%,black_16%,black_100%)] md:bottom-[-22%] md:right-[-3%] md:h-[min(76%,600px)] md:w-[min(48vw,560px)]";
+    "absolute bottom-[-20%] right-[-8%] z-[2] h-[min(72%,560px)] w-[min(90vw,520px)] [mask-image:linear-gradient(to_bottom,transparent_0%,black_12%,black_100%)] md:bottom-[-24%] md:right-[-3%] md:h-[min(82%,660px)] md:w-[min(52vw,600px)]";
   const handClass =
-    "absolute bottom-[-2%] right-[-2%] z-[1] h-[min(78%,640px)] w-[min(88vw,500px)] [mask-image:linear-gradient(to_bottom,transparent_0%,black_6%,black_90%,transparent_100%)] md:bottom-[-4%] md:right-0 md:h-[min(90%,740px)] md:w-[min(52vw,600px)]";
+    "absolute bottom-[-4%] right-[-4%] z-[2] h-[min(78%,640px)] w-[min(88vw,500px)] [mask-image:linear-gradient(to_bottom,transparent_0%,black_8%,black_90%,transparent_100%)] md:bottom-[-6%] md:right-0 md:h-[min(88%,720px)] md:w-[min(52vw,600px)]";
 
   return (
     <section
@@ -79,7 +78,14 @@ export function PageHeroBand({
           : "pb-[clamp(70px,10vw,130px)] pt-[clamp(130px,22vh,210px)]",
       )}
     >
-      {figure === "field" ? <ParticleField reduced={reduced} opacityRef={fieldOpacity} className="absolute inset-0" /> : null}
+      {/* homepage foam sheet behind corner figures — dots above & below for contrast */}
+      {figure === "field" || cornerFigure ? (
+        <ParticleField
+          reduced={reduced}
+          opacityRef={fieldOpacity}
+          className={cn("absolute inset-0", cornerFigure && "opacity-90")}
+        />
+      ) : null}
       {figure === "face" ? <ParticleFace reduced={reduced} opacityRef={fieldOpacity} className={faceClass} /> : null}
       {figure === "hand" ? <ParticleHand reduced={reduced} opacityRef={fieldOpacity} className={handClass} /> : null}
 
