@@ -64,7 +64,10 @@ export function Hero() {
             ))}
           </span>
         </h1>
-        <p data-h-fade className="mt-[clamp(16px,2.6vh,26px)] max-w-[470px] text-[14px] font-light leading-[1.55] text-white/70 md:text-[15px]">
+        <p
+          data-h-fade
+          className="mt-[clamp(16px,2.6vh,26px)] max-w-[470px] rounded-2xl bg-ink/55 px-3 py-2 text-[14px] font-light leading-[1.55] text-white/85 backdrop-blur-[2px] md:bg-transparent md:px-0 md:py-0 md:text-[15px] md:text-white/70 md:backdrop-blur-none"
+        >
           {HERO.sub}
         </p>
         <div data-h-fade className="mt-[clamp(20px,3vh,30px)] flex flex-wrap items-center justify-center gap-3">
