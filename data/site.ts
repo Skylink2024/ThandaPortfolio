@@ -42,11 +42,10 @@ export const site: SiteConfig = {
     { label: 'Facebook', href: 'https://facebook.com/profile.php?id=61596026195778' },
   ],
   nav: [
-    { label: 'Work', href: '/work' },
-    { label: 'Pricing', href: '/pricing' },
-    { label: 'Design your site', href: '/build' },
+    { label: 'Home', href: '/' },
     { label: 'About', href: '/about' },
-    { label: 'FAQ', href: '/faq' },
+    { label: 'Services', href: '/services' },
+    { label: 'Packages', href: '/packages' },
     { label: 'Contact', href: '/contact' },
   ],
 };

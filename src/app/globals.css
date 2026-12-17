@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter-tight), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-logo: var(--font-logo), var(--font-inter-tight), sans-serif;
+  --color-ink: #050505;
+  --color-coal: #0b0b0b;
+  --color-paper: #efeeea;
+  --color-red: #e3101b;
+  --color-red-deep: #c50c16;
+  --color-mute: #8a8a8a;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  --radius-card: clamp(18px, 2vw, 30px);
+  --pad-x: clamp(20px, 3.4vw, 52px);
+}
+
+html {
+  background: var(--color-ink);
+  color: #fff;
+  -webkit-text-size-adjust: 100%;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  font-feature-settings: "ss01", "cv11";
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-red);
+  color: #fff;
+}
+
+/* custom cursor only on fine pointers */
+@media (hover: hover) and (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor a,
+  html.has-cursor button {
+    cursor: none;
+  }
+}
+
+@layer components {
+/* line mask for split reveals */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.line-mask > span {
+  display: inline-block;
+  will-change: transform;
+}
+
+.dot-red {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-red);
+}
+
+/* stacked sections: rounded top corners overlapping the previous section */
+.stack-card {
+  position: relative;
+  border-top-left-radius: var(--radius-card);
+  border-top-right-radius: var(--radius-card);
+  margin-top: calc(var(--radius-card) * -1);
+}
+
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

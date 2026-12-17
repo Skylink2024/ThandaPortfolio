@@ -1,4 +1,11 @@
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
 import type { Project } from "@/lib/types";
+
+/** shadcn/ui class helper. */
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
+}
 
 /** Free site preview via WordPress mShots (no paid thum.io account). */
 export function liveSitePreviewUrl(liveUrl: string, width = 1280) {
@@ -7,9 +14,7 @@ export function liveSitePreviewUrl(liveUrl: string, width = 1280) {
 }
 
 /** Prefer uploaded image; otherwise auto-preview from live_url. */
-export function resolveProjectImage(
-  project: Pick<Project, "image_url" | "live_url" | "title">,
-) {
+export function resolveProjectImage(project: Pick<Project, "image_url" | "live_url" | "title">) {
   if (project.image_url) return project.image_url;
   if (project.live_url) return liveSitePreviewUrl(project.live_url);
   return null;
@@ -18,8 +23,4 @@ export function resolveProjectImage(
 export function truncate(text: string, max = 140) {
   if (text.length <= max) return text;
   return `${text.slice(0, max).trim()}…`;
-}
-
-export function cn(...parts: Array<string | false | null | undefined>) {
-  return parts.filter(Boolean).join(" ");
 }
