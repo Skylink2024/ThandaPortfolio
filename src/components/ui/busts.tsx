@@ -117,7 +117,8 @@ export function Busts({ className, progressRef, reduced = false }: Props) {
       } catch {
         return;
       }
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      const mobile = window.matchMedia("(max-width: 767px)").matches;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.35 : 2));
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.05;
       renderer.outputColorSpace = THREE.SRGBColorSpace;

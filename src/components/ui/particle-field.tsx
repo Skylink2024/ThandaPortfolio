@@ -128,8 +128,8 @@ export function ParticleField({ className, reduced = false, opacityRef }: Props)
     camera.lookAt(0, -0.4, 0);
 
     const mobile = window.innerWidth < 768;
-    const cols = mobile ? 120 : 230;
-    const rows = mobile ? 78 : 104;
+    const cols = mobile ? 88 : 230;
+    const rows = mobile ? 56 : 104;
     const count = cols * rows;
     const grid = new Float32Array(count * 2);
     const rand = new Float32Array(count);

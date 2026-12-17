@@ -31,6 +31,7 @@ export function Header() {
   const router = useRouter();
   const [theme, setTheme] = useState<Theme>("dark");
   const [chromeBg, setChromeBg] = useState<ChromeBg>(null);
+  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -45,6 +46,7 @@ export function Header() {
         if (r.top <= y && r.bottom > y) t = s.dataset.theme as Theme;
       });
       setTheme(t);
+      setScrolled(window.scrollY > 12);
 
       // Services/Plans: when the category pill bar sticks, fill the header
       // with the same colour so header + filters read as one connected strip.
@@ -98,11 +100,14 @@ export function Header() {
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-[100] transition-[background-color,color,border-color] duration-300",
+          "fixed inset-x-0 top-0 z-[100] transition-[background-color,color,border-color,backdrop-filter] duration-300",
           light ? "text-black" : "text-white",
           chromeBg === "ink" && "bg-ink",
           chromeBg === "paper" && "bg-paper",
-          !chromeBg && theme === "red" && "bg-gradient-to-b from-black/25 to-transparent",
+          !chromeBg && theme === "light" && "border-b border-black/5 bg-paper/95 backdrop-blur-md",
+          !chromeBg && theme === "dark" && scrolled && "border-b border-white/5 bg-ink/90 backdrop-blur-md",
+          /* Red sections still need an opaque bar once you've scrolled — gradient alone is see-through */
+          !chromeBg && theme === "red" && (scrolled ? "border-b border-white/10 bg-red-deep/95 backdrop-blur-md" : "bg-gradient-to-b from-black/35 to-transparent"),
         )}
       >
         <div
