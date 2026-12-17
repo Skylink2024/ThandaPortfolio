@@ -181,9 +181,7 @@ export function Header() {
             <a href={`mailto:${SITE.email}`} className="block text-white" tabIndex={open ? 0 : -1}>
               {SITE.email}
             </a>
-            <p>
-              {SITE.hours.map((h) => `${h.days} ${h.time}`).join(" · ")} {SITE.hoursNote}
-            </p>
+            <p>{SITE.city}, South Africa</p>
           </div>
         </div>
       </div>

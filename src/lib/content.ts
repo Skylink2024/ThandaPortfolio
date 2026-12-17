@@ -45,20 +45,27 @@ export const MENU = [
   { label: "Contact", href: "/#contact" },
 ] as const;
 
-/** Services page copy — expands the four disciplines. */
+export const LEGAL = [
+  { label: "Privacy", href: "/privacy" },
+  { label: "Policy", href: "/policy" },
+] as const;
+
+/** Services page copy. */
 export const SERVICES_PAGE = {
   eyebrow: "Services",
   title: ["What we build.", "How we help"],
-  sub: "Websites, web apps, growth and AI — built so your brand looks trusted and wins better clients.",
-  cta: "See plans",
+  sub: "Click a service to see exactly what we do — websites, web apps, social media, growth & SEO and AI integration.",
+  cta: "Build a plan",
+  hint: "Open a service. See the detail. Then mount a plan with clear starting prices.",
 } as const;
 
-/** Plans page — real once-off package prices. */
+/** Plans page — interactive value pricing. */
 export const PLANS_PAGE = {
   eyebrow: "Plans",
-  title: ["Simple prices.", "Once-off"],
-  sub: "No deposit. You see the design first and pay when you love it.",
-  note: "Domain and hosting are extras. WhatsApp us if you want a custom quote.",
+  title: ["Build your stack.", "See the value"],
+  sub: "Pick a service, add what you need, and watch the investment take shape. Premium work. Clear starting prices. Built to add value.",
+  note: "Totals are starting points. Final scope is confirmed after a short consultation — no surprise templates, no race to the bottom.",
+  empty: "Choose at least one option to see your investment.",
 } as const;
 
 export const HERO = {
@@ -210,23 +217,29 @@ export const WALL = {
   ],
 } as const;
 
-/** PLACEHOLDER testimonials: replace every entry with a real, approved client review. */
+/** Invite clients to leave a real review — no invented quotes. */
 export const TESTIMONIALS = {
   eyebrow: "Client stories",
   title: "Don't take our word for it",
-  badge: { top: "Google", bottom: "Reviews", note: "PLACEHOLDER badge" },
-  items: [
-    { name: "Client Name (placeholder)", source: "Google review", quote: "Placeholder review. From the very first call, Brike understood what we needed and turned our ideas into a website that finally looks like the company we are." },
-    { name: "Client Name (placeholder)", source: "Google review", quote: "Placeholder review. Fast, clear and honest the whole way through. The new site loads in a blink and our enquiries went up." },
-    { name: "Client Name (placeholder)", source: "Google review", quote: "Placeholder review. We got a premium web app, not a template. Every detail was thought through and the launch was smooth." },
-    { name: "Client Name (placeholder)", source: "Google review", quote: "Placeholder review. Brike handled our website and social media together, so everything finally feels like one brand." },
-  ],
+  invite: {
+    heading: "Write your review",
+    text: "Worked with Brike? We would love an honest review. Your words help the next brand decide with confidence.",
+    cta: "Write your review",
+    waText: "Hi Brike, I'd like to leave a review for the work you did.",
+  },
 } as const;
 
 export const FOOTER = {
   eyebrow: "Start a project",
   title: ["Let's build", "what's next"],
   text: "Tell us about your brand, your goals and your timeline. You will hear back within one business day.",
-  services: ["Websites", "Web apps & experiences", "Social media", "Growth & SEO", "AI integration"],
-  legal: "Brike Web. Independent studio, Cape Town, South Africa.",
+  services: [
+    { label: "Websites", href: "/services#websites" },
+    { label: "Web apps", href: "/services#webapps" },
+    { label: "Social media", href: "/services#social" },
+    { label: "Growth & SEO", href: "/services#growth" },
+    { label: "AI integration", href: "/services#ai" },
+  ],
+  wordmark: "Brike",
+  legal: "Brike. Independent studio, Cape Town, South Africa.",
 } as const;

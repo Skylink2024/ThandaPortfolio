@@ -9,10 +9,10 @@ import { Dotted, Eyebrow } from "@/components/ui/eyebrow";
 import { useSite } from "@/components/providers";
 import { useGsap } from "@/hooks/use-gsap";
 import { useReducedMotionPref } from "@/hooks/use-media-query";
-import { FOOTER, MENU, SITE, wa } from "@/lib/content";
+import { FOOTER, LEGAL, MENU, SITE, wa } from "@/lib/content";
 import { gsap } from "@/lib/gsap";
 
-/** Footer (the reel cuts off before it): same black, same type, red accents, giant wordmark. */
+/** Footer: contact CTA, nav columns, giant Brike wordmark — no hours. */
 export function Footer() {
   const root = useRef<HTMLElement>(null);
   const reduced = useReducedMotionPref();
@@ -31,10 +31,15 @@ export function Footer() {
       else router.push(`/${href}`);
       return;
     }
-    if (href.includes("/#")) {
-      const hash = href.slice(href.indexOf("#"));
-      if (pathname === "/") scrollTo(hash);
-      else router.push(href);
+    if (href.includes("/#") || href.includes("#")) {
+      if (pathname === href.split("#")[0] || (href.startsWith("/services") && pathname === "/services")) {
+        const hash = href.includes("#") ? `#${href.split("#")[1]}` : href;
+        if (pathname === "/services" && hash.startsWith("#")) {
+          scrollTo(hash);
+          return;
+        }
+      }
+      router.push(href);
       return;
     }
     router.push(href);
@@ -93,9 +98,13 @@ export function Footer() {
           </div>
           <div>
             <p className="mb-4 text-[9px] uppercase tracking-[0.22em] text-white/40">Services</p>
-            <ul className="space-y-2.5 text-white/75">
+            <ul className="space-y-2.5">
               {FOOTER.services.map((s) => (
-                <li key={s}>{s}</li>
+                <li key={s.href}>
+                  <Link href={s.href} onClick={(e) => (e.preventDefault(), go(s.href))} className="text-white/75 transition-colors hover:text-white" data-cursor="hide">
+                    {s.label}
+                  </Link>
+                </li>
               ))}
             </ul>
           </div>
@@ -117,16 +126,17 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <p className="mb-4 text-[9px] uppercase tracking-[0.22em] text-white/40">Hours · {SITE.hoursNote}</p>
-            <ul className="space-y-2.5 text-white/75">
-              {SITE.hours.map((h) => (
-                <li key={h.days} className="flex justify-between gap-4 md:block">
-                  <span className="text-white/45 md:mr-2">{h.days}</span>
-                  {h.time}
+            <p className="mb-4 text-[9px] uppercase tracking-[0.22em] text-white/40">Legal</p>
+            <ul className="space-y-2.5">
+              {LEGAL.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="text-white/75 transition-colors hover:text-white" data-cursor="hide">
+                    {item.label}
+                  </Link>
                 </li>
               ))}
             </ul>
-            <ul className="mt-6 flex gap-4">
+            <ul className="mt-6 flex flex-wrap gap-4">
               {SITE.socials.map((s) => (
                 <li key={s.label}>
                   <a href={s.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-white/75 hover:text-white" data-cursor="hide">
@@ -141,8 +151,8 @@ export function Footer() {
       </div>
 
       <div className="relative mt-[clamp(50px,7vw,100px)] select-none overflow-hidden" aria-hidden>
-        <p data-f-mark className="font-logo text-[clamp(60px,18.2vw,280px)] font-bold leading-[0.8] tracking-[-0.045em] text-white/[0.07]">
-          brike<span className="tracking-[0.01em]">WEB</span>
+        <p data-f-mark className="font-logo text-[clamp(72px,20vw,300px)] font-bold leading-[0.8] tracking-[-0.05em] text-white/[0.07]">
+          {FOOTER.wordmark}
           <span className="text-red/70">.</span>
         </p>
       </div>

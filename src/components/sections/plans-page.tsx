@@ -1,37 +1,73 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { packages, type PackageId } from "@data/pricing";
+import { useMemo, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { PageHeroBand } from "@/components/sections/page-hero";
 import { PillButton } from "@/components/ui/pill-button";
 import { useGsap } from "@/hooks/use-gsap";
 import { useReducedMotionPref } from "@/hooks/use-media-query";
 import { PLANS_PAGE, wa } from "@/lib/content";
+import { OFFERINGS, getOffering, type OfferingId } from "@/lib/offerings";
 import { formatZAR } from "@/lib/format";
 import { gsap } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
 
+function isOfferingId(v: string | null): v is OfferingId {
+  return !!v && OFFERINGS.some((o) => o.id === v);
+}
+
 export function PlansPageView() {
+  const params = useSearchParams();
+  const paramService = params.get("service");
+  const initial: OfferingId = isOfferingId(paramService) ? paramService : "websites";
   const root = useRef<HTMLElement>(null);
   const reduced = useReducedMotionPref();
-  const [active, setActive] = useState<PackageId>(packages.find((p) => p.popular)?.id ?? packages[0]!.id);
-  const plan = packages.find((p) => p.id === active) ?? packages[0]!;
+  const [service, setService] = useState<OfferingId>(initial);
+  const [selected, setSelected] = useState<Record<string, boolean>>({});
+
+  const offering = getOffering(service);
 
   useGsap(
     root,
     () => {
       if (reduced) return;
-      gsap.from("[data-plan-row]", {
-        y: 28,
+      gsap.from("[data-plan-fade]", {
+        y: 24,
         opacity: 0,
         duration: 1,
         ease: "expo.out",
-        stagger: 0.06,
-        scrollTrigger: { trigger: root.current, start: "top 80%" },
+        stagger: 0.05,
+        scrollTrigger: { trigger: root.current, start: "top 78%" },
       });
     },
-    [reduced],
+    [reduced, service],
   );
+
+  const picks = useMemo(() => offering.options.filter((o) => selected[`${service}:${o.id}`]), [offering, selected, service]);
+
+  const onceTotal = picks.filter((p) => p.billing !== "month").reduce((sum, p) => sum + p.from, 0);
+  const monthTotal = picks.filter((p) => p.billing === "month").reduce((sum, p) => sum + p.from, 0);
+
+  const exclusive = service === "websites" || service === "webapps";
+
+  const toggle = (optionId: string) => {
+    const key = `${service}:${optionId}`;
+    setSelected((prev) => {
+      if (exclusive) {
+        const next: Record<string, boolean> = { ...prev };
+        for (const opt of offering.options) next[`${service}:${opt.id}`] = false;
+        next[key] = !prev[key];
+        return next;
+      }
+      return { ...prev, [key]: !prev[key] };
+    });
+  };
+
+  const changeService = (id: OfferingId) => setService(id);
+
+  const waMessage = picks.length
+    ? `Hi Brike, I'd like a quote for:\n${picks.map((p) => `• ${offering.title}: ${p.title} (from ${formatZAR(p.from)}${p.billing === "month" ? "/mo" : ""})`).join("\n")}\n\nOnce-off from: ${formatZAR(onceTotal)}${monthTotal ? `\nMonthly from: ${formatZAR(monthTotal)}` : ""}`
+    : `Hi Brike, I want to talk about ${offering.title} plans.`;
 
   return (
     <>
@@ -39,70 +75,138 @@ export function PlansPageView() {
         eyebrow={PLANS_PAGE.eyebrow}
         title={PLANS_PAGE.title}
         sub={PLANS_PAGE.sub}
-        primary={{ label: "Design my website", href: wa("Hi Brike, I want to pick a plan."), external: true }}
-        secondary={{ label: "WhatsApp me", href: wa(), external: true }}
+        primary={{ label: "Talk through my stack", href: wa(waMessage), external: true }}
+        secondary={{ label: "See services", href: "/services" }}
       />
 
-      <section ref={root} data-theme="light" className="stack-card relative z-10 bg-paper px-[var(--pad-x)] pb-[clamp(90px,12vw,160px)] pt-[clamp(70px,9vw,120px)] text-black">
-        <div className="mx-auto grid max-w-[1100px] gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-          <div>
-            <p className="mb-6 text-[10px] uppercase tracking-[0.28em] text-black/45">
+      <section ref={root} data-theme="light" className="stack-card relative z-10 bg-paper px-[var(--pad-x)] pb-[clamp(90px,12vw,160px)] pt-[clamp(60px,8vw,110px)] text-black">
+        <div className="mb-10 flex flex-wrap gap-2 border-b border-black/10 pb-6" data-plan-fade>
+          {OFFERINGS.map((o) => {
+            const on = o.id === service;
+            return (
+              <button
+                key={o.id}
+                type="button"
+                onClick={() => changeService(o.id)}
+                className={cn(
+                  "rounded-full px-4 py-2 text-[12px] font-medium tracking-[-0.01em] transition-colors",
+                  on ? "bg-black text-white" : "bg-transparent text-black/55 hover:text-black",
+                )}
+                data-cursor="hide"
+              >
+                {o.title}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+          <div data-plan-fade>
+            <p className="text-[10px] uppercase tracking-[0.28em] text-black/40">
               <span className="dot-red mr-2 align-middle" />
-              Pick a plan
+              {offering.n} · {offering.title}
             </p>
-            <ul className="border-t border-black/10">
-              {packages.map((p) => {
-                const on = p.id === active;
+            <h2 className="mt-3 max-w-[20ch] text-[clamp(28px,3.2vw,44px)] font-[450] tracking-[-0.04em]">
+              {offering.lead}
+            </h2>
+            <p className="mt-4 max-w-[48ch] text-[14px] leading-relaxed text-black/60">{offering.body[0]}</p>
+
+            <ul className="mt-10 border-t border-black/10">
+              {offering.options.map((opt) => {
+                const key = `${service}:${opt.id}`;
+                const on = !!selected[key];
                 return (
-                  <li key={p.id} data-plan-row>
+                  <li key={opt.id}>
                     <button
                       type="button"
-                      onClick={() => setActive(p.id)}
+                      onClick={() => toggle(opt.id)}
+                      aria-pressed={on}
                       className={cn(
-                        "grid w-full grid-cols-[1fr_auto] items-baseline gap-4 border-b border-black/10 py-5 text-left transition-colors md:grid-cols-[1fr_auto_auto] md:gap-8",
+                        "grid w-full grid-cols-[auto_1fr_auto] items-start gap-4 border-b border-black/10 py-5 text-left transition-colors",
                         on ? "text-black" : "text-black/55 hover:text-black",
                       )}
                       data-cursor="hide"
                     >
-                      <span className="text-[clamp(22px,2.4vw,32px)] font-[450] tracking-[-0.03em]">
-                        {p.name}
-                        {p.popular ? <em className="ml-3 font-serif text-[14px] not-italic text-red">Popular</em> : null}
+                      <span
+                        className={cn(
+                          "mt-1 grid size-5 place-items-center rounded-full border transition-colors",
+                          on ? "border-red bg-red" : "border-black/25",
+                        )}
+                        aria-hidden
+                      >
+                        {on ? <span className="size-1.5 rounded-full bg-white" /> : null}
                       </span>
-                      <span className="hidden text-[12px] text-black/45 md:block">{p.deliveryTime}</span>
-                      <span className={cn("text-[clamp(18px,2vw,26px)] font-medium tracking-[-0.02em]", on && "text-red")}>
-                        {formatZAR(p.price)}
+                      <span>
+                        <span className="block text-[clamp(18px,2vw,24px)] font-[450] tracking-[-0.03em]">{opt.title}</span>
+                        <span className="mt-1.5 block max-w-[48ch] text-[13px] leading-relaxed text-black/55">{opt.blurb}</span>
+                        <span className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-black/40">
+                          {opt.includes.map((inc) => (
+                            <span key={inc}>{inc}</span>
+                          ))}
+                        </span>
+                      </span>
+                      <span className={cn("pt-1 text-[15px] font-medium tabular-nums tracking-[-0.02em]", on && "text-red")}>
+                        {formatZAR(opt.from)}
+                        {opt.billing === "month" ? <span className="text-[11px] font-normal text-black/40">/mo</span> : null}
                       </span>
                     </button>
                   </li>
                 );
               })}
             </ul>
-            <p className="mt-6 max-w-[40ch] text-[13px] leading-relaxed text-black/55">{PLANS_PAGE.note}</p>
+            <p className="mt-6 max-w-[46ch] text-[13px] leading-relaxed text-black/50">{PLANS_PAGE.note}</p>
           </div>
 
-          <div className="rounded-[var(--radius-card)] border border-black/10 bg-white/60 p-7 md:p-9">
-            <p className="text-[10px] uppercase tracking-[0.24em] text-black/40">Included</p>
-            <h2 className="mt-3 text-[clamp(28px,3vw,40px)] font-[450] tracking-[-0.04em]">
-              {plan.name}
+          <aside data-plan-fade className="h-fit rounded-[var(--radius-card)] border border-black/10 bg-white/70 p-7 md:sticky md:top-28 md:p-9">
+            <p className="text-[10px] uppercase tracking-[0.24em] text-black/40">Your stack</p>
+            <h3 className="mt-3 text-[clamp(26px,2.8vw,34px)] font-[450] tracking-[-0.04em]">
+              {offering.title}
               <span className="text-red">.</span>
-            </h2>
-            <p className="mt-2 text-[14px] text-black/60">{plan.tagline}</p>
-            <p className="mt-5 text-[clamp(28px,3vw,36px)] font-medium tracking-[-0.03em]">{formatZAR(plan.price)}</p>
-            <p className="mt-1 text-[12px] text-black/45">{plan.deliveryTime} · once-off</p>
-            <ul className="mt-7 space-y-3 border-t border-black/10 pt-6 text-[14px] text-black/75">
-              {plan.included.map((item) => (
-                <li key={item} className="flex gap-3">
-                  <span className="dot-red mt-1.5 shrink-0" aria-hidden />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-8">
-              <PillButton href={wa(`Hi Brike, I'm interested in the ${plan.name} plan.`)} external variant="dark">
-                Start with {plan.name}
+            </h3>
+
+            {picks.length === 0 ? (
+              <p className="mt-6 text-[14px] text-black/50">{PLANS_PAGE.empty}</p>
+            ) : (
+              <ul className="mt-6 space-y-3 border-t border-black/10 pt-5">
+                {picks.map((p) => (
+                  <li key={p.id} className="flex items-baseline justify-between gap-4 text-[14px]">
+                    <span className="text-black/75">{p.title}</span>
+                    <span className="tabular-nums text-black/55">
+                      {formatZAR(p.from)}
+                      {p.billing === "month" ? "/mo" : ""}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            <div className="mt-8 border-t border-black/10 pt-6">
+              {onceTotal > 0 ? (
+                <div className="flex items-baseline justify-between gap-4">
+                  <span className="text-[12px] uppercase tracking-[0.18em] text-black/40">Once-off from</span>
+                  <span className="text-[clamp(28px,3vw,40px)] font-medium tracking-[-0.03em] text-red">{formatZAR(onceTotal)}</span>
+                </div>
+              ) : null}
+              {monthTotal > 0 ? (
+                <div className={cn("flex items-baseline justify-between gap-4", onceTotal > 0 && "mt-3")}>
+                  <span className="text-[12px] uppercase tracking-[0.18em] text-black/40">Monthly from</span>
+                  <span className="text-[clamp(22px,2.4vw,30px)] font-medium tracking-[-0.03em]">{formatZAR(monthTotal)}</span>
+                </div>
+              ) : null}
+              {onceTotal === 0 && monthTotal === 0 ? (
+                <p className="text-[clamp(28px,3vw,40px)] font-medium tracking-[-0.03em] text-black/25">—</p>
+              ) : null}
+            </div>
+
+            <div className="mt-8 flex flex-col gap-3">
+              <PillButton href={wa(waMessage)} external variant="dark">
+                Request this stack
+              </PillButton>
+              <PillButton href={`/services#${service}`} variant="outline" className="!border-black/15 !bg-transparent !text-black [&_span:last-child]:!bg-black [&_span:last-child]:!text-white">
+                Back to service detail
               </PillButton>
             </div>
-          </div>
+          </aside>
         </div>
       </section>
     </>
