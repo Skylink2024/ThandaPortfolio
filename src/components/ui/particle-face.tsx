@@ -49,10 +49,10 @@ export function ParticleFace({ className, reduced = false, opacityRef }: Props) 
       reduced={reduced}
       opacityRef={opacityRef}
       build={build}
-      // head + visible upper chest; hero floor clips the rest of the body away
-      framing={{ camPos: [0.02, 0.1, 1.42], lookAt: [0, 0.08, 0], fov: 32 }}
-      yClip={[-0.2, 0.55]}
-      introCenter={[0, 0.14, 0]}
+      // big head + upper chest only — clip the sculpt plinth away
+      framing={{ camPos: [0.02, 0.22, 1.05], lookAt: [0, 0.22, 0], fov: 34 }}
+      yClip={[0.08, 0.52]}
+      introCenter={[0, 0.26, 0]}
       baseRot={{ x: 0.02, y: -0.22 }}
     />
   );
