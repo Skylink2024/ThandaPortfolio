@@ -51,7 +51,7 @@ export function ParticleFace({ className, reduced = false, opacityRef }: Props) 
       build={build}
       // head + thin band of upper chest only; clipped by hero floor
       framing={{ camPos: [0.0, 0.36, 0.92], lookAt: [0, 0.34, 0], fov: 26 }}
-      yClip={[0.16, 0.58]}
+      yClip={[0.1, 0.58]}
       introCenter={[0, 0.36, 0]}
       baseRot={{ x: 0.08, y: -0.18 }}
     />

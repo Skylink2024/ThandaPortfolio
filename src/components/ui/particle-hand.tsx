@@ -30,12 +30,13 @@ float hash2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 void main(){
   vec4 tex = texture2D(uMap, vUv);
   float lum = dot(tex.rgb, vec3(0.299, 0.587, 0.114));
-  // kill the black studio backdrop
-  if (lum < 0.06) discard;
+  // kill pure studio black; keep soft shadow skin
+  if (lum < 0.035) discard;
 
-  float tone = smoothstep(0.06, 0.92, lum);
-  float edge = smoothstep(0.0, 0.12, vUv.x) * smoothstep(1.0, 0.88, vUv.x)
-             * smoothstep(0.0, 0.08, vUv.y) * smoothstep(1.0, 0.9, vUv.y);
+  // lift midtones so the real hand reads clearly as dots
+  float tone = pow(smoothstep(0.03, 0.85, lum), 0.85);
+  float edge = smoothstep(0.0, 0.06, vUv.x) * smoothstep(1.0, 0.94, vUv.x)
+             * smoothstep(0.0, 0.04, vUv.y) * smoothstep(1.0, 0.94, vUv.y);
 
   vec2 px = gl_FragCoord.xy;
   float cell = uCell;
@@ -52,21 +53,21 @@ void main(){
   center += dir * scrub * cell * 4.4 + spin * scrub * cell * 1.7;
 
   float dist = length((px - center) / cell);
-  float radius = mix(0.1, 0.52, tone);
+  float radius = mix(0.16, 0.55, tone);
   radius *= mix(1.0, 1.55, scrub);
   radius *= mix(1.0, 0.12, scrub * scrub * (0.35 + 0.65 * rnd));
 
-  float soft = smoothstep(radius, radius * 0.52, dist);
+  float soft = smoothstep(radius, radius * 0.5, dist);
   if (soft < 0.02) discard;
 
-  vec3 paper = vec3(0.95, 0.95, 0.94);
-  vec3 mid = vec3(0.55, 0.55, 0.53);
-  vec3 coal = vec3(0.14);
-  vec3 shade = mix(coal, mid, smoothstep(0.0, 0.4, tone));
-  vec3 col = mix(shade, paper, smoothstep(0.35, 1.0, tone));
+  vec3 paper = vec3(0.96, 0.96, 0.95);
+  vec3 mid = vec3(0.62, 0.62, 0.6);
+  vec3 coal = vec3(0.2);
+  vec3 shade = mix(coal, mid, smoothstep(0.0, 0.45, tone));
+  vec3 col = mix(shade, paper, smoothstep(0.25, 1.0, tone));
   col = mix(col, vec3(1.0), scrub * 0.18);
 
-  float a = soft * mix(0.45, 0.98, tone) * edge * uOpacity * uIntro;
+  float a = soft * mix(0.55, 1.0, tone) * edge * uOpacity * uIntro;
   gl_FragColor = vec4(col, a);
   if (gl_FragColor.a < 0.02) discard;
 }
@@ -116,10 +117,10 @@ export function ParticleHand({ className, reduced = false, opacityRef }: Props) 
     });
 
     // photo is 3:4 — plane matches
-    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1.05, 1.4), mat);
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 1.6), mat);
     // tip of index aims toward the Plans title (up-left)
-    mesh.rotation.set(0.05, 0.18, 0.08);
-    mesh.position.set(0.08, -0.02, 0);
+    mesh.rotation.set(0.02, 0.12, 0.05);
+    mesh.position.set(0.02, 0.06, 0);
     group.add(mesh);
 
     const loader = new THREE.TextureLoader();
@@ -164,10 +165,10 @@ export function ParticleHand({ className, reduced = false, opacityRef }: Props) 
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.fov = w / h < 0.9 ? 36 : 30;
-      camera.position.set(0.05, 0.05, 2.0);
-      camera.lookAt(0.05, 0.05, 0);
+      camera.position.set(0.0, 0.08, 1.85);
+      camera.lookAt(-0.05, 0.12, 0);
       camera.updateProjectionMatrix();
-      uniforms.uCell.value = (w < 700 ? 6.2 : 5.2) * dpr;
+      uniforms.uCell.value = (w < 700 ? 5.2 : 4.4) * dpr;
     };
     resize();
     const ro = new ResizeObserver(resize);
