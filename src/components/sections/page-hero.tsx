@@ -66,7 +66,7 @@ export function PageHeroBand({
   const faceClass =
     "absolute bottom-[-8%] right-[-12%] z-[2] h-[min(88%,720px)] w-[min(98vw,720px)] [mask-image:linear-gradient(to_bottom,transparent_0%,black_6%,black_78%,transparent_100%)] md:bottom-[-10%] md:right-[-6%] md:h-[min(94%,820px)] md:w-[min(62vw,780px)]";
   const handClass =
-    "absolute bottom-[-4%] right-[-4%] z-[2] h-[min(78%,640px)] w-[min(88vw,500px)] [mask-image:linear-gradient(to_bottom,transparent_0%,black_8%,black_90%,transparent_100%)] md:bottom-[-6%] md:right-0 md:h-[min(88%,720px)] md:w-[min(52vw,600px)]";
+    "absolute bottom-[-8%] right-[-6%] z-[2] h-[min(88%,720px)] w-[min(92vw,620px)] [mask-image:linear-gradient(to_bottom,transparent_0%,black_6%,black_88%,transparent_100%)] md:bottom-[-10%] md:right-[-2%] md:h-[min(96%,800px)] md:w-[min(56vw,700px)]";
 
   return (
     <section

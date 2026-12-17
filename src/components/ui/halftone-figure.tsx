@@ -60,30 +60,19 @@ void main(){
   vec2 grid = floor(px / cell);
   vec2 center = (grid + 0.5) * cell;
 
-  vec2 toMouse = px - uMouse;
-  float scrubR = cell * 9.5;
-  float scrub = exp(-dot(toMouse, toMouse) / (scrubR * scrubR)) * uScrub;
-  vec2 dir = length(center - uMouse) > 0.5 ? normalize(center - uMouse) : vec2(1.0, 0.0);
-  float ang = scrub * 1.8 + vRand * 6.2831;
-  vec2 spin = vec2(cos(ang), sin(ang));
-  center += dir * scrub * cell * 4.4 + spin * scrub * cell * 1.7;
-
   vec2 d = (px - center) / cell;
   float dist = length(d);
 
   float radius = mix(0.1, 0.5, tone);
-  radius *= mix(1.0, 1.55, scrub);
-  radius *= mix(1.0, 0.12, scrub * scrub * (0.35 + 0.65 * vRand));
 
-  // soft circular foam discs (homepage ParticleField falloff)
+  // soft circular discs — no mouse scrub foam
   float nd = dist / max(radius, 0.001);
   float soft = smoothstep(1.0, 0.36, nd);
   if (soft < 0.004) discard;
 
-  // homepage foam tone — paper white + sparse red accents
-  float red = step(0.985, vRand) * (1.0 - scrub * 0.5);
+  // paper white + sparse red accents
+  float red = step(0.985, vRand);
   vec3 col = mix(vec3(0.93), vec3(0.95, 0.12, 0.14), red);
-  col = mix(col, vec3(1.0), scrub * 0.2);
 
   float a = soft * mix(0.28, 0.92, tone) * mask * vVis * uOpacity;
   gl_FragColor = vec4(col, a);
@@ -182,8 +171,6 @@ export function HalftoneFigure({
 
     const targetRot = { ...br0 };
     const curRot = { ...br0 };
-    const mouseTarget = new THREE.Vector2(-9999, -9999);
-    let scrubTarget = 0;
     let lastPointer = -1e9;
     const isMobile = () => window.innerWidth < 768;
 
@@ -191,17 +178,13 @@ export function HalftoneFigure({
       const r = el.getBoundingClientRect();
       const inside =
         e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
-      if (!inside) {
-        scrubTarget = 0;
-        return;
-      }
+      if (!inside) return;
       const br = baseRotRef.current;
       const nx = ((e.clientX - r.left) / r.width) * 2 - 1;
       const ny = -((e.clientY - r.top) / r.height) * 2 + 1;
+      // gentle turn only — no scrubbing foam under the cursor
       targetRot.y = THREE.MathUtils.clamp(br.y + nx * 0.35, br.y - 0.4, br.y + 0.4);
       targetRot.x = THREE.MathUtils.clamp(br.x - ny * 0.16, br.x - 0.2, br.x + 0.18);
-      mouseTarget.set((e.clientX - r.left) * dpr, (r.bottom - e.clientY) * dpr);
-      scrubTarget = 1;
       lastPointer = performance.now();
     };
     if (!isMobile()) window.addEventListener("pointermove", onMove);
@@ -250,7 +233,6 @@ export function HalftoneFigure({
       if (performance.now() - lastPointer > 1800) {
         targetRot.y = br.y + Math.sin(t * 0.22) * 0.12;
         targetRot.x = br.x + Math.sin(t * 0.18) * 0.03;
-        scrubTarget = 0;
       }
 
       const ease = Math.min(1, dt * 2.2);
@@ -259,8 +241,7 @@ export function HalftoneFigure({
       group.rotation.x = curRot.x;
       group.rotation.y = curRot.y;
 
-      uniforms.uMouse.value.lerp(mouseTarget, Math.min(1, dt * 14));
-      uniforms.uScrub.value += (scrubTarget - uniforms.uScrub.value) * Math.min(1, dt * (scrubTarget > 0.5 ? 10 : 2.2));
+      uniforms.uScrub.value = 0;
       uniforms.uOpacity.value = opacityRef?.current ?? 1;
       renderer.render(scene, camera);
     };
