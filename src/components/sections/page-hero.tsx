@@ -5,14 +5,14 @@ import { Dotted, Eyebrow } from "@/components/ui/eyebrow";
 import { PillButton } from "@/components/ui/pill-button";
 import { ParticleFace } from "@/components/ui/particle-face";
 import { ParticleField } from "@/components/ui/particle-field";
-import { ParticleHand } from "@/components/ui/particle-hand";
+import { ParticlePortrait } from "@/components/ui/particle-portrait";
 import { useGsap } from "@/hooks/use-gsap";
 import { useReducedMotionPref } from "@/hooks/use-media-query";
 import { gsap } from "@/lib/gsap";
 import { wa } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
-/** Shared page opening — foam field, dotted face, or pointing hand. */
+/** Shared page opening — foam field, marble face, or photo portrait. */
 export function PageHeroBand({
   eyebrow,
   title,
@@ -26,14 +26,14 @@ export function PageHeroBand({
   sub: string;
   primary?: { label: string; href: string; external?: boolean };
   secondary?: { label: string; href?: string; external?: boolean; onClick?: () => void };
-  figure?: "none" | "field" | "face" | "hand";
+  figure?: "none" | "field" | "face" | "portrait";
 }) {
   const root = useRef<HTMLElement>(null);
   const fieldOpacity = useRef(1);
   const reduced = useReducedMotionPref();
   const lines = title;
   const interactive = figure !== "none";
-  const cornerFigure = figure === "face" || figure === "hand";
+  const cornerFigure = figure === "face" || figure === "portrait";
 
   useGsap(
     root,
@@ -65,8 +65,8 @@ export function PageHeroBand({
   // big passport crop — head + upper chest only, cut clean at the hero floor
   const faceClass =
     "absolute bottom-[-8%] right-[-12%] z-[2] h-[min(88%,720px)] w-[min(98vw,720px)] [mask-image:linear-gradient(to_bottom,transparent_0%,black_6%,black_78%,transparent_100%)] md:bottom-[-10%] md:right-[-6%] md:h-[min(94%,820px)] md:w-[min(62vw,780px)]";
-  const handClass =
-    "absolute bottom-[-8%] right-[-6%] z-[2] h-[min(88%,720px)] w-[min(92vw,620px)] [mask-image:linear-gradient(to_bottom,transparent_0%,black_6%,black_88%,transparent_100%)] md:bottom-[-10%] md:right-[-2%] md:h-[min(96%,800px)] md:w-[min(56vw,700px)]";
+  const portraitClass =
+    "absolute bottom-[-8%] right-[-10%] z-[2] h-[min(88%,720px)] w-[min(94vw,680px)] [mask-image:linear-gradient(to_bottom,transparent_0%,black_6%,black_78%,transparent_100%)] md:bottom-[-10%] md:right-[-4%] md:h-[min(94%,820px)] md:w-[min(58vw,740px)]";
 
   return (
     <section
@@ -79,12 +79,14 @@ export function PageHeroBand({
           : "pb-[clamp(70px,10vw,130px)] pt-[clamp(130px,22vh,210px)]",
       )}
     >
-      {/* homepage field only when asked — not behind the moving face/hand */}
+      {/* homepage field only when asked — not behind corner figures */}
       {figure === "field" ? (
         <ParticleField reduced={reduced} opacityRef={fieldOpacity} className="absolute inset-0" />
       ) : null}
       {figure === "face" ? <ParticleFace reduced={reduced} opacityRef={fieldOpacity} className={faceClass} /> : null}
-      {figure === "hand" ? <ParticleHand reduced={reduced} opacityRef={fieldOpacity} className={handClass} /> : null}
+      {figure === "portrait" ? (
+        <ParticlePortrait reduced={reduced} opacityRef={fieldOpacity} className={portraitClass} />
+      ) : null}
 
       <div className={cn("relative z-10 max-w-[640px]", cornerFigure && "md:max-w-[52%]")}>
         <Eyebrow>{eyebrow}</Eyebrow>
