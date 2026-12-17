@@ -73,7 +73,13 @@ export function PageHeroBand({
       )}
     >
       {figure === "field" ? <ParticleField reduced={reduced} opacityRef={fieldOpacity} className="absolute inset-0" /> : null}
-      {figure === "face" ? <ParticleFace reduced={reduced} opacityRef={fieldOpacity} className="absolute inset-0" /> : null}
+      {figure === "face" ? (
+        <ParticleFace
+          reduced={reduced}
+          opacityRef={fieldOpacity}
+          className="pointer-events-none absolute bottom-[-8%] right-[-8%] z-[1] h-[min(72%,580px)] w-[min(88vw,520px)] [mask-image:linear-gradient(to_bottom,transparent_0%,black_12%,black_78%,transparent_100%)] md:bottom-[-10%] md:right-[-4%] md:h-[min(88%,740px)] md:w-[min(58vw,680px)]"
+        />
+      ) : null}
 
       <div className="relative z-10 max-w-[640px]">
         <Eyebrow>{eyebrow}</Eyebrow>

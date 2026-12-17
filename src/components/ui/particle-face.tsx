@@ -104,7 +104,9 @@ void main(){
   if (hash2(cell.xz + 7.0) > dens) discard;
 
   float a = soft * (0.42 + 0.55 * lambert) * (0.75 + 0.25 * vRand);
-  a *= smoothstep(-0.28, -0.02, vLocalY);
+  // crop to the face — fade neck / shoulders / plinth hard
+  a *= smoothstep(0.08, 0.22, vLocalY);
+  a *= smoothstep(0.62, 0.52, vLocalY);
   a *= vVis * uOpacity;
   float red = step(0.988, vRand) * (1.0 - vInside);
   vec3 col = mix(vec3(0.93), vec3(0.95, 0.12, 0.14), red);
@@ -158,9 +160,10 @@ export function ParticleFace({ className, reduced = false, opacityRef }: Props) 
       side: THREE.FrontSide,
     });
 
-    const targetRot = { x: 0.05, y: -0.18 };
-    const curRot = { x: 0.05, y: -0.18 };
-    const bulgeTarget = new THREE.Vector3(0.0, 0.32, 0.1);
+    // mostly facing camera so features read at this close-up
+    const targetRot = { x: 0.04, y: -0.12 };
+    const curRot = { x: 0.04, y: -0.12 };
+    const bulgeTarget = new THREE.Vector3(0.0, 0.34, 0.12);
     let lastPointer = -1e9;
     const isMobile = () => window.innerWidth < 768;
 
@@ -169,11 +172,11 @@ export function ParticleFace({ className, reduced = false, opacityRef }: Props) 
       if (e.clientY > r.bottom || e.clientY < r.top) return;
       const nx = ((e.clientX - r.left) / r.width) * 2 - 1;
       const ny = -((e.clientY - r.top) / r.height) * 2 + 1;
-      targetRot.y = THREE.MathUtils.clamp(-0.18 + nx * 0.4, -0.6, 0.3);
-      targetRot.x = THREE.MathUtils.clamp(0.05 - ny * 0.18, -0.2, 0.25);
+      targetRot.y = THREE.MathUtils.clamp(-0.12 + nx * 0.4, -0.55, 0.35);
+      targetRot.x = THREE.MathUtils.clamp(0.04 - ny * 0.18, -0.2, 0.22);
       bulgeTarget.set(
-        THREE.MathUtils.clamp(nx * 0.14, -0.14, 0.16),
-        THREE.MathUtils.clamp(0.32 + ny * 0.12, 0.14, 0.48),
+        THREE.MathUtils.clamp(nx * 0.12, -0.12, 0.14),
+        THREE.MathUtils.clamp(0.34 + ny * 0.1, 0.22, 0.48),
         0.12,
       );
       lastPointer = performance.now();
@@ -185,15 +188,15 @@ export function ParticleFace({ className, reduced = false, opacityRef }: Props) 
       const h = el.clientHeight;
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
-      const portrait = w / h < 0.85;
-      camera.fov = portrait ? 34 : 28;
-      // framed so the crown clears the nav
-      camera.position.set(portrait ? 0 : 0.16, portrait ? 0.24 : 0.18, portrait ? 2.95 : 2.45);
-      camera.lookAt(portrait ? 0 : 0.38, portrait ? 0.2 : 0.14, 0);
+      // tight close-up on the face — fills the bottom-right hero corner
+      camera.fov = w / h < 0.9 ? 32 : 28;
+      camera.position.set(0.02, 0.34, 1.15);
+      camera.lookAt(0.0, 0.34, 0);
       camera.updateProjectionMatrix();
-      uniforms.uDotScale.value = portrait ? 50 : 58;
-      group.position.set(portrait ? 0 : 0.55, portrait ? -0.18 : -0.22, 0);
-      group.scale.setScalar(portrait ? 1.35 : 1.55);
+      // denser foam at this close-up so eyes / nose resolve
+      uniforms.uDotScale.value = w < 700 ? 85 : 110;
+      group.position.set(0, 0, 0);
+      group.scale.setScalar(1);
     };
 
     new GLTFLoader().load("/models/bust/marble_bust_01.gltf", (gltf) => {
@@ -228,9 +231,9 @@ export function ParticleFace({ className, reduced = false, opacityRef }: Props) 
       if (!reduced) uniforms.uIntro.value = Math.min(1, Math.max(0, (performance.now() - start - 140) / 1900));
 
       if (performance.now() - lastPointer > 2400) {
-        targetRot.y = -0.18 + Math.sin(t * 0.22) * 0.14;
-        targetRot.x = 0.05 + Math.sin(t * 0.18) * 0.04;
-        bulgeTarget.set(Math.sin(t * 0.2) * 0.06, 0.32 + Math.sin(t * 0.26) * 0.05, 0.1);
+        targetRot.y = -0.12 + Math.sin(t * 0.22) * 0.14;
+        targetRot.x = 0.04 + Math.sin(t * 0.18) * 0.035;
+        bulgeTarget.set(Math.sin(t * 0.2) * 0.05, 0.34 + Math.sin(t * 0.26) * 0.04, 0.12);
       }
 
       const ease = Math.min(1, dt * 2.0);
