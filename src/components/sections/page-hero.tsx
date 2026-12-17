@@ -90,14 +90,15 @@ export function PageHeroBand({
             background="transparent"
             colour="#f2f2f0"
             interactive={false}
-            // Turn toward profile + soft foam so it reads as a head/chest mass, not a face with eyes/nose.
-            pose={[0.08, 1.05, 0.12]}
-            noiseAmount={1.65}
-            pointSize={3.4}
-            brightness={1.25}
-            density={0.72}
-            zoom={0.92}
-            offset={[0.14, -0.12]}
+            // Back of head + chest — foam mass only, no face silhouette (eyes/nose/mouth).
+            pose={[0.05, 2.55, 0.1]}
+            noiseAmount={2}
+            pointSize={3.6}
+            brightness={1.2}
+            density={0.68}
+            rotation={0.25}
+            zoom={0.88}
+            offset={[0.1, -0.16]}
             className="h-full w-full"
           />
         </div>
