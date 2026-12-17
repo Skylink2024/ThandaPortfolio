@@ -102,6 +102,6 @@ export const SERVICES: Service[] = [
 
 export const HOME_STATS = [
   { label: 'Deposit', value: 'R0' },
-  { label: 'Websites from', value: 'R2,500' },
+  { label: 'Websites from', value: 'R3,500' },
   { label: 'Delivery', value: '3–10 days' },
 ] as const;
