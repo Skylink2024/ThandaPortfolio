@@ -50,7 +50,8 @@ void main(){
   float tone = clamp(0.06 + 0.84 * lambert + fill, 0.0, 1.0);
   tone = pow(tone, 1.08);
 
-  float mask = smoothstep(uYClip.x - 0.08, uYClip.x + 0.06, vLocalY);
+  // soft top fade; sharper bottom cut so busts read as a passport-style crop
+  float mask = smoothstep(uYClip.x - 0.02, uYClip.x + 0.04, vLocalY);
   mask *= smoothstep(uYClip.y + 0.08, uYClip.y - 0.04, vLocalY);
   if (mask < 0.02) discard;
 

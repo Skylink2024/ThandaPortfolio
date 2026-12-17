@@ -62,9 +62,9 @@ export function PageHeroBand({
     [reduced, interactive],
   );
 
-  // big, low — face + chest cut at the hero floor (no sculpt base)
+  // big passport crop — head + upper chest only, cut clean at the hero floor
   const faceClass =
-    "absolute bottom-[-22%] right-[-12%] z-[2] h-[min(92%,780px)] w-[min(98vw,720px)] [mask-image:linear-gradient(to_bottom,transparent_0%,black_8%,black_100%)] md:bottom-[-26%] md:right-[-6%] md:h-[min(98%,860px)] md:w-[min(62vw,780px)]";
+    "absolute bottom-[-8%] right-[-12%] z-[2] h-[min(88%,720px)] w-[min(98vw,720px)] [mask-image:linear-gradient(to_bottom,transparent_0%,black_6%,black_78%,transparent_100%)] md:bottom-[-10%] md:right-[-6%] md:h-[min(94%,820px)] md:w-[min(62vw,780px)]";
   const handClass =
     "absolute bottom-[-4%] right-[-4%] z-[2] h-[min(78%,640px)] w-[min(88vw,500px)] [mask-image:linear-gradient(to_bottom,transparent_0%,black_8%,black_90%,transparent_100%)] md:bottom-[-6%] md:right-0 md:h-[min(88%,720px)] md:w-[min(52vw,600px)]";
 

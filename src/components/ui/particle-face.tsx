@@ -49,10 +49,10 @@ export function ParticleFace({ className, reduced = false, opacityRef }: Props) 
       reduced={reduced}
       opacityRef={opacityRef}
       build={build}
-      // big head + upper chest only — clip the sculpt plinth away
-      framing={{ camPos: [0.02, 0.22, 1.05], lookAt: [0, 0.22, 0], fov: 34 }}
-      yClip={[0.08, 0.52]}
-      introCenter={[0, 0.26, 0]}
+      // passport-style crop: head + upper chest only — nothing below
+      framing={{ camPos: [0.02, 0.28, 0.95], lookAt: [0, 0.28, 0], fov: 32 }}
+      yClip={[0.14, 0.52]}
+      introCenter={[0, 0.3, 0]}
       baseRot={{ x: 0.02, y: -0.22 }}
     />
   );
