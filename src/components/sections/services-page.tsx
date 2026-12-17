@@ -30,10 +30,14 @@ export function ServicesPageView() {
       skipScroll.current = false;
       return;
     }
-    const node = document.getElementById(open);
-    if (!node) return;
-    const y = node.getBoundingClientRect().top + window.scrollY - 110;
-    window.scrollTo({ top: y, behavior: "smooth" });
+    // Wait for the previous white panel to collapse so the target offset is correct.
+    const id = window.setTimeout(() => {
+      const node = document.getElementById(open);
+      if (!node) return;
+      const y = node.getBoundingClientRect().top + window.scrollY - 110;
+      window.scrollTo({ top: y, behavior: "smooth" });
+    }, 320);
+    return () => window.clearTimeout(id);
   }, [open]);
 
   useGsap(
