@@ -3,6 +3,7 @@
 import { useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { PageHeroBand } from "@/components/sections/page-hero";
+import { CategoryPills } from "@/components/ui/category-pills";
 import { PillButton } from "@/components/ui/pill-button";
 import { useGsap } from "@/hooks/use-gsap";
 import { useReducedMotionPref } from "@/hooks/use-media-query";
@@ -102,26 +103,14 @@ export function PlansPageView() {
         <div
           data-sticky-chrome="paper"
           data-plan-fade
-          className="sticky top-[68px] z-20 -mx-[var(--pad-x)] mb-10 border-b border-black/10 bg-paper px-[var(--pad-x)] py-3 md:top-[76px]"
+          className="sticky top-[68px] z-20 -mx-[var(--pad-x)] mb-8 border-b border-black/10 bg-paper/95 px-[var(--pad-x)] py-3 backdrop-blur-md md:top-[76px] md:mb-10"
         >
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
-            {OFFERINGS.map((o) => {
-              const on = o.id === service;
-              return (
-                <button
-                  key={o.id}
-                  type="button"
-                  onClick={() => changeService(o.id)}
-                  className={cn(
-                    "shrink-0 rounded-full px-4 py-2 text-[12px] font-medium tracking-[-0.01em] transition-colors",
-                    on ? "bg-black text-white" : "bg-black/[0.04] text-black/55 hover:text-black",
-                  )}
-                >
-                  {o.title}
-                </button>
-              );
-            })}
-          </div>
+          <CategoryPills
+            tone="paper"
+            activeId={service}
+            onSelect={(id) => changeService(id as OfferingId)}
+            items={OFFERINGS.map((o) => ({ id: o.id, label: o.title }))}
+          />
         </div>
 
         <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
@@ -144,18 +133,24 @@ export function PlansPageView() {
                       onClick={() => toggle(opt.id)}
                       aria-pressed={on}
                       className={cn(
-                        "grid w-full grid-cols-[auto_1fr_auto] items-start gap-4 border-b border-black/10 py-5 text-left transition-colors",
-                        on ? "text-black" : "text-black/55 hover:text-black",
+                        "grid w-full grid-cols-[auto_1fr] items-start gap-3 rounded-[16px] border border-transparent px-3 py-4 text-left transition-colors sm:grid-cols-[auto_1fr_auto] sm:gap-4 sm:rounded-none sm:border-0 sm:border-b sm:border-black/10 sm:px-0 sm:py-5",
+                        on ? "border-black/10 bg-black/[0.03] text-black sm:bg-transparent" : "text-black/55 active:bg-black/[0.03] sm:hover:text-black",
                       )}
                     >
                       <span className={cn("mt-1 grid size-5 place-items-center rounded-full border transition-colors", on ? "border-red bg-red" : "border-black/25")} aria-hidden>
                         {on ? <span className="size-1.5 rounded-full bg-white" /> : null}
                       </span>
-                      <span>
-                        <span className="block text-[clamp(18px,2vw,24px)] font-[450] tracking-[-0.03em]">{opt.title}</span>
+                      <span className="min-w-0">
+                        <span className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                          <span className="text-[clamp(17px,4.5vw,24px)] font-[450] tracking-[-0.03em]">{opt.title}</span>
+                          <span className={cn("text-[14px] font-medium tabular-nums tracking-[-0.02em] sm:hidden", on && "text-red")}>
+                            {formatZAR(opt.from)}
+                            {opt.billing === "month" ? <span className="text-[11px] font-normal text-black/40">/mo</span> : null}
+                          </span>
+                        </span>
                         <span className="mt-1.5 block max-w-[48ch] text-[13px] leading-relaxed text-black/55">{opt.blurb}</span>
                       </span>
-                      <span className={cn("pt-1 text-[15px] font-medium tabular-nums tracking-[-0.02em]", on && "text-red")}>
+                      <span className={cn("hidden pt-1 text-[15px] font-medium tabular-nums tracking-[-0.02em] sm:block", on && "text-red")}>
                         {formatZAR(opt.from)}
                         {opt.billing === "month" ? <span className="text-[11px] font-normal text-black/40">/mo</span> : null}
                       </span>
