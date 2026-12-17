@@ -4,10 +4,10 @@ import { useEffect, useRef, type CSSProperties } from "react";
 import * as THREE from "three";
 import { VERT, FRAG } from "./shaders";
 
-export type ParticleShape = "face" | "hand";
+export type ParticleShape = "face" | "hand" | "head";
 
 export interface ParticleFormProps {
-  /** Which sampled form to draw. */
+  /** Which form to draw. `"head"` is a blank featureless head + chest (no face). */
   shape?: ParticleShape;
   /**
    * Point density. 1 = all sampled points (face ≈ 53.5k, hand ≈ 33k on desktop).
@@ -48,7 +48,8 @@ export interface ParticleFormProps {
 }
 
 type ShapeConfig = {
-  file: string;
+  /** Baked PFPT file under assetBase. Omit for procedural shapes. */
+  file?: string;
   count: number; // desktop point count at density 1
   size: number;
   fit: number; // fraction of the smaller viewport side the form's largest extent fills
@@ -70,6 +71,7 @@ type ShapeConfig = {
   gain: number;
   aoPow: number;
   edge: number;
+  noiseScale?: number;
 };
 
 const SHAPES: Record<ParticleShape, ShapeConfig> = {
@@ -96,6 +98,7 @@ const SHAPES: Record<ParticleShape, ShapeConfig> = {
     gain: 1.9,
     aoPow: 1.0,
     edge: 0.9,
+    noiseScale: 2.4,
   },
   hand: {
     file: "hand.bin",
@@ -120,6 +123,32 @@ const SHAPES: Record<ParticleShape, ShapeConfig> = {
     gain: 1.4,
     aoPow: 1.6,
     edge: 0.45,
+    noiseScale: 3.2,
+  },
+  // Smooth egg head + neck + chest — no eyes, nose, mouth, or ears.
+  head: {
+    count: 78000,
+    size: 2.5,
+    fit: 0.84,
+    offsetX: 0,
+    offsetY: 0,
+    sway: 0.28,
+    swaySpeed: 0.18,
+    tiltBase: [0.06, 0.45, 0],
+    camZ: 4.2,
+    light: [-0.55, 0.6, 0.6],
+    lightSide: 0.55,
+    rim: 0.22,
+    near: 0.5,
+    far: -0.7,
+    fadeY: -0.85,
+    fadeLen: 0.28,
+    sizeVar: 0.28,
+    contrast: 0.95,
+    gain: 1.55,
+    aoPow: 1.15,
+    edge: 0.7,
+    noiseScale: 2.6,
   },
 };
 
@@ -145,6 +174,158 @@ function loadCloud(url: string): Promise<Cloud> {
     cache.set(url, p);
   }
   return p;
+}
+
+/**
+ * Blank mannequin bust from a lathe profile — continuous head + neck + chest,
+ * with no eyes, nose, mouth, or ears. Sampled evenly across triangle surfaces.
+ */
+function buildBlankHeadCloud(count = 78000): Cloud {
+  // Radius / height profile (x = radius, y = height). Smooth egg head → neck → chest.
+  const profile = [
+    new THREE.Vector2(0.02, -1.0),
+    new THREE.Vector2(0.55, -0.98),
+    new THREE.Vector2(0.7, -0.7),
+    new THREE.Vector2(0.72, -0.4),
+    new THREE.Vector2(0.58, -0.16),
+    new THREE.Vector2(0.32, 0.0),
+    new THREE.Vector2(0.2, 0.14),
+    new THREE.Vector2(0.19, 0.3),
+    new THREE.Vector2(0.3, 0.42),
+    new THREE.Vector2(0.44, 0.58),
+    new THREE.Vector2(0.46, 0.82),
+    new THREE.Vector2(0.34, 1.02),
+    new THREE.Vector2(0.14, 1.14),
+    new THREE.Vector2(0.02, 1.18),
+  ];
+  const lathe = new THREE.LatheGeometry(profile, 72);
+  lathe.computeVertexNormals();
+  const posAttr = lathe.getAttribute("position");
+  const norAttr = lathe.getAttribute("normal");
+  const index = lathe.getIndex();
+  if (!index) {
+    lathe.dispose();
+    return { data: new Float32Array(count * 7), count };
+  }
+
+  const triCount = index.count / 3;
+  const areas = new Float32Array(triCount);
+  let areaSum = 0;
+  const ax = new THREE.Vector3();
+  const bx = new THREE.Vector3();
+  const cx = new THREE.Vector3();
+  for (let t = 0; t < triCount; t++) {
+    const i0 = index.getX(t * 3);
+    const i1 = index.getX(t * 3 + 1);
+    const i2 = index.getX(t * 3 + 2);
+    ax.fromBufferAttribute(posAttr, i0);
+    bx.fromBufferAttribute(posAttr, i1);
+    cx.fromBufferAttribute(posAttr, i2);
+    const area = bx.clone().sub(ax).cross(cx.clone().sub(ax)).length() * 0.5;
+    areas[t] = area;
+    areaSum += area;
+  }
+  const cdf = new Float32Array(triCount);
+  let run = 0;
+  for (let t = 0; t < triCount; t++) {
+    run += areas[t] / areaSum;
+    cdf[t] = run;
+  }
+
+  let s = 7777 >>> 0;
+  const rnd = () => {
+    s = (s * 1664525 + 1013904223) >>> 0;
+    return s / 4294967296;
+  };
+  const pickTri = () => {
+    const u = rnd();
+    let lo = 0;
+    let hi = triCount - 1;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (cdf[mid] < u) lo = mid + 1;
+      else hi = mid;
+    }
+    return lo;
+  };
+
+  const data = new Float32Array(count * 7);
+  const p = new THREE.Vector3();
+  const n = new THREE.Vector3();
+  const n0 = new THREE.Vector3();
+  const n1 = new THREE.Vector3();
+  const n2 = new THREE.Vector3();
+  for (let i = 0; i < count; i++) {
+    const t = pickTri();
+    const i0 = index.getX(t * 3);
+    const i1 = index.getX(t * 3 + 1);
+    const i2 = index.getX(t * 3 + 2);
+    ax.fromBufferAttribute(posAttr, i0);
+    bx.fromBufferAttribute(posAttr, i1);
+    cx.fromBufferAttribute(posAttr, i2);
+    n0.fromBufferAttribute(norAttr, i0);
+    n1.fromBufferAttribute(norAttr, i1);
+    n2.fromBufferAttribute(norAttr, i2);
+    // Uniform barycentric sample
+    let u = rnd();
+    let v = rnd();
+    if (u + v > 1) {
+      u = 1 - u;
+      v = 1 - v;
+    }
+    const w = 1 - u - v;
+    p.set(0, 0, 0).addScaledVector(ax, w).addScaledVector(bx, u).addScaledVector(cx, v);
+    n.set(0, 0, 0).addScaledVector(n0, w).addScaledVector(n1, u).addScaledVector(n2, v).normalize();
+    const under = Math.max(0, -n.y);
+    const neckZone = Math.exp(-((p.y - 0.2) * (p.y - 0.2)) / 0.06);
+    const ao = Math.min(1, 0.55 + 0.45 * (1 - under * 0.7) - neckZone * 0.12);
+    const o = i * 7;
+    data[o] = p.x;
+    data[o + 1] = p.y;
+    data[o + 2] = p.z;
+    data[o + 3] = n.x;
+    data[o + 4] = n.y;
+    data[o + 5] = n.z;
+    data[o + 6] = Math.max(0.3, ao);
+  }
+  lathe.dispose();
+
+  let minX = Infinity,
+    minY = Infinity,
+    minZ = Infinity,
+    maxX = -Infinity,
+    maxY = -Infinity,
+    maxZ = -Infinity;
+  for (let i = 0; i < count; i++) {
+    const x = data[i * 7];
+    const y = data[i * 7 + 1];
+    const z = data[i * 7 + 2];
+    if (x < minX) minX = x;
+    if (y < minY) minY = y;
+    if (z < minZ) minZ = z;
+    if (x > maxX) maxX = x;
+    if (y > maxY) maxY = y;
+    if (z > maxZ) maxZ = z;
+  }
+  const cx0 = (minX + maxX) / 2;
+  const cy0 = (minY + maxY) / 2;
+  const cz0 = (minZ + maxZ) / 2;
+  const extent = Math.max(maxX - minX, maxY - minY, maxZ - minZ) || 1;
+  const sc = 2 / extent;
+  for (let i = 0; i < count; i++) {
+    const o = i * 7;
+    data[o] = (data[o] - cx0) * sc;
+    data[o + 1] = (data[o + 1] - cy0) * sc;
+    data[o + 2] = (data[o + 2] - cz0) * sc;
+  }
+  return { data, count };
+}
+
+function loadShapeCloud(shape: ParticleShape, assetBase: string, cfg: ShapeConfig): Promise<Cloud> {
+  if (shape === "head" || !cfg.file) {
+    return Promise.resolve(buildBlankHeadCloud(cfg.count));
+  }
+  return loadCloud(`${assetBase.replace(/\/$/, "")}/${cfg.file}`);
 }
 
 /** Deterministic shuffle so the first k points are always a uniform subset of the surface. */
@@ -231,12 +412,12 @@ export default function ParticleForm({
       uSize: { value: pointSize ?? cfg.size },
       uRefDist: { value: cfg.camZ },
       uNoise: { value: reduceMotion ? 0 : noiseAmount },
-      uNoiseScale: { value: shape === "face" ? 2.4 : 3.2 },
+      uNoiseScale: { value: cfg.noiseScale ?? 2.8 },
       uFoam: { value: 1 },
       uPointer: { value: new THREE.Vector3(99, 99, 0) },
       uPointerOn: { value: 0 },
-      uRepelRadius: { value: shape === "face" ? 0.34 : 0.28 },
-      uRepelStrength: { value: shape === "face" ? 0.11 : 0.09 },
+      uRepelRadius: { value: shape === "hand" ? 0.28 : 0.34 },
+      uRepelStrength: { value: shape === "hand" ? 0.09 : 0.11 },
       uKeep: { value: 1 },
       uLightSide: { value: cfg.lightSide },
       uLightDir: { value: new THREE.Vector3(...cfg.light) },
@@ -276,7 +457,7 @@ export default function ParticleForm({
       uniforms.uKeep.value = Math.min(1, want / loadedCount);
     }
 
-    loadCloud(`${assetBase.replace(/\/$/, "")}/${cfg.file}`)
+    loadShapeCloud(shape, assetBase, cfg)
       .then((cloud) => {
         if (disposed) return;
         const { data, count } = cloud;

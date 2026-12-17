@@ -86,19 +86,14 @@ export function PageHeroBand({
       {figure === "face" ? (
         <div className={formShell}>
           <ParticleForm
-            shape="face"
+            shape="head"
             background="transparent"
             colour="#f2f2f0"
             interactive={false}
-            // Back of head + chest — foam mass only, no face silhouette (eyes/nose/mouth).
-            pose={[0.05, 2.55, 0.1]}
-            noiseAmount={2}
-            pointSize={3.6}
-            brightness={1.2}
-            density={0.68}
-            rotation={0.25}
-            zoom={0.88}
-            offset={[0.1, -0.16]}
+            // Procedural blank head + chest — no eyes, nose, mouth, or ears.
+            noiseAmount={1.05}
+            zoom={0.82}
+            offset={[0.16, -0.08]}
             className="h-full w-full"
           />
         </div>
