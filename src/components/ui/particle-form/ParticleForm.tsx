@@ -466,7 +466,7 @@ export default function ParticleForm({
 
     const applyDensity = () => {
       if (!loadedCount) return;
-      const mobileFactor = isMobile() ? 0.32 : 1;
+      const mobileFactor = isMobile() ? 0.45 : 1;
       const want = cfg.count * liveRef.current.density * mobileFactor;
       uniforms.uKeep.value = Math.min(1, want / loadedCount);
     }

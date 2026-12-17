@@ -6,6 +6,7 @@
  */
 
 import { ParticleForm } from "@/components/ui/particle-form";
+import { useMediaQuery } from "@/hooks/use-media-query";
 import { cn } from "@/lib/utils";
 
 export function HalftoneBust({
@@ -16,6 +17,8 @@ export function HalftoneBust({
   /** Point colour — white for Services, brand red for Plans. */
   colour?: string;
 }) {
+  const mobile = useMediaQuery("(max-width: 767px)");
+
   return (
     <div
       className={cn("pointer-events-none relative h-full w-full", className)}
@@ -26,9 +29,10 @@ export function HalftoneBust({
         shape="face"
         colour={colour}
         background="transparent"
-        density={1}
-        brightness={1.55}
-        pointSize={2.6}
+        /* Mobile LOD drops density; bump density + size so the face still reads solid */
+        density={mobile ? 1.55 : 1}
+        brightness={mobile ? 1.9 : 1.55}
+        pointSize={mobile ? 3.2 : 2.6}
         noiseAmount={0.25}
         rotation={0}
         spin={Math.PI * 2 / 14}
