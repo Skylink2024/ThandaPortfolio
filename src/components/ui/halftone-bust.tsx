@@ -1,8 +1,9 @@
 "use client";
 
 /**
- * Services hero figure — real 3D point-cloud head (face.bin) in black & white,
- * continuous 360° Y spin. Uses the ParticleForm WebGL pipeline.
+ * Services hero figure — oversized 3D point-cloud bust (head / neck / chest)
+ * parked in the lower corner; anything below the chest dissolves and tucks
+ * under the section that follows.
  */
 
 import { ParticleForm } from "@/components/ui/particle-form";
@@ -20,16 +21,28 @@ export function HalftoneBust({ className }: { className?: string }) {
         colour="#f4f4f2"
         background="transparent"
         density={1}
-        brightness={1.35}
-        pointSize={2.35}
-        noiseAmount={0.35}
+        brightness={1.55}
+        pointSize={2.6}
+        noiseAmount={0.25}
         rotation={0}
         spin={Math.PI * 2 / 14}
         interactive={false}
-        zoom={1.05}
-        offset={[0.06, -0.04]}
+        /*
+         * Fit to the tall overflowing shell: keep scale modest so head+neck+chest
+         * occupy the visible hero band; lower torso hangs under the next section.
+         */
+        zoom={1.12}
+        offset={[0.16, -0.02]}
+        fadeY={-0.34}
+        fadeLen={0.48}
         className="absolute inset-0"
       />
+      <style>{`
+        [data-halftone-bust]{
+          -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 62%,rgba(0,0,0,.5) 82%,transparent 100%);
+          mask-image:linear-gradient(to bottom,#000 0%,#000 62%,rgba(0,0,0,.5) 82%,transparent 100%);
+        }
+      `}</style>
     </div>
   );
 }

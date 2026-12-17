@@ -28,6 +28,10 @@ export interface ParticleFormProps {
    * so the form completes a true 360° turntable. Prefer 0.3–0.5 for a calm loop.
    */
   spin?: number;
+  /** Model-space Y where the cloud starts dissolving (override shape default). */
+  fadeY?: number;
+  /** Length of the bottom dissolve band (override shape default). */
+  fadeLen?: number;
   /** Pointer reaction (repel + tilt). Default true. */
   interactive?: boolean;
   /** Overall brightness multiplier. Default depends on shape. */
@@ -359,6 +363,8 @@ export default function ParticleForm({
   pointSize,
   rotation,
   spin,
+  fadeY,
+  fadeLen,
   interactive = true,
   assetBase = "/models",
   intro = true,
@@ -373,12 +379,12 @@ export default function ParticleForm({
   onReady,
 }: ParticleFormProps) {
   const hostRef = useRef<HTMLDivElement>(null);
-  const liveRef = useRef({ density, colour, noiseAmount, pointSize, rotation, spin, interactive, brightness, pose, zoom, offset });
+  const liveRef = useRef({ density, colour, noiseAmount, pointSize, rotation, spin, fadeY, fadeLen, interactive, brightness, pose, zoom, offset });
 
   // live-update uniforms without rebuilding the scene
   useEffect(() => {
-    liveRef.current = { density, colour, noiseAmount, pointSize, rotation, spin, interactive, brightness, pose, zoom, offset };
-  }, [density, colour, noiseAmount, pointSize, rotation, spin, interactive, brightness, pose, zoom, offset]);
+    liveRef.current = { density, colour, noiseAmount, pointSize, rotation, spin, fadeY, fadeLen, interactive, brightness, pose, zoom, offset };
+  }, [density, colour, noiseAmount, pointSize, rotation, spin, fadeY, fadeLen, interactive, brightness, pose, zoom, offset]);
 
   useEffect(() => {
     const host = hostRef.current;
@@ -597,6 +603,8 @@ export default function ParticleForm({
       uniforms.uSize.value = (live.pointSize ?? cfg.size) * sizeScale * Math.sqrt(live.zoom ?? 1);
       uniforms.uColour.value.set(live.colour);
       uniforms.uGain.value = live.brightness ?? cfg.gain;
+      uniforms.uFadeY.value = live.fadeY ?? cfg.fadeY;
+      uniforms.uFadeLen.value = live.fadeLen ?? cfg.fadeLen;
       applyDensity();
 
       if (uniforms.uIntro.value < 1) uniforms.uIntro.value = Math.min(1, uniforms.uIntro.value + dt / 1.8);

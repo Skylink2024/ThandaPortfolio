@@ -65,13 +65,17 @@ export function PageHeroBand({
 
   const headShell =
     "pointer-events-none absolute bottom-0 right-[-6%] top-[12%] z-[2] w-[min(88vw,580px)] md:right-[-2%] md:w-[min(48vw,620px)]";
+  /* Huge lower-right bust — hangs past the hero so the next section covers below-chest */
+  const bustShell =
+    "pointer-events-none absolute bottom-[-38%] right-[-14%] top-[18%] z-[1] w-[min(115vw,940px)] md:bottom-[-44%] md:right-[-6%] md:top-[14%] md:w-[min(68vw,1040px)]";
 
   return (
     <section
       ref={root}
       data-theme="dark"
       className={cn(
-        "relative overflow-hidden bg-ink px-[var(--pad-x)] text-white",
+        "relative bg-ink px-[var(--pad-x)] text-white",
+        figure === "bust" ? "overflow-x-hidden overflow-y-visible" : "overflow-hidden",
         interactive
           ? "flex min-h-[min(88svh,820px)] flex-col justify-end pb-[clamp(70px,10vw,120px)] pt-[clamp(130px,22vh,210px)]"
           : "pb-[clamp(70px,10vw,130px)] pt-[clamp(130px,22vh,210px)]",
@@ -86,12 +90,12 @@ export function PageHeroBand({
         </div>
       ) : null}
       {figure === "bust" ? (
-        <div className={headShell}>
+        <div className={bustShell}>
           <HalftoneBust />
         </div>
       ) : null}
 
-      <div className={cn("relative z-10 max-w-[640px]", cornerFigure && "md:max-w-[52%]")}>
+      <div className={cn("relative z-10 max-w-[640px]", cornerFigure && "md:max-w-[48%]", figure === "bust" && "md:max-w-[42%]")}>
         <Eyebrow>{eyebrow}</Eyebrow>
         <h1 className="mt-5 max-w-[16ch] text-[clamp(42px,7vw,96px)] font-[460] leading-[0.98] tracking-[-0.05em]">
           {lines.map((line, i) => (

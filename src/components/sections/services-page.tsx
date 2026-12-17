@@ -77,7 +77,7 @@ export function ServicesPageView() {
         figure="bust"
       />
 
-      <section ref={list} data-theme="dark" className="relative bg-ink px-[var(--pad-x)] pb-[clamp(40px,5vw,70px)] text-white">
+      <section ref={list} data-theme="dark" className="relative z-10 bg-ink px-[var(--pad-x)] pb-[clamp(40px,5vw,70px)] text-white">
         {/* Sticky category strip — shares ink with the header when stuck */}
         <div
           data-sticky-chrome="ink"
