@@ -62,10 +62,11 @@ export function PageHeroBand({
     [reduced, interactive],
   );
 
+  // full hero height so the head/fingertip aren't clipped by the canvas top
   const faceClass =
-    "absolute bottom-[-20%] right-[-8%] z-[2] h-[min(72%,560px)] w-[min(90vw,520px)] [mask-image:linear-gradient(to_bottom,transparent_0%,black_12%,black_100%)] md:bottom-[-24%] md:right-[-3%] md:h-[min(82%,660px)] md:w-[min(52vw,600px)]";
+    "pointer-events-none absolute inset-y-0 right-[-6%] z-[2] w-[min(92vw,560px)] [mask-image:linear-gradient(to_bottom,transparent_0%,black_6%,black_88%,transparent_100%)] md:right-[-2%] md:w-[min(56vw,660px)]";
   const handClass =
-    "absolute bottom-[-4%] right-[-4%] z-[2] h-[min(78%,640px)] w-[min(88vw,500px)] [mask-image:linear-gradient(to_bottom,transparent_0%,black_8%,black_90%,transparent_100%)] md:bottom-[-6%] md:right-0 md:h-[min(88%,720px)] md:w-[min(52vw,600px)]";
+    "pointer-events-none absolute inset-y-0 right-[-4%] z-[2] w-[min(90vw,520px)] [mask-image:linear-gradient(to_bottom,transparent_0%,black_5%,black_90%,transparent_100%)] md:right-0 md:w-[min(54vw,620px)]";
 
   return (
     <section
@@ -78,13 +79,9 @@ export function PageHeroBand({
           : "pb-[clamp(70px,10vw,130px)] pt-[clamp(130px,22vh,210px)]",
       )}
     >
-      {/* homepage foam sheet behind corner figures — dots above & below for contrast */}
-      {figure === "field" || cornerFigure ? (
-        <ParticleField
-          reduced={reduced}
-          opacityRef={fieldOpacity}
-          className={cn("absolute inset-0", cornerFigure && "opacity-90")}
-        />
+      {/* full field only when requested — face/hand ARE the foam dots themselves */}
+      {figure === "field" ? (
+        <ParticleField reduced={reduced} opacityRef={fieldOpacity} className="absolute inset-0" />
       ) : null}
       {figure === "face" ? <ParticleFace reduced={reduced} opacityRef={fieldOpacity} className={faceClass} /> : null}
       {figure === "hand" ? <ParticleHand reduced={reduced} opacityRef={fieldOpacity} className={handClass} /> : null}
