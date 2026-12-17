@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { Dotted, Eyebrow } from "@/components/ui/eyebrow";
 import { PillButton } from "@/components/ui/pill-button";
 import { BlankHead } from "@/components/ui/blank-head";
+import { HalftoneBust } from "@/components/ui/halftone-bust";
 import { ParticleField } from "@/components/ui/particle-field";
 import { useGsap } from "@/hooks/use-gsap";
 import { useReducedMotionPref } from "@/hooks/use-media-query";
@@ -25,15 +26,15 @@ export function PageHeroBand({
   sub: string;
   primary?: { label: string; href: string; external?: boolean };
   secondary?: { label: string; href?: string; external?: boolean; onClick?: () => void };
-  /** face = blank featureless head silhouette (no dots, no facial features) */
-  figure?: "none" | "field" | "face";
+  /** face = blank head; bust = sampled StackSide halftone bust (Services) */
+  figure?: "none" | "field" | "face" | "bust";
 }) {
   const root = useRef<HTMLElement>(null);
   const fieldOpacity = useRef(1);
   const reduced = useReducedMotionPref();
   const lines = title;
   const interactive = figure !== "none";
-  const cornerFigure = figure === "face";
+  const cornerFigure = figure === "face" || figure === "bust";
 
   useGsap(
     root,
@@ -82,6 +83,11 @@ export function PageHeroBand({
       {figure === "face" ? (
         <div className={headShell}>
           <BlankHead />
+        </div>
+      ) : null}
+      {figure === "bust" ? (
+        <div className={headShell}>
+          <HalftoneBust />
         </div>
       ) : null}
 
